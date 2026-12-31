@@ -86,6 +86,7 @@
   }
   button {
     cursor: pointer;
+    overflow-wrap: anywhere;
     user-select: none;
     -webkit-user-select: none;
     border: 0;
@@ -1421,6 +1422,1103 @@
       scroll-behavior: auto !important;
     }
   }
+  /* Runde 3: dieselben Tokens, ruhige Auftragsübersicht statt Schrittkette. */
+  html {
+    scrollbar-color: var(--line) var(--bg);
+    scroll-padding-bottom: 190px;
+  }
+  input,
+  textarea {
+    caret-color: var(--accent);
+  }
+  strong,
+  h1,
+  h2,
+  h3,
+  p,
+  dd,
+  small {
+    overflow-wrap: anywhere;
+  }
+  button {
+    -webkit-touch-callout: none;
+  }
+  button:active {
+    transition: background 100ms var(--ease);
+  }
+  .app-header {
+    height: auto;
+    min-height: 74px;
+    gap: 16px;
+    max-width: none;
+    padding-left: max(20px, calc((100vw - 1200px) / 2));
+    padding-right: max(20px, calc((100vw - 1200px) / 2));
+  }
+  .brand {
+    white-space: nowrap;
+    min-width: 0;
+  }
+  .role-toggle {
+    display: flex;
+    background: var(--soft);
+    border-radius: 10px;
+    padding: 3px;
+    margin-left: auto;
+  }
+  .role-toggle button {
+    padding: 0 16px;
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 8px;
+  }
+  .role-toggle button[aria-pressed="true"] {
+    background: var(--surface);
+    color: var(--accent);
+  }
+  .header-tools {
+    gap: 2px;
+  }
+  .demo-bar {
+    min-height: 40px;
+    padding: 0 max(20px, calc((100vw - 1200px) / 2));
+    font-size: 12px;
+  }
+  .demo-bar button {
+    min-height: 44px;
+  }
+  .back-to-hub,
+  .hub-page > .link,
+  .start-page > .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .start-page,
+  .hub-page {
+    width: 100%;
+    max-width: 760px;
+    margin: auto;
+    padding: 32px 32px 40px;
+    background: var(--surface);
+    min-height: calc(100dvh - 116px);
+  }
+  .start-page .headline {
+    margin-bottom: 28px;
+  }
+  .start-page h1,
+  .hub-page h1 {
+    font-size: 30px;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+  .start-page .headline p {
+    max-width: 39ch;
+  }
+  .search-block > label {
+    display: block;
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .search-line {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 5px 6px 5px 12px;
+  }
+  .search-line:focus-within {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+  .search-line > .icon {
+    width: 20px;
+    flex: none;
+    color: var(--muted);
+  }
+  .search-line input {
+    min-width: 0;
+    width: 100%;
+    border: 0;
+    padding: 10px 6px;
+    background: transparent;
+    color: var(--text);
+    font-size: 16px;
+    outline: 0;
+    min-height: 44px;
+  }
+  .search-line input:focus-visible {
+    outline: 0;
+  }
+  .search-line .icon-btn {
+    flex-shrink: 0;
+  }
+  .search-results {
+    margin-top: 20px;
+  }
+  .search-results h2 {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .new-customer {
+    margin-top: 20px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-weight: 800;
+    justify-content: space-between;
+  }
+  .start-help {
+    margin-top: 12px;
+    line-height: 1.6;
+  }
+  .today-section {
+    margin-top: 36px;
+  }
+  .appointment-row {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    text-align: left;
+    gap: 20px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .appointment-row time {
+    min-width: 45px;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 3px;
+  }
+  .appointment-row strong,
+  .appointment-row small {
+    display: block;
+  }
+  .appointment-row small {
+    color: var(--muted);
+    margin: 4px 0 12px;
+    font-size: 13px;
+  }
+  .appointment-row > .icon {
+    margin-top: 3px;
+  }
+  .appointment-row .plate {
+    font-size: 14px;
+  }
+  .start-bottom {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 32px;
+  }
+  .start-bottom .icon {
+    width: 18px;
+  }
+  .resume-row {
+    display: flex;
+    width: 100%;
+    text-align: left;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0;
+    margin-top: 20px;
+  }
+  .resume-row small {
+    display: block;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .new-alternative {
+    padding-top: 32px;
+    margin-top: 32px;
+    border-top: 1px solid var(--line);
+  }
+  .new-alternative p {
+    margin: 12px 0;
+  }
+  .case-heading {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .case-heading p {
+    color: var(--muted);
+    margin-top: 6px;
+    font-size: 14px;
+  }
+  .case-heading .plate {
+    flex-shrink: 0;
+  }
+  .hub-progress {
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 12px;
+    margin: 24px 0 8px;
+  }
+  .area-progress {
+    display: block;
+    height: 4px;
+    width: 100%;
+    appearance: none;
+    border: 0;
+    background: var(--soft);
+    border-radius: 2px;
+  }
+  .area-progress::-webkit-progress-bar {
+    background: var(--soft);
+    border-radius: 2px;
+  }
+  .area-progress::-webkit-progress-value {
+    background: var(--accent);
+    border-radius: 2px;
+  }
+  .area-progress::-moz-progress-bar {
+    background: var(--accent);
+  }
+  .next-action {
+    background: var(--tint);
+    padding: 24px;
+    border-radius: 14px;
+    margin: 28px 0 32px;
+  }
+  .next-action .row {
+    gap: 8px;
+    color: var(--accent);
+  }
+  .next-action h2 {
+    font-size: 14px;
+  }
+  .next-action h3 {
+    font-size: 21px;
+    margin-top: 16px;
+    letter-spacing: -0.02em;
+  }
+  .next-action p {
+    margin: 10px 0 20px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .area-list > h2 {
+    margin-bottom: 5px;
+  }
+  .area-list > p {
+    margin-bottom: 12px;
+  }
+  .area-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 86px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    padding: 16px 0;
+  }
+  .area-row strong,
+  .area-row small {
+    display: block;
+  }
+  .area-row strong {
+    font-size: 16px;
+  }
+  .area-row small {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 4px;
+  }
+  .area-icon {
+    color: var(--muted);
+    width: 28px;
+    flex-shrink: 0;
+  }
+  .area-state {
+    font-size: 12px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .complete {
+    color: var(--accent);
+  }
+  .area-row > .icon {
+    width: 16px;
+  }
+  .hub-page {
+    padding-bottom: 170px;
+  }
+  .hub-dock {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(760px, 100%);
+    background: var(--surface);
+    padding: 12px 32px max(12px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    z-index: 12;
+  }
+  .speech {
+    min-width: 0;
+  }
+  .voice-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .voice-controls .btn {
+    flex: 1;
+    min-height: 54px;
+    margin: 0;
+  }
+  .voice-controls .voice-main {
+    background: var(--soft);
+    color: var(--text);
+    font-weight: 800;
+    justify-content: center;
+  }
+  .voice-controls .voice-photo {
+    flex: 0 0 auto;
+    border: 1px solid var(--line);
+    padding: 12px;
+  }
+
+  .live-text {
+    padding: 16px;
+    background: var(--soft);
+    border-radius: 10px;
+    margin: 12px 0;
+    min-height: 80px;
+    line-height: 1.65;
+  }
+
+  details > summary {
+    min-height: 44px;
+    padding: 12px 0;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  details > p {
+    margin: 8px 0 12px;
+  }
+  .speech-help {
+    border-top: 1px solid var(--line);
+  }
+  .speech-help summary {
+    font-size: 13px;
+  }
+  .detail-layout {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 760px);
+    max-width: 1024px;
+    margin: 0 auto;
+    gap: 24px;
+  }
+  .detail-aside {
+    padding: 40px 8px;
+  }
+  .detail-aside > p {
+    margin: 12px 0;
+  }
+  .detail-aside h2 {
+    font-size: 16px;
+  }
+  .detail-work {
+    min-width: 0;
+    position: relative;
+    background: var(--surface);
+  }
+  .detail-page {
+    padding: 24px 32px 230px;
+    min-height: calc(100dvh - 116px);
+  }
+  .detail-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    gap: 6px;
+    margin: 16px 0 24px;
+  }
+  .detail-tabs .option {
+    flex: none;
+    font-size: 12px;
+    min-height: 44px;
+    padding: 9px 12px;
+  }
+  .detail-tabs .icon {
+    width: 14px;
+    margin-left: 4px;
+  }
+  .detail-page > .headline {
+    margin-top: 20px;
+    margin-bottom: 24px;
+  }
+  .detail-page > .headline h1 {
+    font-size: 28px;
+  }
+  .detail-page > .headline p {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .detail-page .headline p:empty {
+    display: none;
+  }
+  .detail-dock {
+    position: fixed;
+    bottom: 0;
+    left: calc(50% + 132px);
+    transform: translateX(-50%);
+    width: min(760px, calc(100% - 264px));
+    z-index: 12;
+    padding: 12px 32px max(12px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .detail-dock > .btn {
+    margin: 0 0 8px;
+  }
+
+  .example-hint {
+    margin: 0 0 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .example-hint summary {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 13px;
+    color: var(--accent);
+  }
+  .example-hint p {
+    font-size: 14px;
+  }
+  .photo-area {
+    background: var(--soft);
+    padding: 16px;
+    border-radius: 14px;
+  }
+  .photo-preview {
+    display: flex;
+    min-height: 128px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    border: 1px dashed var(--line);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .photo-preview > .icon {
+    width: 32px;
+    height: 32px;
+    color: var(--accent);
+  }
+  .photo-preview > span {
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .photo-preview small {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .photo-preview img {
+    width: 100%;
+    max-height: 180px;
+    object-fit: contain;
+  }
+  .photo-area > .small {
+    margin-top: 12px;
+    line-height: 1.6;
+  }
+  .photo-area .btn {
+    background: var(--surface);
+  }
+  .photo-area .row {
+    gap: 8px;
+  }
+  .photo-area .link {
+    font-size: 13px;
+  }
+  .recipient-checks {
+    display: grid;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .pending-notes {
+    margin-top: 28px;
+  }
+  .pending-row {
+    margin-top: 12px;
+    padding: 16px;
+    background: var(--warning-bg);
+    color: var(--warning);
+    border-radius: 10px;
+  }
+  .pending-row p {
+    margin-bottom: 8px;
+  }
+  .pending-row .muted {
+    color: var(--warning);
+  }
+  .storage-notice {
+    max-width: 760px;
+    padding: 16px;
+    margin: auto;
+  }
+  .toast {
+    bottom: 180px;
+    max-width: min(600px, calc(100vw - 32px));
+    pointer-events: none;
+  }
+  main:focus {
+    outline: none;
+  }
+  .office-main .timeline p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-top: 8px;
+  }
+  @media (min-width: 1000px) {
+    .start-page,
+    .hub-page {
+      margin-top: 28px;
+      margin-bottom: 28px;
+      border-radius: 16px;
+      min-height: calc(100dvh - 172px);
+    }
+  }
+  @media (max-width: 999px) {
+    .detail-layout {
+      display: block;
+      max-width: 760px;
+    }
+    .detail-aside {
+      display: none;
+    }
+    .detail-dock {
+      left: 50%;
+      width: min(760px, 100%);
+    }
+  }
+  @media (max-width: 600px) {
+    .app-header {
+      height: auto;
+      min-height: 100px;
+      flex-wrap: wrap;
+      padding: 8px 16px 0;
+      gap: 0 8px;
+    }
+    .brand {
+      flex: 1;
+      min-height: 44px;
+    }
+    .brand .brand-mark {
+      width: 30px;
+      height: 30px;
+    }
+    .brand span:last-child {
+      font-size: 15px;
+    }
+    .header-tools {
+      order: 1;
+    }
+    .role-toggle {
+      order: 2;
+      margin: 4px 0 0;
+      flex-basis: 100%;
+      background: transparent;
+      border-radius: 0;
+      border-top: 1px solid var(--line);
+      padding: 0;
+    }
+    .role-toggle button {
+      flex: 1;
+      border-radius: 0;
+    }
+    .role-toggle button[aria-pressed="true"] {
+      background: transparent;
+      border-bottom: 2px solid var(--accent);
+    }
+    .demo-bar {
+      padding: 0 20px;
+      font-size: 11px;
+    }
+    .start-page,
+    .hub-page {
+      padding: 24px 20px 32px;
+      min-height: calc(100dvh - 152px);
+    }
+    .start-page .headline {
+      margin-bottom: 24px;
+    }
+    .start-page h1,
+    .hub-page h1 {
+      font-size: 28px;
+    }
+    .search-line {
+      gap: 0;
+      padding-left: 6px;
+    }
+    .search-line > .icon {
+      display: none;
+    }
+    .search-line input {
+      font-size: 16px;
+      padding-left: 8px;
+    }
+    .search-line input::placeholder {
+      font-size: 13px;
+    }
+    .today-section {
+      margin-top: 28px;
+    }
+    .appointment-row {
+      gap: 14px;
+      padding: 20px 0;
+    }
+    .hub-page {
+      padding-bottom: 150px;
+    }
+    .case-heading {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .hub-progress {
+      margin-top: 20px;
+    }
+    .hub-progress > span:last-child {
+      display: none;
+    }
+    .next-action {
+      padding: 20px;
+      margin: 24px 0 28px;
+    }
+    .next-action h3 {
+      font-size: 20px;
+    }
+    .area-row {
+      gap: 10px;
+    }
+    .area-row small {
+      max-width: 26ch;
+    }
+    .area-icon {
+      width: 24px;
+    }
+    .hub-dock {
+      padding: 10px 20px max(10px, env(safe-area-inset-bottom));
+    }
+    .detail-page {
+      padding: 16px 20px 230px;
+    }
+    .detail-dock {
+      padding: 10px 20px max(10px, env(safe-area-inset-bottom));
+    }
+    .detail-dock .voice-controls .btn {
+      min-height: 48px;
+      font-size: 14px;
+      padding: 10px;
+    }
+    .detail-tabs {
+      margin: 12px 0 16px;
+      gap: 4px;
+    }
+    .detail-tabs .option {
+      padding: 8px 10px;
+    }
+    .detail-page > .headline h1 {
+      font-size: 26px;
+    }
+    .detail-page > .headline {
+      margin-top: 16px;
+    }
+    .voice-controls .btn {
+      padding: 12px;
+      font-size: 14px;
+    }
+    .voice-controls .voice-photo {
+      padding: 12px 10px;
+    }
+
+    .photo-preview {
+      min-height: 100px;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .area-row:hover,
+    .appointment-row:hover,
+    .resume-row:hover {
+      background: var(--soft);
+    }
+    .new-customer:hover {
+      background: var(--tint);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .live-field {
+      animation: none;
+    }
+    button {
+      transition: none;
+    }
+  }
+
+  .office-surface {
+    min-width: 0;
+  }
+  .grow {
+    overflow-wrap: anywhere;
+  }
+  .office-surface > .row {
+    flex-wrap: wrap;
+  }
+  .photo-compact {
+    padding: 12px 16px;
+  }
+  .photo-compact .photo-preview {
+    display: none;
+  }
+  .photo-compact > p {
+    font-size: 12px;
+    margin-top: 8px;
+  }
+  .detail-tabs .option {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .detail-tabs .option .icon {
+    flex: none;
+    margin: 0;
+  }
+  .next-action h2 {
+    font-size: 16px;
+  }
+  .next-action {
+    margin-top: 20px;
+  }
+  .next-action p {
+    margin: 12px 0 16px;
+  }
+  @media (max-width: 600px) {
+    .hub-page {
+      padding-top: 12px;
+    }
+    .case-heading {
+      margin-top: 12px;
+      gap: 8px;
+    }
+    .hub-progress {
+      margin-top: 16px;
+    }
+    .next-action {
+      padding: 16px;
+      margin-bottom: 24px;
+    }
+    .detail-tabs {
+      gap: 4px;
+    }
+    .detail-tabs .option {
+      padding: 8px;
+    }
+    .office-columns {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* Runde 3: eine Aktionszeile, ein geschützter Diktat-Entwurf. */
+  html {
+    scroll-padding-bottom: 110px;
+  }
+  .detail-page {
+    padding-bottom: 128px;
+  }
+  .detail-dock > .btn {
+    margin: 0;
+  }
+  .voice-controls .voice-photo {
+    flex: 0 0 48px;
+    border-radius: 50%;
+    padding: 0;
+    background: var(--soft);
+    border: 0;
+  }
+  .voice-controls > .icon-btn {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+  }
+  .unified-controls .btn.primary {
+    min-width: 0;
+    min-height: 54px;
+    font-size: 14px;
+    padding: 10px 12px;
+    line-height: 1.4;
+  }
+  .photo-only-dock {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .photo-only-dock > .btn {
+    flex: 1;
+  }
+  .detail-tabs.wheel-selector {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .wheel-selector .option {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+  .wheel-selector small {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 400;
+  }
+  .wheel-selector .icon {
+    width: 14px;
+    height: 14px;
+    margin: 0;
+  }
+  .wheel-selector .option[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--tint);
+  }
+  .detail-page .photo-area {
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+  }
+  .detail-page .photo-preview {
+    background: var(--soft);
+    border-radius: 12px;
+    min-height: 88px;
+    padding: 14px;
+  }
+  .detail-page .photo-compact .photo-preview {
+    display: none;
+  }
+  .detail-page .photo-compact .photo-preview:has(img) {
+    display: flex;
+  }
+  .detail-page .photo-area > p {
+    margin: 6px 0 0;
+  }
+  .detail-page .photo-compact > p {
+    margin: 0;
+  }
+  .detail-page .photo-compact > .link {
+    font-size: 13px;
+  }
+  .dictation-sheet {
+    position: fixed;
+    inset: auto 0 0;
+    margin: 0 auto;
+    padding: 0;
+    width: min(100%, 620px);
+    max-width: 100%;
+    max-height: min(90dvh, 880px);
+    border: 0;
+    border-radius: 24px 24px 0 0;
+    background: var(--surface);
+    color: var(--text);
+    overflow: hidden;
+    box-shadow: 0 -12px 50px #0003;
+  }
+  .dictation-sheet[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  .dictation-sheet::backdrop {
+    background: #08191b99;
+  }
+  .sheet-grip {
+    width: 36px;
+    height: 4px;
+    flex-shrink: 0;
+    border-radius: 2px;
+    background: var(--line);
+    margin: 10px auto 0;
+  }
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 20px 10px;
+    flex-shrink: 0;
+  }
+  .sheet-head h2 {
+    font-size: 21px;
+  }
+  .sheet-head h2:focus {
+    outline: none;
+  }
+  .sheet-content {
+    padding: 0 20px 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    min-height: 0;
+  }
+  .sheet-content h3 {
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .transcript-label {
+    min-height: 32px;
+  }
+  .transcript-label .recording {
+    color: var(--danger);
+  }
+  .sheet-content .live-text {
+    margin: 8px 0;
+    min-height: 68px;
+    padding: 12px 14px;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  .transcript-input {
+    width: 100%;
+    min-height: 100px;
+    margin: 8px 0;
+    padding: 12px 14px;
+    font: inherit;
+    font-size: 16px;
+    background: var(--soft);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    resize: vertical;
+  }
+  .recording-status {
+    font-size: 12px;
+    margin: 8px 0 24px;
+  }
+  .recognized-list {
+    margin: 8px 0 24px;
+  }
+  .recognized-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--line);
+    padding: 10px 0;
+  }
+  .recognized-field > .icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--accent);
+  }
+  .recognized-value {
+    margin: 0;
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .recognized-value dt {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .recognized-value dd {
+    margin: 3px 0 0;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .recognized-value input {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--text);
+    background: var(--soft);
+    font: inherit;
+    font-size: 16px;
+  }
+  .recognized-field .link {
+    flex-shrink: 0;
+    font-size: 12px;
+    min-height: 44px;
+  }
+  .unrecognized {
+    margin: 0 0 24px;
+  }
+  .unrecognized ul {
+    padding-left: 20px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  .sheet-error {
+    color: var(--danger);
+    font-size: 14px;
+  }
+  .sheet-alternatives {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 16px;
+  }
+  .sheet-alternatives .link {
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .transcript-label .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sheet-footer {
+    flex-shrink: 0;
+    padding: 12px 20px max(16px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .sheet-footer .btn {
+    margin: 0;
+    min-height: 54px;
+  }
+  .just-updated {
+    background: var(--tint);
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .toast {
+    bottom: 96px;
+    pointer-events: none;
+  }
+  @media (max-width: 600px) {
+    .detail-dock {
+      padding: 10px 16px max(10px, env(safe-area-inset-bottom));
+    }
+    .detail-page {
+      padding-bottom: 128px;
+    }
+    .detail-dock .unified-controls .btn {
+      min-height: 54px;
+    }
+  }
 </style>
 </head>
 <body>
@@ -1467,7 +2565,7 @@
     const { h, render } = preact,
       { useState, useEffect, useLayoutEffect, useRef } = preactHooks,
       html = htm.bind(h);
-    const STORAGE_NAME = "auftragsmappe-v3",
+    const STORAGE_NAME = "auftragsmappe-runde3-v1",
       NOTES_STORAGE_NAME = "auftragsmappe-anmerkungen-v3";
     const ICONS = {
       folder: "M3 7V5a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7Z",
@@ -1634,8 +2732,12 @@
     };
     function fresh() {
       return {
-        version: 3,
-        view: "role",
+        version: 4,
+        view: "today",
+        transcripts: [],
+        pending: [],
+        locked: {},
+        activeCustomer: "",
         role: "field",
         step: 0,
         furthest: 0,
@@ -1644,7 +2746,7 @@
         confirmed: {},
         wheels: [{}, {}, {}, {}],
         measurements: {},
-        paintChecked: true,
+        paintChecked: false,
         allProduct: false,
         priceStatus: "idle",
         priceApproved: false,
@@ -1662,10 +2764,25 @@
       };
     }
     function validSaved() {
-      const s = read(STORAGE_NAME, null);
-      return s && s.version === 3 && Array.isArray(s.wheels) && s.wheels.length === 4
-        ? { ...fresh(), ...s }
-        : fresh();
+      const s = read(STORAGE_NAME, null),
+        object = (v) => v && typeof v === "object" && !Array.isArray(v);
+      if (
+        !s ||
+        s.version !== 4 ||
+        !object(s.d) ||
+        !Array.isArray(s.wheels) ||
+        s.wheels.length !== 4 ||
+        !s.wheels.every(object)
+      )
+        return fresh();
+      const base = fresh(),
+        n = { ...base, ...s };
+      for (const key of ["captures", "confirmed", "measurements", "signatures", "consents", "locked"])
+        if (!object(n[key])) n[key] = base[key];
+      for (const key of ["transcripts", "pending", "agentHistory"]) if (!Array.isArray(n[key])) n[key] = [];
+      if (!["today", "hub", "new", "flow", "office"].includes(n.view)) n.view = "today";
+      if (!Number.isInteger(n.step) || n.step < 0 || n.step >= STEPS.length) n.step = 0;
+      return n;
     }
     function Notice({ kind = "", icon = "alert", children }) {
       return html`<div class=${"notice " + kind}>
@@ -1689,7 +2806,7 @@
       return html`<label class=${"field " + (wide ? "wide" : "")} for=${fieldId}
         ><span>${label}</span>${options
           ? html`<select id=${fieldId} value=${value} onChange=${(e) => onChange(e.target.value)}>
-              ${options.map((x) => html`<option value=${x}>${x}</option>`)}
+              ${["", ...options].map((x) => html`<option value=${x}>${x || "Bitte auswählen"}</option>`)}
             </select>`
           : type === "textarea"
             ? html`<textarea id=${fieldId} value=${value} onInput=${(e) => onChange(e.target.value)} />`
@@ -1814,7 +2931,7 @@
             draw.current = false;
             restore();
           }}
-        /><span class="signature-label">Hier mit dem Finger unterschreiben</span>
+        />${!value && html`<span class="signature-label">Hier mit dem Finger unterschreiben</span>`}
       </div>`;
     }
     function demoSignature() {
@@ -1874,6 +2991,791 @@
         <p class="measure-label">Fahrtrichtung oben · links und rechts in Fahrtrichtung</p>
       </div>`;
     }
+    const AREAS = [
+      ["vehicle", "Fahrzeug", "Schein, FIN, HU und Kilometer", [1, 2, 3, 4], "car"],
+      ["accident", "Unfall", "Unterlagen, Gegner und Versicherung", [5], "doc"],
+      ["wheels", "Räder", "Produkt, DOT und Profil je Rad", [6, 7, 8, 9], "wheel"],
+      ["paint", "Lackdicke", "11 Messpunkte am Fahrzeug", [10], "car"],
+      ["damage", "Schaden & Zustand", "Schäden, Vorschäden und Beurteilung", [11, 12], "edit"],
+      ["questions", "Fragen", "Rollen, Eigentum und Versand", [13, 14, 15, 16, 17], "users"],
+      ["review", "Prüfen", "Nur noch die offenen Angaben", [18], "check"],
+      ["signature", "Unterschrift", "Auftrag und Honorar", [19, 20], "edit"],
+      ["power", "Vollmacht", "Eigene Unterschrift für die Kanzlei", [21, 22], "doc"],
+    ];
+    const EXAMPLES = {
+      hub: "Kilometerstand 84.210, Zustand gut, verkehrssicher, fahrbereit, zwei Schlüssel",
+      customer: "Name Jana Wieczorek",
+      schein: "Name Jana Wieczorek, Straße Musterweg, Hausnummer 18, PLZ 40237, Wohnort Düsseldorf",
+      plate: "HU März 2027",
+      tacho: "Kilometerstand 84.210",
+      unfall: "Unfalltag 28.12.2026, Uhrzeit 14:30, Unfallort Musterstraße Düsseldorf, Versicherung Allianz",
+      wheel0: "Vorne links Continental Premium Contact 205/55 R16, Profil 6 Millimeter, DOT 14 24",
+      wheel1: "Vorne rechts Continental Premium Contact 205/55 R16, Profil 6 Millimeter, DOT 14 24",
+      wheel2: "Hinten rechts Continental Premium Contact 205/55 R16, Profil 4 Millimeter, DOT 14 24",
+      wheel3: "Hinten links Continental Premium Contact 205/55 R16, Profil 4 Millimeter, DOT 14 24",
+      paint:
+        "Motorhaube 118, Kotflügel vorne links 124, Kotflügel vorne rechts 240, Tür vorne links 128, Tür vorne rechts 126, Dach 112, Tür hinten links 131, Tür hinten rechts 129, Fondseite links 135, Fondseite rechts 133, Heckklappe 120",
+      damage: "Schaden: Stoßfänger vorne links und Kotflügel links beschädigt",
+      condition:
+        "Zustand gut, verkehrssicher, fahrbereit, zwei Schlüssel, Vorschaden: Stoßfänger hinten 2023 repariert, sagt die Kundin",
+      roles: "Alle Rollen bei der Halterin",
+      ownership: "Nicht geleast, nicht finanziert, kein E-Auto, keine Vorsteuer",
+      visit: "Besichtigung beim Kunden, Werkstatt Musterwerkstatt Flingern",
+      lawyer: "Anwalt Lobeck",
+      delivery: "Versand per Mail",
+      review: "Nicht geleast, kein E-Auto, Versand per Mail, Anwalt Lobeck",
+    };
+    function parseVoice(raw, context = "hub") {
+      const changes = [],
+        unknown = [];
+      const nums = {
+        null: "0",
+        ein: "1",
+        eine: "1",
+        einen: "1",
+        eins: "1",
+        zwei: "2",
+        drei: "3",
+        vier: "4",
+        fünf: "5",
+        sechs: "6",
+        sieben: "7",
+        acht: "8",
+        neun: "9",
+        zehn: "10",
+      };
+      let text = raw.replace(
+        /\b(null|ein|eine|einen|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn)\b/gi,
+        (m) => nums[m.toLowerCase()],
+      );
+      let currentWheel = context.startsWith("wheel") ? [Number(context.slice(-1))] : [];
+      let copyProduct = false;
+      const add = (kind, key, value, label, area, index) =>
+        changes.push({ kind, key, value, label, area, index });
+      const d = (key, value, label, area) => add("d", key, value, label, area);
+      // Commas inside decimal numbers belong to the value, not to a new clause.
+      const narrative = /(Vorschaden|Schaden|Notiz)\s*:\s*([\s\S]+)$/i.exec(text);
+      if (narrative) {
+        const body = narrative[2]
+          .replace(
+            /[,;]?\s*(?:sagt (?:die |der )?(?:kundin|kunde)|laut kund(?:in|e)|stelle ich fest)[.!]?\s*$/i,
+            "",
+          )
+          .trim();
+        const kind = narrative[1].toLowerCase();
+        if (kind === "schaden") d("damageText", body, "Schadenbeschreibung", "Schaden & Zustand");
+        else if (kind === "notiz") unknown.push(body);
+        else if (/sagt (?:die |der )?(?:kundin|kunde)|laut kund/i.test(narrative[2]))
+          d("previousCustomer", body, "Vorschaden · Kundenaussage", "Schaden & Zustand");
+        else if (/stelle ich fest|eigene feststellung/i.test(narrative[2]))
+          d("previousExpert", body, "Vorschaden · eigene Feststellung", "Schaden & Zustand");
+        else unknown.push("Vorschaden: " + body + " – Kundenaussage oder eigene Feststellung?");
+        text = text.slice(0, narrative.index);
+      }
+      const chunks = text.split(/(?<!\d),|,(?!\d)|;|\n|\.(?=\s+[A-ZÄÖÜ])/);
+      for (let chunk of chunks) {
+        let rest = chunk.trim();
+        if (!rest) continue;
+        const consume = (re, fn) => {
+          rest = rest.replace(re, (...a) => {
+            fn(a);
+            return " ";
+          });
+        };
+        let paint = false;
+        POINTS.forEach(([name], index) => {
+          const re = new RegExp(
+            name + "\\s*(?:ist|beträgt|:)??\\s*(\\d{1,4}(?:[.,]\\d+)?)\\s*(?:µm|Mikrometer)?",
+            "ig",
+          );
+          consume(re, (a) => {
+            const n = Number(a[1].replace(",", "."));
+            if (n > 0 && n <= 3000) {
+              paint = true;
+              add("paint", String(index), n, name + " · µm", "Lackdicke", index);
+            } else unknown.push(chunk.trim());
+          });
+        });
+        if (!paint) {
+          consume(/\b(vorne|hinten)\s+(links|rechts)\b/gi, (a) => {
+            currentWheel = [
+              a[1].toLowerCase() === "vorne"
+                ? a[2].toLowerCase() === "links"
+                  ? 0
+                  : 1
+                : a[2].toLowerCase() === "rechts"
+                  ? 2
+                  : 3,
+            ];
+          });
+          consume(/\b(alle\s+(?:räder|reifen)\s+gleich|alle\s+gleich)\b/gi, () => {
+            copyProduct = true;
+          });
+          if (/\b(?:vorne|hinten)\s+(?:profil\s*)?\d+(?:[.,]\d+)?\s*(?:mm|millimeter)/i.test(rest)) {
+            consume(/\b(vorne|hinten)\b/i, (a) => {
+              currentWheel = a[1].toLowerCase() === "vorne" ? [0, 1] : [2, 3];
+            });
+          }
+          const w = (key, value, label) => {
+            if (currentWheel.length)
+              currentWheel.forEach((i) => add("wheel", key, value, WHEELS[i] + " · " + label, "Räder", i));
+            else unknown.push(label + ": " + value + " – für welches Rad?");
+          };
+          consume(/\b(Continental|Michelin|Bridgestone|Goodyear|Pirelli|Hankook|Dunlop)\b/gi, (a) =>
+            w("brand", a[1][0].toUpperCase() + a[1].slice(1).toLowerCase(), "Hersteller"),
+          );
+          consume(
+            /\b(Premium\s*Contact(?:\s*[67])?|Primacy(?:\s*[45])?|Pilot\s*Sport(?:\s*\d)?|Efficient\s*Grip|Turanza|Cinturato|Ventus)\b/gi,
+            (a) => w("model", a[1].replace(/premium\s*contact/i, "Premium Contact"), "Modell"),
+          );
+          consume(/\b(\d{3})\s*\/\s*(\d{2})\s*R\s*(\d{2})\b/gi, (a) =>
+            w("size", `${a[1]}/${a[2]} R${a[3]}`, "Größe"),
+          );
+          consume(/\b(?:index\s*)?(\d{2,3})\s*([HVWY])\b/gi, (a) =>
+            w("index", a[1] + " " + a[2].toUpperCase(), "Index"),
+          );
+          consume(/(?<![\w.,-])(?:profil(?:tiefe)?\s*)?(-?\d+(?:[.,]\d+)?)\s*(?:millimeter|mm)\b/gi, (a) => {
+            const n = Number(a[1].replace(",", "."));
+            if (n >= 0 && n <= 20) w("profile", String(n), "Profil in mm");
+            else unknown.push("Profiltiefe prüfen: " + a[1] + " mm");
+          });
+          consume(/\bDOT\s*(\d{2})\s*(\d{2})\b/gi, (a) => {
+            if (+a[1] > 0 && +a[1] <= 53) w("dot", a[1] + a[2], "DOT");
+            else unknown.push("DOT-Woche prüfen: " + a[1] + a[2]);
+          });
+        }
+        consume(
+          /\b(?:kilometerstand|gesamt(?:kilometer)?|km)\s*(?:ist|beträgt|:)?\s*(\d{1,3}(?:[. ]\d{3})+|\d{1,7})\s*(?:kilometer|km)?\b/gi,
+          (a) => d("km", a[1].replace(/[. ]/g, ""), "Kilometerstand", "Fahrzeug"),
+        );
+        consume(
+          /\bHU\s+(Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember|\d{1,2})[\s/.-]+(20\d{2})\b/gi,
+          (a) => {
+            const months = [
+              "januar",
+              "februar",
+              "märz",
+              "april",
+              "mai",
+              "juni",
+              "juli",
+              "august",
+              "september",
+              "oktober",
+              "november",
+              "dezember",
+            ];
+            const m = Number(a[1]) || months.indexOf(a[1].toLowerCase()) + 1;
+            if (m >= 1 && m <= 12) d("hu", String(m).padStart(2, "0") + "/" + a[2], "Nächste HU", "Fahrzeug");
+            else unknown.push(a[0]);
+          },
+        );
+        consume(
+          /\b(?:allgemeiner\s+)?Zustand\s*(?:ist|:)?\s*(gut|mittel|schlecht|gebrauchsspuren)\b/gi,
+          (a) =>
+            d("general", a[1][0].toUpperCase() + a[1].slice(1).toLowerCase(), "Zustand", "Schaden & Zustand"),
+        );
+        consume(/\b(nicht\s+)?verkehrssicher\b/gi, (a) =>
+          d(
+            "safe",
+            a[1] ? "Nicht verkehrssicher" : "Verkehrssicher",
+            "Verkehrssicherheit",
+            "Schaden & Zustand",
+          ),
+        );
+        consume(/\b(nicht\s+)?fahrbereit\b/gi, (a) =>
+          d("drive", a[1] ? "Nicht fahrbereit" : "Fahrbereit", "Fahrbereitschaft", "Schaden & Zustand"),
+        );
+        consume(/\b(\d+)\s+Schlüssel\b/gi, (a) => d("keys", a[1], "Schlüssel", "Schaden & Zustand"));
+        consume(/\b(?:unfalltag|unfall am)\s*(\d{1,2}[./]\d{1,2}[./]\d{4})/gi, (a) =>
+          d("accident", a[1].replaceAll("/", "."), "Unfalltag", "Unfall"),
+        );
+        consume(/\b(?:uhrzeit\s*)?(\d{1,2}[:.]\d{2})(?:\s*Uhr)?\b/gi, (a) => {
+          if (/^\d{1,2}:\d{2}$/.test(a[1]) && +a[1].split(":")[0] < 24 && +a[1].split(":")[1] < 60)
+            d("time", a[1], "Uhrzeit", "Unfall");
+          else unknown.push(a[0]);
+        });
+        consume(/\bUnfallort\s*:?\s*(.+)/i, (a) => d("place", a[1].trim(), "Unfallort", "Unfall"));
+        consume(
+          /\b(?:versicherung|versicherer)\s+(Allianz|HUK(?:-Coburg)?|AXA|DEVK|Beispiel Versicherung AG)\b/gi,
+          (a) => d("insurer", a[1], "Versicherung", "Unfall"),
+        );
+        consume(/\b(nicht\s+|kein(?:e)?\s+)?(?:geleast|leasing)(?:\s+(ja|nein))?\b/gi, (a) =>
+          d("leased", a[1] || a[2]?.toLowerCase() === "nein" ? "Nein" : "Ja", "Geleast", "Fragen"),
+        );
+        consume(/\b(nicht\s+|kein(?:e)?\s+)?(?:finanziert|finanzierung)(?:\s+(ja|nein))?\b/gi, (a) =>
+          d("financed", a[1] || a[2]?.toLowerCase() === "nein" ? "Nein" : "Ja", "Finanziert", "Fragen"),
+        );
+        consume(/\b(kein(?:e)?\s+|nicht\s+)?(?:E[ -]?(?:Auto|Fahrzeug)|Elektroauto)\b/gi, (a) =>
+          d("battery", a[1] ? "Kein E-Fahrzeug" : "Noch zu klären", "E-Fahrzeug / Batterie", "Fragen"),
+        );
+        consume(/\bbatterie\s+(gemietet|eigentum|gekauft)/gi, (a) =>
+          d("battery", a[1].toLowerCase() === "gemietet" ? "Gemietet" : "Eigentum", "Batterie", "Fragen"),
+        );
+        consume(/\b(kein(?:e)?\s+|nicht\s+)?vorsteuer(?:abzugsberechtigt)?(?:\s+(ja|nein))?\b/gi, (a) =>
+          d("tax", a[1] || a[2]?.toLowerCase() === "nein" ? "Nein" : "Ja", "Vorsteuer", "Fragen"),
+        );
+        consume(/\bVersand\s*(?:per|mit)?\s*(?:E[ -]?)?(Mail|Post)\b/gi, (a) =>
+          d("send", a[1].toLowerCase() === "post" ? "Post" : "E-Mail", "Versandweg", "Fragen"),
+        );
+        consume(/\b(?:anwalt|anwältin)\s+(Lobeck(?: Herkendell)?|Meyer|Baron[ -]Nieland|keiner)/gi, (a) =>
+          d(
+            "lawyer",
+            /lobeck/i.test(a[1])
+              ? "Lobeck Herkendell"
+              : /meyer/i.test(a[1])
+                ? "RAin Meyer"
+                : /baron/i.test(a[1])
+                  ? "RAin Baron-Nieland"
+                  : "Keiner",
+            "Rechtsbeistand",
+            "Fragen",
+          ),
+        );
+        consume(/\b(?:kein(?:en)?\s+anwalt|ohne\s+anwalt)\b/gi, () =>
+          d("lawyer", "Keiner", "Rechtsbeistand", "Fragen"),
+        );
+        consume(/\b(?:besichtigung|besichtigungsort)\s+(beim Kunden|in der Werkstatt)/gi, (a) =>
+          d("visit", /kunden/i.test(a[1]) ? "Beim Kunden" : "In der Werkstatt", "Besichtigungsort", "Fragen"),
+        );
+        consume(/\bWerkstatt\s*:?\s*(.+)/i, (a) => {
+          const name = a[1].trim();
+          d(
+            "workshop",
+            name === "Musterwerkstatt Flingern" ? name : "Andere Werkstatt",
+            "Werkstatt",
+            "Fragen",
+          );
+          if (name !== "Musterwerkstatt Flingern")
+            d("workshopAddress", name, "Werkstatt und Anschrift", "Fragen");
+        });
+        consume(/Alle Rollen bei der Halterin/gi, () =>
+          d("roles", "Alle Rollen bei der Kundin", "Rollen-Zuordnung (prüfen)", "Fragen"),
+        );
+        consume(/Auftraggeber ist nicht die Halterin/gi, () => {
+          d("roles", "Abweichende Person", "Rollen-Zuordnung (prüfen)", "Fragen");
+          unknown.push("Wer ist Auftraggeber, Anspruchsteller und Rechnungsempfänger?");
+        });
+
+        consume(/\bName\s+([^\s]+)\s+(.+)/i, (a) => {
+          d("first", a[1], "Vorname", "Fahrzeug");
+          d("last", a[2].trim(), "Nachname", "Fahrzeug");
+        });
+        consume(/\bStraße\s+(.+)/i, (a) => d("street", a[1].trim(), "Straße", "Fahrzeug"));
+        consume(/\bHausnummer\s+(\S+)/i, (a) => d("house", a[1], "Hausnummer", "Fahrzeug"));
+        consume(/\bPLZ\s+(\d{5})/i, (a) => d("zip", a[1], "PLZ", "Fahrzeug"));
+        consume(/\bWohnort\s+(.+)/i, (a) => d("city", a[1].trim(), "Wohnort", "Fahrzeug"));
+        consume(/\bVorschaden\s*:\s*(.+)/i, (a) => {
+          const attribution = /sagt (?:die |der )?(?:kundin|kunde)|laut kund/i.test(raw)
+            ? "previousCustomer"
+            : /stelle ich fest|eigene feststellung/i.test(raw)
+              ? "previousExpert"
+              : null;
+          if (attribution)
+            d(
+              attribution,
+              a[1].trim(),
+              attribution === "previousCustomer"
+                ? "Vorschaden · Kundenaussage"
+                : "Vorschaden · eigene Feststellung",
+              "Schaden & Zustand",
+            );
+          else unknown.push("Vorschaden: " + a[1] + " – Kundenaussage oder eigene Feststellung?");
+        });
+        rest = rest.replace(/sagt (?:die |der )?(?:kundin|kunde)|laut kund(?:in|e)|stelle ich fest/gi, " ");
+        consume(/\bSchaden\s*:\s*(.+)/i, (a) =>
+          d("damageText", a[1].trim(), "Schadenbeschreibung", "Schaden & Zustand"),
+        );
+        consume(/\bNotiz\s*:\s*(.+)/i, (a) => unknown.push(a[1].trim()));
+        rest = rest
+          .replace(/\b(?:und|ist|der|die|das|bitte)\b/gi, " ")
+          .replace(/[\s:,.!–-]+/g, " ")
+          .trim();
+        if (rest) unknown.push(rest);
+      }
+      const limited = {
+        schein: ["first", "last", "street", "house", "zip", "city"],
+        customer: ["first", "last"],
+        plate: ["hu"],
+        delivery: ["send"],
+      };
+      const allowed = limited[context];
+      const filtered = changes.filter((c) => {
+        if (!allowed || (c.kind === "d" && allowed.includes(c.key))) return true;
+        unknown.push(c.label + ": bitte im passenden Bereich erfassen");
+        return false;
+      });
+      return {
+        changes: filtered,
+        copyProduct: allowed ? false : copyProduct,
+        unknown: [...new Set(unknown)],
+      };
+    }
+    function SpeechBox({
+      context = "hub",
+      onResult,
+      onPreview,
+      example = EXAMPLES[context] || EXAMPLES.hub,
+      pulse = 0,
+      photo,
+      label = "Einfach erzählen",
+      compact = false,
+      suspended = false,
+      action,
+    }) {
+      const [open, setOpen] = useState(false),
+        [active, setActive] = useState(false),
+        [text, setText] = useState(""),
+        [typing, setTyping] = useState(false),
+        [message, setMessage] = useState(""),
+        [demo, setDemo] = useState(false),
+        [edits, setEdits] = useState({}),
+        [editingField, setEditingField] = useState(null);
+      const rec = useRef(null),
+        tick = useRef(null),
+        hold = useRef(null),
+        held = useRef(false),
+        suppress = useRef(false),
+        alive = useRef(true),
+        draft = useRef(""),
+        running = useRef(false),
+        method = useRef("Texteingabe"),
+        callback = useRef(onResult),
+        preview = useRef(onPreview),
+        sheet = useRef(null);
+      callback.current = onResult;
+      preview.current = onPreview;
+      function show(value) {
+        draft.current = value;
+        setText(value);
+        setEdits({});
+        setEditingField(null);
+        preview.current?.(value);
+      }
+      function stop() {
+        clearInterval(tick.current);
+        clearTimeout(hold.current);
+        if (rec.current) {
+          rec.current.onresult = null;
+          rec.current.onend = null;
+          rec.current.onerror = null;
+          try {
+            rec.current.abort();
+          } catch {}
+          rec.current = null;
+        }
+        running.current = false;
+        setActive(false);
+        setDemo(false);
+      }
+      function close() {
+        stop();
+        setOpen(false);
+      }
+      function openEditor() {
+        show("");
+        setMessage("");
+        setTyping(true);
+        method.current = "Texteingabe";
+        setOpen(true);
+      }
+      useLayoutEffect(() => {
+        if (!open) return;
+        const el = sheet.current,
+          previous = document.activeElement,
+          scrollY = window.scrollY,
+          bodyStyle = document.body.getAttribute("style");
+        el.showModal();
+        Object.assign(document.body.style, {
+          position: "fixed",
+          top: `-${scrollY}px`,
+          width: "100%",
+          overflow: "hidden",
+        });
+        el.querySelector("[data-sheet-heading]")?.focus({ preventScroll: true });
+        const trapFocus = (event) => {
+          if (event.key !== "Tab") return;
+          const targets = Array.from(
+            el.querySelectorAll('button:not(:disabled), input, textarea, select, summary, [tabindex="0"]'),
+          ).filter((node) => node.getClientRects().length);
+          const first = targets[0],
+            last = targets.at(-1);
+          if (
+            event.shiftKey &&
+            (document.activeElement === first || document.activeElement.matches("[data-sheet-heading]"))
+          ) {
+            event.preventDefault();
+            last?.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first?.focus();
+          }
+        };
+        el.addEventListener("keydown", trapFocus);
+        return () => {
+          el.removeEventListener("keydown", trapFocus);
+          el.close();
+          if (bodyStyle === null) document.body.removeAttribute("style");
+          else document.body.setAttribute("style", bodyStyle);
+          window.scrollTo(0, scrollY);
+          if (previous?.isConnected) previous.focus({ preventScroll: true });
+        };
+      }, [open]);
+      useEffect(() => {
+        alive.current = true;
+        const hide = () => {
+          if (document.hidden) stop();
+        };
+        document.addEventListener("visibilitychange", hide);
+        return () => {
+          alive.current = false;
+          clearInterval(tick.current);
+          clearTimeout(hold.current);
+          if (rec.current) {
+            rec.current.onresult = null;
+            rec.current.onend = null;
+            rec.current.onerror = null;
+            try {
+              rec.current.abort();
+            } catch {}
+          }
+          document.removeEventListener("visibilitychange", hide);
+        };
+      }, []);
+      useEffect(() => {
+        if (suspended) close();
+      }, [suspended]);
+      function start() {
+        if (running.current) {
+          stop();
+          return;
+        }
+        setOpen(true);
+        setTyping(false);
+        setMessage("");
+        show("");
+        method.current = "Sprache";
+        const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!Speech) {
+          setMessage(
+            "Dieses Gerät bietet hier kein Browser-Diktat. Nutzen Sie das Beispiel oder tippen Sie Ihre Angaben.",
+          );
+          return;
+        }
+        try {
+          const r = new Speech();
+          rec.current = r;
+          r.lang = "de-DE";
+          r.continuous = true;
+          r.interimResults = true;
+          r.onresult = (e) => {
+            if (!alive.current || rec.current !== r) return;
+            show(
+              Array.from(e.results)
+                .map((x) => x[0].transcript)
+                .join(" "),
+            );
+          };
+          r.onerror = (e) => {
+            if (!alive.current || rec.current !== r) return;
+            setMessage(
+              e.error === "not-allowed" || e.error === "service-not-allowed"
+                ? "Das Mikrofon wurde nicht freigegeben. Nutzen Sie das Beispiel oder tippen Sie."
+                : e.error === "no-speech"
+                  ? "Es war nichts zu hören. Bitte erneut starten, ein Beispiel nutzen oder tippen."
+                  : "Das Diktat ist gerade nicht verfügbar. Ihr Text bleibt erhalten; Beispiel und Tippen funktionieren weiter.",
+            );
+            stop();
+          };
+          r.onend = () => {
+            if (!alive.current || rec.current !== r) return;
+            rec.current = null;
+            running.current = false;
+            setActive(false);
+          };
+          r.start();
+          running.current = true;
+          setActive(true);
+        } catch {
+          setMessage("Das Mikrofon konnte nicht starten. Nutzen Sie das Beispiel oder tippen Sie.");
+          stop();
+        }
+      }
+      function exampleStart() {
+        stop();
+        show("");
+        setTyping(false);
+        setOpen(true);
+        setMessage("");
+        setDemo(true);
+        setActive(true);
+        running.current = true;
+        method.current = "Demo-Diktat";
+        const words = example.split(" ");
+        let n = 0;
+        tick.current = setInterval(() => {
+          if (!alive.current) return;
+          show(words.slice(0, ++n).join(" "));
+          if (n >= words.length) {
+            clearInterval(tick.current);
+            running.current = false;
+            setActive(false);
+            setDemo(false);
+          }
+        }, 75);
+      }
+      useEffect(() => {
+        if (pulse) exampleStart();
+      }, [pulse]);
+      const parsed = parseVoice(text, context);
+      const fieldKey = (c) => c.kind + ":" + (c.index ?? "") + ":" + c.key;
+      const changes = parsed.changes.map((c) => ({ ...c, value: edits[fieldKey(c)] ?? c.value }));
+      const invalid = changes.some((c) => {
+        const value = String(c.value).trim(),
+          n = Number(value.replace(",", "."));
+        if (!value) return true;
+        if (c.kind === "paint") return !Number.isFinite(n) || n <= 0 || n > 3000;
+        if (c.key === "profile") return !Number.isFinite(n) || n < 0 || n > 20;
+        if (c.key === "dot")
+          return !/^\d{4}$/.test(value) || +value.slice(0, 2) < 1 || +value.slice(0, 2) > 53;
+        return false;
+      });
+      function apply() {
+        if (active || invalid || !text.trim()) return;
+        const result = {
+          ...parsed,
+          changes: changes.map((c) => ({
+            ...c,
+            value:
+              c.kind === "paint"
+                ? Number(String(c.value).replace(",", "."))
+                : c.key === "profile"
+                  ? String(Number(String(c.value).replace(",", ".")))
+                  : c.value,
+          })),
+        };
+        callback.current(text, method.current, result);
+        close();
+      }
+      const microphone = html`<button
+        class="btn voice-main"
+        aria-label=${label}
+        aria-haspopup="dialog"
+        onPointerDown=${(e) => {
+          if (e.button !== 0) return;
+          held.current = false;
+          suppress.current = false;
+          e.currentTarget.setPointerCapture(e.pointerId);
+          hold.current = setTimeout(() => {
+            held.current = true;
+            start();
+          }, 350);
+        }}
+        onPointerUp=${() => {
+          clearTimeout(hold.current);
+          if (held.current) {
+            stop();
+            suppress.current = true;
+            held.current = false;
+          }
+        }}
+        onPointerCancel=${() => {
+          clearTimeout(hold.current);
+          if (held.current) stop();
+          held.current = false;
+          suppress.current = true;
+        }}
+        onClick=${() => {
+          if (suppress.current) {
+            suppress.current = false;
+            return;
+          }
+          start();
+        }}
+      >
+        <${Icon} name="mic" />${label}
+      </button>`;
+      return html`<section class=${"speech " + (compact ? "compact" : "")} aria-label="Spracheingabe">
+        <div class=${"voice-controls " + (action ? "unified-controls" : "")}>
+          ${photo &&
+          html`<button class="icon-btn voice-photo" aria-label="Foto aufnehmen" onClick=${photo}>
+            <${Icon} name="camera" />
+          </button>`}
+          ${action
+            ? html`<button
+                data-primary
+                class="btn primary"
+                disabled=${!!action.disabled}
+                onClick=${action.fn}
+              >
+                ${action.text === "Beispiel diktieren" && html`<${Icon} name="mic" />`}${action.text}
+              </button>`
+            : microphone}
+          <button
+            class="icon-btn"
+            aria-label="Beispiel oder Texteingabe öffnen"
+            aria-haspopup="dialog"
+            onClick=${openEditor}
+          >
+            <${Icon} name="edit" />
+          </button>
+        </div>
+        ${open &&
+        html`<dialog
+          class="dictation-sheet"
+          ref=${sheet}
+          aria-labelledby=${"speech-title-" + context}
+          onCancel=${(e) => {
+            e.preventDefault();
+            close();
+          }}
+        >
+          <div class="sheet-grip" aria-hidden="true"></div>
+          <header class="sheet-head">
+            <h2 id=${"speech-title-" + context} data-sheet-heading tabindex="-1">Ihre Angaben</h2>
+            <button class="icon-btn" aria-label="Spracheingabe schließen" onClick=${close}>
+              <${Icon} name="close" />
+            </button>
+          </header>
+          <div class="sheet-content">
+            <div class="row between transcript-label">
+              <h3>${typing ? "Angaben tippen" : "Live-Transkript"}</h3>
+              ${active &&
+              html`<button class="link recording" aria-label="Aufnahme stoppen" onClick=${stop}>
+                <${Icon} name="stop" />Stopp
+              </button>`}
+            </div>
+            ${typing
+              ? html`<textarea
+                  class="transcript-input"
+                  aria-label="Angaben tippen"
+                  value=${text}
+                  onInput=${(e) => show(e.target.value)}
+                  placeholder="Ihre Angaben hier eingeben"
+                />`
+              : html`<p class="live-text" aria-live="polite">
+                  ${text || "Ihre gesprochenen Angaben erscheinen hier."}
+                </p>`}
+            <p class="small muted recording-status" role="status">
+              ${active
+                ? demo
+                  ? "Beispiel läuft · keine Aufnahme"
+                  : "Mikrofon aktiv – ich höre zu"
+                : message || "Bitte die erkannten Angaben prüfen."}
+            </p>
+            ${changes.length > 0 || parsed.copyProduct
+              ? html`<section class="recognized" aria-label="Erkannte Feldvorschläge">
+                  <h3>Erkannt</h3>
+                  <div class="recognized-list">
+                    ${changes.map((c, i) => {
+                      const key = fieldKey(c);
+                      return html`<div class="recognized-field" key=${key}>
+                        <${Icon} name="check" />
+                        <dl class="recognized-value">
+                          <dt>${c.label}</dt>
+                          <dd>
+                            ${editingField === key
+                              ? html`<input
+                                  id=${"speech-value-" + i}
+                                  aria-label=${c.label + " ändern"}
+                                  value=${c.value}
+                                  inputmode=${c.kind === "paint" || c.key === "profile"
+                                    ? "decimal"
+                                    : undefined}
+                                  onInput=${(e) => setEdits((old) => ({ ...old, [key]: e.target.value }))}
+                                />`
+                              : c.value}
+                          </dd>
+                        </dl>
+                        <button
+                          class="link"
+                          disabled=${active}
+                          aria-label=${c.label + (editingField === key ? " fertig" : " ändern")}
+                          onClick=${() => {
+                            setEditingField(editingField === key ? null : key);
+                            requestAnimationFrame(() =>
+                              sheet.current?.querySelector("#speech-value-" + i)?.focus(),
+                            );
+                          }}
+                        >
+                          ${editingField === key ? "Fertig" : "Ändern"}
+                        </button>
+                      </div>`;
+                    })}${parsed.copyProduct &&
+                    html`<div class="recognized-field">
+                      <${Icon} name="check" />
+                      <dl class="recognized-value">
+                        <dt>Alle Räder</dt>
+                        <dd>Reifenprodukt übernehmen</dd>
+                      </dl>
+                      <button
+                        class="link"
+                        disabled=${active}
+                        aria-label="Alle Räder ändern"
+                        onClick=${() => {
+                          setTyping(true);
+                          method.current = "Texteingabe";
+                          requestAnimationFrame(() =>
+                            sheet.current?.querySelector(".transcript-input")?.focus(),
+                          );
+                        }}
+                      >
+                        Ändern
+                      </button>
+                    </div>`}
+                  </div>
+                </section>`
+              : null}
+            ${!active &&
+            parsed.unknown.length > 0 &&
+            html`<section class="unrecognized">
+              <h3>Nicht verstanden</h3>
+              <ul>
+                ${parsed.unknown.map((value) => html`<li>${value}</li>`)}
+              </ul>
+              <p class="small muted">Bleibt als Rückfrage in der Mappe.</p>
+            </section>`}
+            ${invalid &&
+            html`<p class="sheet-error" role="alert">
+              Bitte die geänderten Werte prüfen: kein leeres Feld, Profil 0–20 mm, Lack 1–3000 µm, DOT mit
+              gültiger Kalenderwoche.
+            </p>`}
+            <details class="speech-help">
+              <summary>Was kann ich hier sagen?</summary>
+              <p>„${example}“</p>
+              <p class="small muted">
+                Nur erfundene Daten sprechen. Der Browser kann Ton an seinen Spracherkennungsdienst senden.
+                Aufnahme nur nach Ihrem Start. Im echten System versteht OpenAI auch freie Sätze.
+              </p>
+            </details>
+            <div class="sheet-alternatives">
+              <button class="link" disabled=${active} onClick=${start}>
+                <${Icon} name="mic" />Diktat starten
+              </button>
+              <button class="link" disabled=${active} onClick=${exampleStart}>Beispiel diktieren</button>
+              ${!typing &&
+              html`<button
+                class="link"
+                disabled=${active}
+                onClick=${() => {
+                  stop();
+                  setTyping(true);
+                  method.current = "Texteingabe";
+                }}
+              >
+                Stattdessen tippen
+              </button>`}
+            </div>
+          </div>
+          <footer class="sheet-footer">
+            <button class="btn primary full" disabled=${active || invalid || !text.trim()} onClick=${apply}>
+              Übernehmen
+            </button>
+          </footer>
+        </dialog>`}
+      </section>`;
+    }
+
     function App() {
       const [s, setS] = useState(validSaved),
         [theme, setTheme] = useState(() =>
@@ -1892,7 +3794,8 @@
         [noteStatus, setNoteStatus] = useState(""),
         [measurement, setMeasurement] = useState(""),
         [measureError, setMeasureError] = useState(""),
-        [storageOK, setStorageOK] = useState(true);
+        [storageOK, setStorageOK] = useState(true),
+        [demoPulse, setDemoPulse] = useState(0);
       const timer = useRef(null),
         toastTimer = useRef(null),
         file = useRef(null),
@@ -1921,7 +3824,9 @@
                 }[s.office]
               : s.view === "today"
                 ? "Heute"
-                : "Rolle wählen";
+                : s.view === "hub"
+                  ? "Auftragsübersicht"
+                  : "Neuer Kunde";
       useEffect(() => {
         document.documentElement.dataset.theme = theme;
         document.querySelector("meta[name=theme-color]").content = theme === "dark" ? "#1c2425" : "#ffffff";
@@ -1951,9 +3856,13 @@
       }, []);
       useEffect(() => {
         setEditing(false);
+        setDemoPulse(0);
         setError("");
         window.scrollTo(0, 0);
-        if (s.view === "flow" || s.view === "office") main.current?.focus({ preventScroll: true });
+        main.current?.focus({ preventScroll: true });
+        document
+          .querySelector('.detail-tabs .option[aria-pressed="true"]')
+          ?.scrollIntoView({ block: "nearest", inline: "nearest" });
       }, [s.step, s.view, s.office]);
       useEffect(() => {
         if (s.priceStatus !== "searching") return;
@@ -2003,6 +3912,7 @@
       }
       function alter(fn) {
         update((p) => {
+          if (p.finished || p.activeCustomer !== s.activeCustomer) return;
           fn(p);
           p.revision++;
           p.signatures = {};
@@ -2010,19 +3920,62 @@
           p.confirmed.review = false;
         });
       }
+      function recalculateOwnership(p) {
+        if (p.d.leased === "Ja") p.d.ownership = "Geleast";
+        else if (p.d.financed === "Ja") p.d.ownership = "Finanziert";
+        else if (p.d.leased === "Nein" && p.d.financed === "Nein") p.d.ownership = "Eigenes Fahrzeug";
+      }
+      function putValue(p, c) {
+        const { key, value } = c,
+          group = c.kind === "d" ? affected(key) : c.kind === "wheel" ? "wheel" + c.index : "paint";
+        const obj = c.kind === "d" ? p.d : c.kind === "wheel" ? p.wheels[c.index] : p.measurements;
+        obj[key] = value;
+        p.confirmed[group] = false;
+        if (c.kind === "wheel" && ["brand", "model", "size", "index"].includes(key)) {
+          p.priceApproved = false;
+          p.priceStatus = "searching";
+        }
+        if (c.kind !== "d") return;
+        if (["fin", "finSeen"].includes(key)) {
+          p.confirmed.fin = false;
+          p.d.finChoice = "";
+        }
+        if (["first", "last", "street", "house", "zip", "city"].includes(key)) {
+          p.confirmed.roles = false;
+          p.confirmed.email = false;
+          p.confirmed.delivery = false;
+        }
+        if (["email", "send"].includes(key)) {
+          p.confirmed.email = false;
+          p.confirmed.delivery = false;
+        }
+        if (["lawyer", "lawyerEmail", "otherLawyer"].includes(key)) {
+          p.confirmed.lawyerEmail = false;
+          p.confirmed.delivery = false;
+          if (key === "lawyer" && value !== "Keiner") p.d.lawyerEmail = "kanzlei@example.com";
+        }
+        if (key === "ownership") {
+          p.d.leased = value === "Geleast" ? "Ja" : "Nein";
+          p.d.financed = value === "Finanziert" ? "Ja" : "Nein";
+        }
+        if (["leased", "financed"].includes(key)) recalculateOwnership(p);
+      }
       function field(key, value) {
         alter((p) => {
-          p.d[key] = value;
-          if (key === "fin") {
-            p.confirmed.fin = false;
-            p.d.finChoice = "";
-          }
-          if (key === "email" || key === "send") p.confirmed.delivery = false;
-          if (["roles", "differentHolder"].includes(key)) p.confirmed.roles = false;
+          p.locked["d::" + key] = true;
+          putValue(p, { kind: "d", key, value });
         });
       }
       function go(n) {
-        if (n >= 19 && n < 23 && requirements().length) {
+        setDemoPulse(0);
+        if (n === 23 && !s.finished) {
+          complete();
+          return;
+        }
+        if (n === 20 && !s.consents.order) n = 19;
+        if (n === 22 && !s.consents.power) n = 21;
+
+        if (n >= 19 && n < 23 && (requirements().length || s.pending.length)) {
           n = 18;
           notify("Bitte zuerst die offenen Vertragsangaben prüfen.");
         }
@@ -2043,6 +3996,10 @@
         });
       }
       function next() {
+        if (s.step < 18) {
+          hub();
+          return;
+        }
         let n = s.step + 1;
         if (!hasLawyer && n === 21) n = 23;
         go(n);
@@ -2058,12 +4015,11 @@
         });
       }
       function begin() {
-        update((p) => {
-          p.view = "flow";
-          p.step = p.finished ? 23 : p.step;
-          p.furthest = Math.max(p.furthest, p.step);
-        });
+        if (!s.activeCustomer) chooseCustomer("jana");
+        else if (s.finished) go(23);
+        else hub();
       }
+
       function restart() {
         clearTimeout(timer.current);
         captureGeneration.current++;
@@ -2142,7 +4098,7 @@
           title: "Kilometerstand ablesen",
           help: "Nehmen Sie den Gesamt-Kilometerstand auf, nicht die Reichweite.",
           icon: "car",
-          keys: ["km", "kmSaid", "kmPlausible"],
+          keys: ["km", "kmSaid"],
           fields: [
             ["Abgelesen", "km"],
             ["Vom Kunden angegeben", "kmSaid"],
@@ -2167,7 +4123,7 @@
           title: "Schaden aufnehmen",
           help: "Beginnen Sie mit der Übersicht, dann folgen die beschädigten Stellen im Detail.",
           icon: "camera",
-          keys: ["damageText"],
+          keys: [],
           fields: [["Schadenbeschreibung", "damageText"]],
         },
       };
@@ -2204,13 +4160,33 @@
           if (token !== captureGeneration.current) return;
           alter((p) => {
             p.captures[target] = {
-              source: url ? "Eigenes Foto · Ergebnis simuliert" : "Beispielfoto",
+              source: url ? "Eigenes Foto" : "Beispielfoto",
               count: (p.captures[target]?.count || 0) + 1,
             };
-            config.keys.forEach((k) => {
-              if (p.d[k] === undefined) p.d[k] = DEMO[k];
-            });
-            if (index >= 0) {
+            const demoData =
+              p.activeCustomer === "nora"
+                ? {
+                    ...DEMO,
+                    first: "Nora",
+                    last: "Muster",
+                    plate: "D NM 731",
+                    make: "Škoda",
+                    model: "Fabia",
+                    email: "nora.muster@example.com",
+                    fin: "TMBEM6NJ0GZ123456",
+                    hsn: "8004",
+                    tsn: "ANH",
+                    firstReg: "16.06.2016",
+                    km: "62000",
+                  }
+                : DEMO;
+            if (!url)
+              config.keys.forEach((k) => {
+                if (!p.locked["d::" + k] && (p.d[k] === undefined || p.d[k] === "")) p.d[k] = demoData[k];
+              });
+            if (!url && target === "fin" && !p.d.finSeen) p.d.finSeen = demoData.fin;
+            if (!url && target === "tacho") p.confirmed.tacho = false;
+            if (index >= 0 && !url) {
               const old = p.wheels[index];
               p.wheels[index] = {
                 brand: "Continental",
@@ -2223,7 +4199,6 @@
                 rim: "Aluminium",
                 ...old,
                 dot: old.dot ?? ["1023", "1123", "0923", "1223"][index],
-                profile: old.profile ?? ["6.2", "6.0", "5.8", "5.7"][index],
               };
             }
             p.confirmed[target] = false;
@@ -2290,6 +4265,8 @@
       function wheelField(key, value) {
         alter((p) => {
           p.wheels[wheelIndex][key] = value;
+          p.locked["wheel:" + wheelIndex + ":" + key] = true;
+          p.confirmed["wheel" + wheelIndex] = false;
           if (["brand", "model", "size", "index"].includes(key)) {
             p.priceApproved = false;
             p.priceStatus = "searching";
@@ -2313,6 +4290,8 @@
         const i = modal.index;
         alter((p) => {
           p.measurements[i] = num;
+          p.locked["paint:" + i + ":" + i] = true;
+          p.confirmed.paint = false;
         });
         const nextPoint = POINTS.findIndex((_, j) => j > i && s.measurements[j] === undefined);
         if (nextPoint >= 0) {
@@ -2322,27 +4301,21 @@
         } else setModal(null);
       }
       function requirements() {
-        const missing = [];
-        const add = (test, text, step) => {
-          if (!test) missing.push({ text, step });
-        };
-        add(
-          ["first", "last", "street", "house", "zip", "city"].every((k) => d[k]?.trim()),
-          "Kundendaten vervollständigen",
-          0,
-        );
-        add(/^[A-HJ-NPR-Z0-9]{17}$/.test(d.fin || "") && s.confirmed.schein, "Fahrzeugschein prüfen", 1);
-        add(!!d.finChoice && s.confirmed.fin, "FIN-Konflikt klären", 3);
-        add(!!d.accident && !!d.insurer && s.confirmed.unfall, "Unfallunterlagen prüfen", 5);
-        add(s.confirmed.roles, "Rollen bestätigen", 13);
-        add(s.confirmed.ownership, "Eigentum und Vorsteuer prüfen", 14);
-        add(
-          s.confirmed.delivery && (d.send === "Post" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email || "")),
-          "Versandempfänger bestätigen",
-          17,
-        );
-        return missing;
+        const entries = [
+          [1, "Sind die Stammdaten im Fahrzeugschein richtig?"],
+          [3, "Stimmt die FIN am Fahrzeug mit dem Schein überein?"],
+          [5, "Sind Unfalltag, Gegner und Versicherung geprüft?"],
+          [13, "Wer beauftragt und bekommt die Rechnung?"],
+          [14, "Sind Eigentum, E-Auto und Vorsteuer geklärt?"],
+          [15, "Wo wird besichtigt, welche Werkstatt ist beauftragt?"],
+          [16, "Ist ein Anwalt beauftragt?"],
+          [17, "Sind Versandweg und alle Empfänger bestätigt?"],
+        ];
+        return entries
+          .filter(([n]) => !s.confirmed[STEPS[n][0]] || blockIssue(STEPS[n][0]))
+          .map(([step, text]) => ({ step, text }));
       }
+
       function technicalOpen() {
         return [
           !s.confirmed.tacho && "Kilometerstand",
@@ -2353,7 +4326,7 @@
         ].filter(Boolean);
       }
       function complete() {
-        if (requirements().length) {
+        if (requirements().length || s.pending.length || !s.confirmed.review) {
           go(18);
           return;
         }
@@ -2381,12 +4354,16 @@
             measurements: { ...p.measurements },
             signatures: { ...p.signatures },
             revision: p.revision,
+            transcripts: JSON.parse(JSON.stringify(p.transcripts)),
           };
           p.agent = "ready";
           p.agentTick = 0;
           p.agentHistory = [];
         });
-        go(23);
+        update((p) => {
+          p.step = 23;
+          p.view = "flow";
+        });
       }
       async function saveNote() {
         if (!note.trim()) {
@@ -2470,270 +4447,7 @@
         };
         return configs[target] || [];
       }
-      useEffect(() => {
-        const keys = ensureForm(id);
-        if (s.view === "flow" && keys.some((k) => d[k] === undefined)) defaults(keys);
-      }, [id, s.view]);
-      function cameraBody() {
-        const w = s.wheels[wheelIndex];
-        return html`<div>
-          ${wheelIndex >= 0 &&
-          html`<div class="wheel-progress">
-            ${["V. links", "V. rechts", "H. rechts", "H. links"].map(
-              (x, i) =>
-                html`<span class=${i === wheelIndex ? "active" : ""}
-                  >${x}${s.confirmed["wheel" + i]
-                    ? html`<span class="sr"> erfasst</span><${Icon} name="check" />`
-                    : ""}</span
-                >`,
-            )}
-          </div>`}${!cap || busy
-            ? html`<div class="camera" aria-busy=${busy}>
-                ${images[id]
-                  ? html`<img src=${images[id]} alt="Ihr ausgewähltes Foto; die Erkennung wird simuliert" />`
-                  : html`<div class=${"viewfinder " + (wheelIndex >= 0 ? "wheel" : "")}>
-                      <div>
-                        <${Icon} name=${cam.icon} /><small
-                          >${wheelIndex >= 0 ? "Reifenflanke im Rahmen" : "Alle Angaben im Rahmen"}</small
-                        >
-                      </div>
-                    </div>`}${busy && html`<div class="scan-line" />`}
-                <div class="camera-footer">
-                  <span>${busy ? "Angaben werden gelesen …" : "Kamera oder Bild auswählen"}</span
-                  ><button
-                    class="shutter"
-                    aria-label="Kamera oder Bilddatei öffnen"
-                    disabled=${busy}
-                    onClick=${() => file.current.click()}
-                  /><span>Foto</span>
-                </div>
-              </div>`
-            : html`<div class="result-head">
-                  <div class="crop">
-                    ${images[id]
-                      ? html`<img src=${images[id]} alt="Bildausschnitt der Aufnahme" />`
-                      : html`<${Icon} name=${cam.icon} />`}
-                  </div>
-                  <div>
-                    <h2>${id === "fin" ? "Zwei Angaben vergleichen" : "Aus dem Foto erkannt"}</h2>
-                    <p>${cap.source} · bitte prüfen</p>
-                  </div>
-                </div>
-                ${id === "fin"
-                  ? html`<${Facts}
-                        items=${[
-                          ["Fahrzeugschein", d.fin],
-                          ["Scheiben-Foto", "WVWZZZAUZGW123458"],
-                        ]}
-                      />${!d.finChoice
-                        ? html`<div class="conflict">
-                            <h2>
-                              ${d.fin === "WVWZZZAUZGW123458"
-                                ? "Die Nummern stimmen überein"
-                                : "Die Fahrzeugnummern weichen ab"}
-                            </h2>
-                            <p class="small space">
-                              ${d.fin === DEMO.fin
-                                ? "Am Fahrzeug ist die letzte Ziffer eine 6. Im Beispielfoto wurde eine 8 gelesen."
-                                : "Vergleichen Sie beide Angaben direkt am Fahrzeug und bestätigen Sie die richtige Nummer."}
-                            </p>
-                            <button class="btn" onClick=${() => field("finChoice", "Schein bestätigt")}>
-                              Schein stimmt: ${d.fin}</button
-                            ><button
-                              class="btn"
-                              onClick=${() => {
-                                alter((p) => {
-                                  p.d.fin = "WVWZZZAUZGW123458";
-                                  p.d.finChoice = "Scheibe bestätigt";
-                                });
-                              }}
-                            >
-                              Scheibe stimmt: WVWZZZAUZGW123458
-                            </button>
-                          </div>`
-                        : html`<${Notice} kind="success" icon="check">Abgeglichen: ${d.fin}. Ihre Entscheidung wird protokolliert.</${Notice}>`}`
-                  : wheelIndex >= 0
-                    ? html`<${Facts}
-                          items=${[
-                            ["Reifen", `${w.brand} ${w.model}`],
-                            ["Größe / Index", `${w.size} ${w.index}`],
-                            ["Saison / Kennzeichnung", `${w.season} · ${w.marking}`],
-                            ["Felge / Eigenschaft", `${w.rim} · ${w.property}`],
-                          ]}
-                        />
-                        <div class="fields two space">
-                          <${Field}
-                            label="DOT (Woche/Jahr)"
-                            value=${w.dot}
-                            onChange=${(v) => wheelField("dot", v)}
-                          /><${Field}
-                            label="Profiltiefe (mm)"
-                            type="decimal"
-                            value=${w.profile}
-                            onChange=${(v) => wheelField("profile", v)}
-                          />
-                        </div>
-                        <p class="small muted space">
-                          Demo: Profil vom Messgerät, DOT separat abgelesen. Niemals aus einem normalen
-                          Reifenfoto schätzen.
-                        </p>
-                        ${wheelIndex === 0 &&
-                        html`<div class="space">
-                          <h2>Für alle Räder übernehmen?</h2>
-                          <p class="small muted">
-                            Nur Hersteller, Modell, Größe und Index. DOT und Profiltiefe bleiben je Rad offen.
-                          </p>
-                          <button
-                            class="link"
-                            onClick=${() => {
-                              alter((p) => {
-                                ["brand", "model", "size", "index", "season", "marking", "property"].forEach(
-                                  (k) =>
-                                    p.wheels.slice(1).forEach((w) => {
-                                      if (w[k] === undefined) w[k] = p.wheels[0][k];
-                                    }),
-                                );
-                                p.allProduct = true;
-                              });
-                              notify(
-                                "Reifenprodukt übernommen. Jedes Rad wird weiterhin einzeln fotografiert.",
-                              );
-                            }}
-                          >
-                            ${s.allProduct
-                              ? "Produkt für alle Räder übernommen"
-                              : "Ja, Reifenprodukt übernehmen"}
-                          </button>
-                        </div>`}${wheelIndex === 3 &&
-                        html`<div class="fields two space">
-                          ${formField("Ersatzbereifung", "spare", "text", [
-                            "Reparaturkit",
-                            "Notrad",
-                            "Vollwertiges Rad",
-                            "Nicht vorhanden",
-                          ])}${formField("Zweiter Rädersatz", "secondSet", "text", [
-                            "Nicht vorhanden",
-                            "Vorhanden, gut",
-                            "Vorhanden, prüfen",
-                          ])}
-                        </div>`}`
-                    : html`<${Facts}
-                          items=${cam.fields.map(([label, ...keys]) => [
-                            label,
-                            keys.map((k) => d[k] || "—").join(" "),
-                          ])}
-                        />${id === "tacho" &&
-                        html`<div class="space">
-                          ${options("Kilometerstand plausibel?", "kmPlausible", [
-                            "Plausibel",
-                            "Nicht plausibel",
-                            "Keine Angabe",
-                          ])}
-                        </div>`}${id === "damage" &&
-                        html`<div class="photo-strip">
-                            ${Array.from(
-                              { length: Math.min(cap.count, 6) },
-                              (_, i) =>
-                                html`<div class="photo-tile">
-                                  <${Icon} name="camera" />${i === 0 ? "Übersicht" : "Detail " + i}
-                                </div>`,
-                            )}
-                          </div>
-                          <button class="link" onClick=${() => capture()}>
-                            Weiteres Beispielfoto aufnehmen
-                          </button>`}`}${editing &&
-                html`<div class="fields space">
-                  ${wheelIndex >= 0
-                    ? [
-                        ["Hersteller", "brand"],
-                        ["Modell", "model"],
-                        ["Größe", "size"],
-                        ["Index", "index"],
-                        ["Saison", "season"],
-                        ["Kennzeichnung", "marking"],
-                        ["Reifeneigenschaft", "property"],
-                        ["Felge", "rim"],
-                      ].map(
-                        ([label, key]) =>
-                          html`<${Field}
-                            label=${label}
-                            value=${w[key]}
-                            onChange=${(v) => wheelField(key, v)}
-                          />`,
-                      )
-                    : cam.keys.map((key) => formField(LABELS[key] || key, key))}
-                </div>`}`}
-          <div class="capture-status" role="status">
-            ${busy
-              ? "Erkennung simuliert. Einen Augenblick …"
-              : cap
-                ? "Bildausschnitt als Platzhalter · eigene Fotos bleiben nur in dieser Sitzung."
-                : "Beispielfoto oder eigene Aufnahme – beide liefern simulierte Werte."}
-          </div>
-          <div class="capture-tools">
-            ${cap &&
-            !busy &&
-            html`<button onClick=${() => setEditing(!editing)}>
-                ${editing ? "Bearbeitung schließen" : "Angaben korrigieren"}</button
-              ><button onClick=${() => capture()}>Nochmal aufnehmen</button>`}<button
-              disabled=${busy}
-              onClick=${() => file.current.click()}
-            >
-              Eigenes Foto wählen</button
-            ><button
-              disabled=${busy}
-              onClick=${() => {
-                if (!cap) {
-                  alter((p) => {
-                    p.captures[id] = { source: "Von Hand", count: 0 };
-                    cam.keys.forEach((k) => {
-                      if (p.d[k] === undefined) p.d[k] = "";
-                    });
-                    if (wheelIndex >= 0)
-                      p.wheels[wheelIndex] = {
-                        brand: "",
-                        model: "",
-                        size: "",
-                        index: "",
-                        dot: "",
-                        profile: "",
-                        season: "Sommer",
-                        marking: "",
-                        rim: "",
-                        property: "R",
-                      };
-                  });
-                }
-                setEditing(true);
-              }}
-            >
-              Selbst eintippen</button
-            ><button
-              disabled=${busy}
-              onClick=${() => {
-                update((p) => {
-                  p.confirmed[id] = false;
-                  p.captures[id] = { source: "Nicht vorhanden", count: 0, missing: true };
-                });
-                notify("Als offen vorgemerkt. Vor dem Abschluss prüfen wir die Pflichtangaben.");
-                next();
-              }}
-            >
-              Nicht vorhanden
-            </button>
-          </div>
-          <input
-            class="sr"
-            tabindex="-1"
-            ref=${file}
-            type="file"
-            accept="image/*"
-            capture="environment"
-            aria-label="Foto auswählen"
-            onChange=${fileChange}
-          />
-        </div>`;
-      }
+
       function priceBlock() {
         return html`<div class="space">
           <h2>Reifenpreis</h2>
@@ -2902,47 +4616,55 @@
             </div>`;
           case "condition":
             return html`<div class="stack">
-              ${options("Allgemeiner Zustand", "general", ["Gut", "Gebrauchsspuren", "Schlecht"])}
-              <div class="fields two">
-                ${formField("Karosserie", "body", "text", [
-                  "Gut",
-                  "Gebrauchsspuren",
-                  "Beschädigt",
-                ])}${formField("Lack", "paintCondition", "text", [
-                  "Gut",
-                  "Gebrauchsspuren",
-                  "Beschädigt",
-                ])}${formField("Innenraum", "interior", "text", [
-                  "Gut",
-                  "Gebrauchsspuren",
-                  "Schlecht",
-                ])}${formField("Schlüssel", "keys", "number")}${formField("Vorbesitzer", "owners", "number")}
-              </div>
-              ${options("Verkehrssicherheit", "safe", [
-                "Verkehrssicher",
-                "Nicht verkehrssicher",
-                "Unklar",
-              ])}${options("Fahrbereitschaft", "drive", ["Fahrbereit", "Nicht fahrbereit"])}
-              <hr class="section-rule" />
-              <h2>Vorschäden getrennt festhalten</h2>
-              ${formField(
-                "Reparierte Vorschäden – Kundenaussage",
-                "previousCustomer",
-                "textarea",
-              )}${formField(
-                "Unreparierte Vorschäden – eigene Feststellung",
-                "previousExpert",
-                "textarea",
-              )}<button
-                class="btn"
-                onClick=${() => {
-                  field("previousExpert", DEMO.previousExpert);
-                  notify("Diktat simuliert und als eigene Feststellung eingetragen.");
-                }}
-              >
-                <${Icon} name="mic" />Beispieldiktat verwenden
-              </button>
-              <p class="small muted">Zustand und Verkehrssicherheit beurteilen ausschließlich Sie.</p>
+              <p class="small muted">
+                ${s.confirmed.condition
+                  ? "Fachlich bestätigt."
+                  : "Gesprochene Angaben sind Vorschläge. Sie beurteilen und bestätigen selbst."}
+              </p>
+              ${options("Allgemeiner Zustand", "general", ["Gut", "Mittel", "Schlecht"])}
+              ${options("Verkehrssicherheit", "safe", ["Verkehrssicher", "Nicht verkehrssicher", "Unklar"])}
+              ${options("Fahrbereitschaft", "drive", ["Fahrbereit", "Nicht fahrbereit"])}
+              ${options("Wie viele Schlüssel?", "keys", ["1", "2", "3"])}
+              <details>
+                <summary>Vorschäden und weitere Angaben</summary>
+                <div class="fields two space">
+                  ${formField("Karosserie", "body", "text", [
+                    "Gut",
+                    "Gebrauchsspuren",
+                    "Beschädigt",
+                  ])}${formField("Lack", "paintCondition", "text", [
+                    "Gut",
+                    "Gebrauchsspuren",
+                    "Beschädigt",
+                  ])}${formField("Innenraum", "interior", "text", [
+                    "Gut",
+                    "Gebrauchsspuren",
+                    "Schlecht",
+                  ])}${formField("Andere Schlüsselanzahl", "keys", "number")}${formField(
+                    "Vorbesitzer",
+                    "owners",
+                    "number",
+                  )}
+                </div>
+                <div class="fields space">
+                  ${formField(
+                    "Reparierte Vorschäden – Kundenaussage",
+                    "previousCustomer",
+                    "textarea",
+                  )}${formField(
+                    "Unreparierte Vorschäden – eigene Feststellung",
+                    "previousExpert",
+                    "textarea",
+                  )}
+                </div>
+              </details>
+              ${(d.previousCustomer || d.previousExpert) &&
+              html`<${Facts}
+                items=${[
+                  ["Vorschaden laut Kunde", d.previousCustomer],
+                  ["Eigene Feststellung", d.previousExpert],
+                ]}
+              />`}
             </div>`;
           case "roles":
             return html`<div class="stack">${options("Auftraggeber, Anspruchsteller und Rechnungsempfänger", "roles", ["Alle Rollen bei der Kundin", "Abweichende Person"])}<${Facts} items=${[
@@ -2965,7 +4687,8 @@
                 "Eigenes Fahrzeug",
                 "Finanziert",
                 "Geleast",
-              ])}${d.ownership !== "Eigenes Fahrzeug" &&
+              ])}${d.ownership &&
+              d.ownership !== "Eigenes Fahrzeug" &&
               formField("Bank / Leasinggeber", "leasingCompany")}${options(
                 "Batterie bei E-Fahrzeugen",
                 "battery",
@@ -3077,8 +4800,7 @@
                   ["Versand", d.send === "Post" ? "Per Post" : d.email],
                   ["Rechtsbeistand", d.lawyer],
                 ]}
-              /><button class="link" onClick=${() => setModal({ type: "steps" })}>Angaben ändern</button
-              >${technicalOpen().length > 0 &&
+              /><button class="link" onClick=${hub}>Angaben ändern</button>${technicalOpen().length > 0 &&
               html`<${Notice} kind="warning">Nachzureichen: ${technicalOpen().join(", ")}. Das Büro sieht diese Punkte in der Akte.</${Notice}>`}${priceBlock()}<button
                 class="list-row space"
                 onClick=${() => setModal({ type: "document", kind: "protocol" })}
@@ -3134,357 +4856,1156 @@
             return null;
         }
       }
-      function primary() {
-        if (s.view === "today")
-          return {
-            text: s.furthest > 0 ? "Beispielfall fortsetzen" : "Beispielfall starten",
-            fn: begin,
-            context: "Stammkundin Jana Wieczorek · Haftpflichtschaden · etwa 3–4 Minuten",
-          };
-        if (cam) {
-          if (busy)
-            return {
-              text: "Angaben werden gelesen …",
-              fn: () => {},
-              context: "Erkennung simuliert",
-              disabled: true,
-            };
-          if (!cap || cap.missing)
-            return {
-              text: "Beispielfoto verwenden",
-              fn: () => capture(),
-              context: "Alternativ: Aufnahme mit Ihrer Kamera",
-            };
-          if (id === "fin" && !d.finChoice)
-            return {
-              text: "Am Fahrzeug geprüft: Schein stimmt",
-              fn: () => field("finChoice", "Schein bestätigt"),
-              context:
-                d.fin === DEMO.fin
-                  ? "Im Beispielfall endet die FIN auf 6, nicht auf 8."
-                  : "Die FIN aus dem Schein wird ausdrücklich bestätigt.",
-            };
-          return {
-            text: "Stimmt – weiter",
-            fn: confirmCamera,
-            context:
-              wheelIndex >= 0
-                ? "DOT und Profiltiefe dieses Rades bestätigen"
-                : "Diesen erkannten Block ausdrücklich bestätigen",
-          };
+      const areaForStep = (n) => AREAS.find((a) => a[3].includes(n));
+      const activeArea = areaForStep(s.step);
+      function areaStatus(a) {
+        if (a[0] === "signature")
+          return s.signatures.order ? "Erfasst" : s.consents.order ? "Teilweise" : "Fehlt";
+        if (a[0] === "power")
+          return s.signatures.power ? "Erfasst" : s.consents.power ? "Teilweise" : "Fehlt";
+        if (a[3].every((n) => s.confirmed[STEPS[n][0]])) return "Erfasst";
+        return a[3].some((n) => s.confirmed[STEPS[n][0]] || hasData(STEPS[n][0])) ? "Teilweise" : "Fehlt";
+      }
+      function hasData(key) {
+        if (key.startsWith("wheel")) return Object.keys(s.wheels[Number(key.slice(-1))]).length > 0;
+        if (key === "paint") return Object.keys(s.measurements).length > 0;
+        const keys =
+          {
+            schein: ["first", "fin"],
+            plate: ["hu"],
+            fin: ["finSeen"],
+            tacho: ["km"],
+            unfall: ["accident", "insurer"],
+            damage: ["damageText"],
+            condition: ["general", "safe"],
+            roles: ["roles"],
+            ownership: ["leased", "ownership", "battery", "tax"],
+            visit: ["visit", "workshop"],
+            lawyer: ["lawyer"],
+            delivery: ["send", "email"],
+            review: [],
+          }[key] || [];
+        return keys.some((k) => !!d[k]);
+      }
+      function cancelCapture() {
+        clearTimeout(timer.current);
+        captureGeneration.current++;
+        setBusy(false);
+      }
+      function hub() {
+        cancelCapture();
+        update((p) => {
+          p.view = "hub";
+        });
+      }
+      function chooseCustomer(key = "jana", force = false) {
+        if (s.activeCustomer && s.activeCustomer !== key && !force) {
+          setModal({ type: "switchcase", customer: key });
+          return;
         }
-        switch (id) {
-          case "customer":
-            return {
-              text: editing ? "Kundendaten übernehmen" : "Jana & Fahrzeug übernehmen",
-              fn: () => {
-                if (
-                  editing &&
-                  !["first", "last", "street", "house", "zip", "city"].every((k) => d[k]?.trim())
-                ) {
-                  focusIssue("Bitte Namen und Anschrift vollständig eintragen.");
-                  return;
-                }
-                if (!editing)
-                  defaults([
-                    "first",
-                    "last",
-                    "street",
-                    "house",
-                    "zip",
-                    "city",
-                    "email",
-                    "phone",
-                    "plate",
-                    "make",
-                    "model",
-                  ]);
-                next();
-              },
-              context: "Volkswagen Golf VII · D JW 284",
-            };
-          case "paint":
-            return {
-              text:
-                d.paintDone === "Nein"
-                  ? "Ohne Lackmessung weiter"
-                  : Object.keys(s.measurements).length === 11
-                    ? "Lackmessung übernehmen"
-                    : "Nächsten Messpunkt erfassen",
-              fn: () => {
-                if (d.paintDone === "Nein") {
-                  update((p) => {
-                    p.paintChecked = false;
-                  });
-                  next();
-                } else if (Object.keys(s.measurements).length === 11) {
-                  update((p) => {
-                    p.paintChecked = true;
-                  });
-                  next();
-                } else requestMeasurement(POINTS.findIndex((_, i) => s.measurements[i] === undefined));
-              },
-              context:
-                d.paintDone === "Nein"
-                  ? "Wird für das Büro als offen vorgemerkt"
-                  : `${Object.keys(s.measurements).length} von 11 Messpunkten erfasst`,
-            };
-          case "condition":
-            return {
-              text: "Zustand bestätigen",
-              fn: () => {
-                update((p) => {
-                  p.confirmed.condition = true;
+        if (s.activeCustomer === key) {
+          s.finished ? go(23) : hub();
+          return;
+        }
+        cancelCapture();
+        imageUrls.current.forEach(URL.revokeObjectURL);
+        imageUrls.current = [];
+        setImages({});
+        const p = fresh();
+        p.activeCustomer = key;
+        p.view = key === "new" ? "new" : "hub";
+        if (key !== "new")
+          [
+            "first",
+            "last",
+            "street",
+            "house",
+            "zip",
+            "city",
+            "email",
+            "phone",
+            "plate",
+            "make",
+            "model",
+          ].forEach((k) => (p.d[k] = DEMO[k]));
+        if (key === "nora")
+          Object.assign(p.d, {
+            first: "Nora",
+            last: "Muster",
+            plate: "D NM 731",
+            make: "Škoda",
+            model: "Fabia",
+            email: "nora.muster@example.com",
+          });
+        setS(p);
+        setSearch("");
+        setModal(null);
+      }
+      function nextTask() {
+        const order = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17];
+        const n = order.find((n) => !s.confirmed[STEPS[n][0]]);
+        if (n !== undefined)
+          return {
+            step: n,
+            label: {
+              1: "Fahrzeugschein fotografieren",
+              2: "HU-Plakette aufnehmen",
+              3: "FIN an der Scheibe abgleichen",
+              4: "Kilometerstand erfassen",
+              5: "Unfallunterlagen aufnehmen",
+              6: "Vorne links erfassen",
+              7: "Vorne rechts erfassen",
+              8: "Hinten rechts erfassen",
+              9: "Hinten links erfassen",
+              10: "Lackwerte einsprechen",
+              11: "Schaden beschreiben",
+              12: "Zustand beurteilen",
+              13: "Rollen klären",
+              14: "Eigentum & Steuern klären",
+              15: "Besichtigungsort festhalten",
+              16: "Anwalt auswählen",
+              17: "Versandempfänger bestätigen",
+            }[n],
+          };
+        if (!s.confirmed.review) return { step: 18, label: "Was fehlt noch?" };
+        if (!s.signatures.order)
+          return {
+            step: s.consents.order ? 20 : 19,
+            label: s.consents.order ? "Auftrag unterschreiben" : "Auftrag & Honorar ansehen",
+          };
+        if (hasLawyer && !s.signatures.power)
+          return {
+            step: s.consents.power ? 22 : 21,
+            label: s.consents.power ? "Vollmacht unterschreiben" : "Vollmacht ansehen",
+          };
+        return { step: 23, label: "Auftrag abschließen" };
+      }
+      function affected(key) {
+        if (
+          [
+            "first",
+            "last",
+            "street",
+            "house",
+            "zip",
+            "city",
+            "fin",
+            "plate",
+            "make",
+            "model",
+            "hsn",
+            "tsn",
+            "firstReg",
+            "lastReg",
+          ].includes(key)
+        )
+          return "schein";
+        if (key === "finSeen" || key === "finChoice") return "fin";
+        if (["paintDone", "paintJudgement"].includes(key)) return "paint";
+        if (key === "hu") return "plate";
+        if (["km", "kmPlausible", "kmSaid"].includes(key)) return "tacho";
+        if (
+          ["accident", "time", "place", "opponent", "opponentPlate", "insurer", "claim", "policy"].includes(
+            key,
+          )
+        )
+          return "unfall";
+        if (key === "damageText") return "damage";
+        if (
+          [
+            "general",
+            "safe",
+            "drive",
+            "keys",
+            "body",
+            "paintCondition",
+            "interior",
+            "owners",
+            "previousCustomer",
+            "previousExpert",
+          ].includes(key)
+        )
+          return "condition";
+        if (["roles", "differentHolder"].includes(key)) return "roles";
+        if (["ownership", "battery", "tax", "leased", "financed", "leasingCompany"].includes(key))
+          return "ownership";
+        if (["visit", "visitAddress", "workshop", "workshopAddress"].includes(key)) return "visit";
+        if (["lawyer", "otherLawyer"].includes(key)) return "lawyer";
+        return "delivery";
+      }
+      function receiveVoice(text, source = "Sprache", context = id, reviewed) {
+        if (s.finished) return;
+        const result = reviewed || parseVoice(text, context);
+        const fieldsBefore = new Map(
+          Array.from(
+            document.querySelectorAll("main input, main textarea, main select, main dd, main .option"),
+            (el) => [el, el.value ?? el.textContent + el.getAttribute("aria-pressed")],
+          ),
+        );
+        requestAnimationFrame(() => {
+          fieldsBefore.forEach((value, el) => {
+            if (!el.isConnected || value === (el.value ?? el.textContent + el.getAttribute("aria-pressed")))
+              return;
+            const target = el.closest(".field, .fact") || el;
+            target.classList.add("just-updated");
+            setTimeout(() => target.classList.remove("just-updated"), 1800);
+          });
+        });
+        alter((p) => {
+          if (p.activeCustomer !== s.activeCustomer) return;
+          const confirmedBefore = { ...p.confirmed };
+          p.transcripts.push({
+            text,
+            source,
+            changes: result.changes,
+            area: context === "hub" ? "Rundgang" : STEPS.find((x) => x[0] === context)?.[1] || "Kunde",
+            time: new Date().toLocaleString("de-DE"),
+          });
+          for (const c of result.changes) {
+            const group = c.kind === "d" ? affected(c.key) : c.kind === "wheel" ? "wheel" + c.index : "paint";
+            const obj = c.kind === "d" ? p.d : c.kind === "wheel" ? p.wheels[c.index] : p.measurements;
+            const lock = c.kind + ":" + (c.index ?? "") + ":" + c.key;
+            if (
+              (p.locked[lock] || confirmedBefore[group]) &&
+              obj[c.key] !== undefined &&
+              String(obj[c.key]) !== String(c.value)
+            ) {
+              p.pending.push({
+                text: `${c.label}: bisher ${obj[c.key]}, neuer Vorschlag ${c.value}.`,
+                area: group,
+                change: c,
+              });
+              continue;
+            }
+            if (String(obj[c.key]) !== String(c.value)) putValue(p, c);
+          }
+          if (result.copyProduct) {
+            const source = p.wheels.find((w) => w.brand && w.size);
+            if (source) {
+              p.wheels.forEach((w, i) => {
+                ["brand", "model", "size", "index", "season", "marking", "property"].forEach((k) => {
+                  if (source[k] !== undefined) {
+                    const c = {
+                      kind: "wheel",
+                      index: i,
+                      key: k,
+                      value: source[k],
+                      label: WHEELS[i] + " · " + k,
+                    };
+                    if (
+                      w[k] !== undefined &&
+                      w[k] !== source[k] &&
+                      (p.locked["wheel:" + i + ":" + k] || confirmedBefore["wheel" + i])
+                    )
+                      p.pending.push({
+                        text: WHEELS[i] + ": Produkt weicht ab. Bitte prüfen.",
+                        area: "wheel" + i,
+                        change: c,
+                      });
+                    else {
+                      w[k] = source[k];
+                      p.confirmed["wheel" + i] = false;
+                    }
+                  }
                 });
-                next();
-              },
-              context: "Ihre fachliche Beurteilung wird übernommen",
-            };
-          case "roles":
-            return {
-              text: "Rollen bestätigen",
-              fn: () => {
-                if (d.roles === "Abweichende Person" && !d.differentHolder?.trim()) {
-                  focusIssue("Bitte die abweichende Person und ihre Rollen eintragen.");
+              });
+              p.allProduct = true;
+              p.priceApproved = false;
+              p.priceStatus = "searching";
+            } else
+              p.pending.push({
+                text: "Alle Räder gleich: Welches Reifenprodukt soll übernommen werden?",
+                area: "wheel0",
+              });
+          }
+          const leased = p.d.leased,
+            financed = p.d.financed;
+          if (leased === "Ja") p.d.ownership = "Geleast";
+          else if (financed === "Ja") p.d.ownership = "Finanziert";
+          else if (leased === "Nein" && financed === "Nein") p.d.ownership = "Eigenes Fahrzeug";
+          result.unknown.forEach((t) =>
+            p.pending.push({ text: t, area: context === "hub" ? "condition" : context }),
+          );
+          p.pending = p.pending.filter((v, i, a) => a.findIndex((x) => x.text === v.text) === i);
+        });
+      }
+      function confirmBlock() {
+        const problem = blockIssue(id);
+        if (problem) {
+          focusIssue(problem);
+          return;
+        }
+        update((p) => {
+          p.confirmed[id] = true;
+          if (id === "paint") p.paintChecked = d.paintDone !== "Nein";
+          if (wheelIndex === 0 && p.priceStatus === "idle") p.priceStatus = "searching";
+        });
+        hub();
+      }
+      function blockIssue(key) {
+        if (
+          key === "schein" &&
+          (!/^[A-HJ-NPR-Z0-9]{17}$/.test(d.fin || "") ||
+            ![
+              "first",
+              "last",
+              "street",
+              "house",
+              "zip",
+              "city",
+              "plate",
+              "make",
+              "model",
+              "hsn",
+              "tsn",
+              "firstReg",
+            ].every((k) => d[k]?.trim()))
+        )
+          return "Bitte Name, Anschrift und Fahrzeugangaben vollständig prüfen. Die FIN hat 17 Zeichen.";
+        if (key === "plate" && !/^(0[1-9]|1[0-2])\/20\d{2}$/.test(d.hu || ""))
+          return "Bitte die nächste HU als MM/JJJJ eingeben.";
+        if (
+          key === "fin" &&
+          (!/^[A-HJ-NPR-Z0-9]{17}$/.test(d.finSeen || "") || d.fin !== d.finSeen || !d.finChoice)
+        )
+          return "Bitte beide FIN-Angaben am Fahrzeug abgleichen und ausdrücklich bestätigen.";
+        if (key === "tacho" && (!/^\d{1,7}$/.test(d.km || "") || !d.kmPlausible))
+          return "Bitte Kilometerstand eingeben und seine Plausibilität auswählen.";
+        if (
+          key === "unfall" &&
+          (!["accident", "time", "place", "opponent", "insurer"].every((k) => d[k]?.trim()) ||
+            !/^\d{1,2}\.\d{1,2}\.\d{4}$/.test(d.accident))
+        )
+          return "Bitte Unfalltag (TT.MM.JJJJ), Uhrzeit, Ort, Gegner und Versicherung ergänzen.";
+        if (key.startsWith("wheel")) {
+          const w = s.wheels[Number(key.slice(-1))];
+          if (
+            !w.brand ||
+            !w.model ||
+            !/^\d{3}\/\d{2} R\d{2}$/.test(w.size || "") ||
+            !/^\d{4}$/.test(w.dot || "") ||
+            +w.dot.slice(0, 2) < 1 ||
+            +w.dot.slice(0, 2) > 53 ||
+            w.profile === undefined ||
+            w.profile === "" ||
+            !Number.isFinite(Number(String(w.profile).replace(",", "."))) ||
+            +String(w.profile).replace(",", ".") < 0 ||
+            +String(w.profile).replace(",", ".") > 20
+          )
+            return "Bitte Produkt, Größe, gültige DOT-Woche und Profil von 0 bis 20 mm für dieses Rad ergänzen.";
+        }
+        if (
+          key === "paint" &&
+          d.paintDone !== "Nein" &&
+          (Object.keys(s.measurements).length < 11 || !d.paintJudgement)
+        )
+          return "Bitte alle 11 Messpunkte erfassen und selbst beurteilen – oder die Messung ausdrücklich nachreichen.";
+        if (key === "damage" && !d.damageText?.trim())
+          return "Bitte den Schaden beschreiben, sprechen oder tippen.";
+        if (key === "condition" && (!d.general || !d.safe || !d.drive || !/^\d{1,2}$/.test(d.keys || "")))
+          return "Bitte Zustand, Verkehrssicherheit, Fahrbereitschaft und Schlüsselanzahl angeben.";
+        if (key === "roles" && (!d.roles || (d.roles === "Abweichende Person" && !d.differentHolder?.trim())))
+          return "Bitte die Rollen auswählen und abweichende Personen zuordnen.";
+        if (
+          key === "ownership" &&
+          (!d.ownership ||
+            !d.tax ||
+            !d.battery ||
+            d.battery === "Noch zu klären" ||
+            (d.ownership !== "Eigenes Fahrzeug" && !d.leasingCompany?.trim()))
+        )
+          return "Bitte Eigentum, E-Fahrzeug/Batterie und Vorsteuer klären. Bei Leasing oder Finanzierung den Vertragspartner ergänzen.";
+        if (
+          key === "visit" &&
+          (!d.visit ||
+            !d.workshop ||
+            (d.visit === "Andere Adresse" && !d.visitAddress?.trim()) ||
+            (d.workshop === "Andere Werkstatt" && !d.workshopAddress?.trim()))
+        )
+          return "Bitte Besichtigungsort und Werkstatt mit Anschrift ergänzen.";
+        if (key === "lawyer" && (!d.lawyer || (d.lawyer === "Anderer" && !d.otherLawyer?.trim())))
+          return "Bitte den Rechtsbeistand auswählen.";
+        if (key === "delivery" && (!d.send || !s.confirmed.email || (hasLawyer && !s.confirmed.lawyerEmail)))
+          return "Bitte jeden Empfänger einzeln prüfen und bestätigen.";
+        return "";
+      }
+      function confirmRecipient(kind) {
+        const value = kind === "email" ? d.email : d.lawyerEmail;
+        if (!(kind === "email" && d.send === "Post") && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value || "")) {
+          focusIssue("Bitte eine vollständige E-Mail-Adresse eingeben.");
+          return;
+        }
+        update((p) => {
+          p.confirmed[kind] = true;
+        });
+      }
+      function pendingNotes(context) {
+        const list = s.pending
+          .map((p, i) => ({ ...p, index: i }))
+          .filter((p) => !context || p.area === context);
+        if (!list.length) return null;
+        return html`<section class="pending-notes">
+          <h2>${context ? "Noch zu klären" : "Rückfragen zu Ihren Notizen"}</h2>
+          ${list.map(
+            (p) =>
+              html`<div class="pending-row">
+                <p>${p.text}</p>
+                <small class="muted"
+                  >Als Notiz gespeichert · ${STEPS.find((st) => st[0] === p.area)?.[1] || "Rundgang"}</small
+                >
+                <div class="row wrap">
+                  ${p.change &&
+                  html`<button
+                    class="link"
+                    onClick=${() =>
+                      alter((n) => {
+                        const c = p.change,
+                          obj =
+                            c.kind === "d" ? n.d : c.kind === "wheel" ? n.wheels[c.index] : n.measurements;
+                        putValue(n, c);
+                        n.locked[c.kind + ":" + (c.index ?? "") + ":" + c.key] = true;
+                        n.pending.splice(p.index, 1);
+                      })}
+                  >
+                    Neuen Wert übernehmen
+                  </button>`}<button
+                    class="link"
+                    onClick=${() =>
+                      update((n) => {
+                        n.pending.splice(p.index, 1);
+                      })}
+                  >
+                    ${p.change ? "Bisherigen Wert behalten" : "Als Notiz geklärt"}
+                  </button>
+                </div>
+              </div>`,
+          )}
+        </section>`;
+      }
+      function transcriptBody() {
+        return html`<div class="space">
+          <h2>Diktat im Verlauf</h2>
+          ${s.transcripts.length
+            ? html`<ol class="timeline">
+                ${s.transcripts.map(
+                  (t) =>
+                    html`<li>
+                      <strong>${t.area} · ${t.source}</strong><small>${t.time}</small>
+                      <p>${t.text}</p>
+                    </li>`,
+                )}
+              </ol>`
+            : html`<p class="muted space">
+                Noch kein Diktat. Gesprochene Angaben und Texteingaben erscheinen hier mit ihrer Quelle.
+              </p>`}
+        </div>`;
+      }
+      function searchControl() {
+        return html`<div class="search-block">
+          <label for="customer-search">Kunde oder Kennzeichen suchen</label>
+          <div class="search-line">
+            <${Icon} name="search" /><input
+              id="customer-search"
+              type="search"
+              value=${search}
+              onInput=${(e) => setSearch(e.target.value)}
+              placeholder="Zum Beispiel D JW oder Wieczorek"
+              autocomplete="off"
+            /><button
+              class="icon-btn"
+              aria-label="Kundensuche per Sprache"
+              onClick=${() => setModal({ type: "searchvoice" })}
+            >
+              <${Icon} name="mic" /></button
+            ><button
+              class="icon-btn"
+              aria-label="Fahrzeugschein scannen"
+              onClick=${() => setModal({ type: "searchphoto" })}
+            >
+              <${Icon} name="camera" />
+            </button>
+          </div>
+        </div>`;
+      }
+      function today() {
+        const customers = [
+          {
+            key: "jana",
+            name: "Jana Wieczorek",
+            plate: "D JW 284",
+            car: "Volkswagen Golf VII",
+            last: "HU · 18.05.2025",
+          },
+          {
+            key: "nora",
+            name: "Nora Muster",
+            plate: "D NM 731",
+            car: "Škoda Fabia",
+            last: "Schadenaufnahme · 30.12.2026",
+          },
+        ];
+        const normalize = (t) => t.toLocaleLowerCase("de-DE").replace(/[^\p{L}\d]/gu, "");
+        const found = customers.filter((c) => normalize(c.name + c.plate).includes(normalize(search)));
+        return html`<main class="start-page" ref=${main} tabindex="-1">
+          <div class="headline">
+            <h1>Unterwegs</h1>
+            <p>Kunde bekannt? Suchen. Zum ersten Mal hier? Neu aufnehmen.</p>
+          </div>
+          ${searchControl()}
+          ${search.trim() &&
+          html`<section class="search-results" aria-live="polite">
+            <h2>
+              ${found.length
+                ? `${found.length} ${found.length === 1 ? "Treffer" : "Treffer"}`
+                : "Kein Kunde gefunden"}
+            </h2>
+            ${found.map(
+              (c) =>
+                html`<button class="list-row" onClick=${() => chooseCustomer(c.key)}>
+                  <span class="avatar"><${Icon} name="user" /></span
+                  ><span class="grow"
+                    ><strong>${c.name}</strong><small>${c.plate} · ${c.car}</small
+                    ><small>Letzter Auftrag: ${c.last}</small></span
+                  ><${Icon} />
+                </button>`,
+            )}${!found.length &&
+            html`<p class="small muted">Schreibweise prüfen oder einen neuen Kunden aufnehmen.</p>`}
+          </section>`}
+          <button class="btn new-customer full" onClick=${() => chooseCustomer("new")}>
+            + Neuer Kunde<${Icon} />
+          </button>
+          <p class="small muted start-help">
+            Stammdaten vom Fahrzeugschein übernehmen. Vorhandene Kunden werden wiedererkannt.
+          </p>
+          <section class="today-section">
+            <div class="row between">
+              <h2>Heute</h2>
+              <span class="small muted">31. Dezember</span>
+            </div>
+            <button class="appointment-row" onClick=${() => chooseCustomer("jana")}>
+              <time>10:30</time
+              ><span class="grow"
+                ><strong>Jana Wieczorek</strong><small>Schadenaufnahme · bei der Kundin</small
+                ><span class="plate">D JW 284</span></span
+              ><${Icon} /></button
+            ><button class="appointment-row" onClick=${() => chooseCustomer("nora")}>
+              <time>14:00</time
+              ><span class="grow"
+                ><strong>Nora Muster</strong><small>Nachbesichtigung · Werkstatt</small
+                ><span class="plate">D NM 731</span></span
+              ><${Icon} />
+            </button>
+          </section>
+          ${s.activeCustomer &&
+          html`<button class="resume-row" onClick=${() => (s.finished ? go(23) : hub())}>
+            <${Icon} name="folder" /><span class="grow"
+              ><strong>${s.finished ? "Abgeschlossenen Auftrag ansehen" : "Aufnahme fortsetzen"}</strong
+              ><small
+                >${d.first ? d.first + " " + (d.last || "") : "Neuer Kunde"} ·
+                ${d.plate || "Fahrzeug noch offen"}</small
+              ></span
+            ><${Icon} />
+          </button>`}
+          <p class="small muted start-bottom">
+            <${Icon} name="shield" />Nur Beispieldaten · lokal auf diesem Gerät
+          </p>
+        </main>`;
+      }
+      function newCustomer() {
+        return html`<main class="start-page" ref=${main} tabindex="-1">
+          <button
+            class="link"
+            onClick=${() =>
+              update((p) => {
+                p.view = "today";
+              })}
+          >
+            <${Icon} name="back" />Unterwegs
+          </button>
+          <div class="headline">
+            <h1>Neuer Kunde</h1>
+            <p>Ein Foto übernimmt Name, Anschrift und Fahrzeug. Sie prüfen die Vorschläge.</p>
+          </div>
+          <button class="btn primary full" data-primary onClick=${() => go(1)}>
+            <${Icon} name="camera" />Fahrzeugschein fotografieren
+          </button>
+          <div class="new-alternative">
+            <h2>Schein gerade nicht zur Hand?</h2>
+            <p class="small muted">Namen sprechen oder tippen und später ergänzen.</p>
+            <${SpeechBox}
+              context="customer"
+              compact
+              label="Namen sprechen"
+              suspended=${!!modal}
+              onResult=${(t, src, result) => receiveVoice(t, src, "customer", result)}
+            />
+            <div class="fields two space">
+              ${formField("Vorname", "first")}${formField("Nachname", "last")}
+            </div>
+            <button
+              class="btn full space"
+              onClick=${() => {
+                if (!d.first?.trim() || !d.last?.trim()) {
+                  notify("Bitte Vor- und Nachname ergänzen.");
                   return;
                 }
-                update((p) => {
-                  p.confirmed.roles = true;
-                });
-                next();
-              },
-              context: "Auftraggeber, Halter, Anspruchsteller, Rechnungsempfänger",
-            };
-          case "ownership":
-            return {
-              text: "Angaben übernehmen",
-              fn: () => {
-                if (d.ownership !== "Eigenes Fahrzeug" && !d.leasingCompany?.trim()) {
-                  focusIssue("Bitte Bank oder Leasinggeber eintragen.");
-                  return;
-                }
-                update((p) => {
-                  p.confirmed.ownership = true;
-                });
-                next();
-              },
-              context: "Eigentum, Batterie und Vorsteuer",
-            };
-          case "visit":
-            return {
-              text: "Ort & Werkstatt übernehmen",
-              fn: () => {
-                if (
-                  (d.visit === "Andere Adresse" && !d.visitAddress?.trim()) ||
-                  (d.workshop === "Andere Werkstatt" && !d.workshopAddress?.trim())
-                ) {
-                  focusIssue("Bitte die abweichende Anschrift eintragen.");
-                  return;
-                }
-                next();
-              },
-            };
-          case "lawyer":
-            return {
-              text: d.lawyer === "Keiner" ? "Ohne Rechtsbeistand weiter" : "Auswahl übernehmen",
-              fn: () => {
-                if (d.lawyer === "Anderer" && !d.otherLawyer?.trim()) {
-                  focusIssue("Bitte den Namen der Kanzlei eintragen.");
-                  return;
-                }
-                next();
-              },
-              context: hasLawyer
-                ? "Die passende Vollmacht wird vorbereitet"
-                : "Keine Standardvollmacht vorgesehen",
-            };
-          case "delivery":
-            return {
-              text: "Empfänger bestätigen",
-              fn: () => {
-                if (d.send === "E-Mail" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email || "")) {
-                  focusIssue("Bitte eine vollständige E-Mail-Adresse eingeben.");
-                  return;
-                }
-                if (hasLawyer && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.lawyerEmail || "")) {
-                  focusIssue("Bitte die E-Mail-Adresse der Kanzlei prüfen.");
-                  return;
-                }
-                update((p) => {
-                  p.confirmed.delivery = true;
-                });
-                next();
-              },
-              context: "Versandweg und Empfänger ausdrücklich freigeben",
-            };
-          case "review":
-            return requirements().length
+                hub();
+              }}
+            >
+              Mit diesem Namen weiter
+            </button>
+          </div>
+        </main>`;
+      }
+      function hubScreen() {
+        const areas = AREAS.filter((a) => a[0] !== "power" || hasLawyer),
+          done = areas.filter((a) => areaStatus(a) === "Erfasst").length,
+          next = nextTask();
+        return html`<main class="hub-page" ref=${main} tabindex="-1">
+          <button
+            class="link"
+            onClick=${() =>
+              update((p) => {
+                p.view = "today";
+              })}
+          >
+            <${Icon} name="back" />Unterwegs
+          </button>
+          <div class="case-heading">
+            <div>
+              <h1>${d.first ? d.first + " " + (d.last || "") : "Neuer Kunde"}</h1>
+              <p>${d.make || "Fahrzeug"} ${d.model || "noch offen"}</p>
+            </div>
+            ${d.plate && html`<span class="plate">${d.plate}</span>`}
+          </div>
+          <div class="hub-progress">
+            <span>${done} von ${areas.length} Bereichen erfasst</span><span>Auftrag 2026-0284</span>
+          </div>
+          <progress aria-label="Bereiche erfasst" class="area-progress" value=${done} max=${areas.length}>
+            ${done} von ${areas.length}
+          </progress>
+          <section class="next-action">
+            <div class="row">
+              <${Icon} name="arrow" />
+              <h2>Als Nächstes</h2>
+            </div>
+            <p>
+              ${next.step === 1
+                ? "Teil I flach hinlegen. Das Foto übernimmt die Stammdaten."
+                : next.step === 3
+                  ? "Die Nummer an der Scheibe fotografieren und mit dem Schein vergleichen."
+                  : EXAMPLES[STEPS[next.step]?.[0]]
+                    ? "Zum Beispiel: „" + EXAMPLES[STEPS[next.step][0]] + "“"
+                    : "Öffnen, prüfen und ausdrücklich bestätigen."}
+            </p>
+            <button
+              class="btn primary full"
+              data-next
+              onClick=${() => (next.step === 23 ? complete() : go(next.step))}
+            >
+              ${next.label}<${Icon} />
+            </button>
+          </section>
+          <section class="area-list" aria-label="Bereiche des Auftrags">
+            <h2>Ihre Aufnahme</h2>
+            <p class="small muted">Sie können jeden Bereich direkt öffnen.</p>
+            ${areas.map((a) => {
+              const status = areaStatus(a);
+              return html`<button
+                class="area-row"
+                onClick=${() => go(a[3].find((n) => !s.confirmed[STEPS[n][0]]) ?? a[3][0])}
+              >
+                <span class=${"area-icon " + (status === "Erfasst" ? "complete" : "")}
+                  ><${Icon} name=${status === "Erfasst" ? "check" : a[4]} /></span
+                ><span class="grow"><strong>${a[1]}</strong><small>${a[2]}</small></span
+                ><span class=${"area-state " + (status === "Erfasst" ? "complete" : "")}>${status}</span
+                ><${Icon} />
+              </button>`;
+            })}
+          </section>
+          <button class="link full space" onClick=${() => go(18)}>Was fehlt noch?</button>
+          <div class="hub-dock">
+            <${SpeechBox}
+              context="hub"
+              onResult=${(t, src, result) => receiveVoice(t, src, "hub", result)}
+              suspended=${!!modal}
+              photo=${() => setModal({ type: "photos" })}
+            />
+          </div>
+        </main>`;
+      }
+      function cameraBody() {
+        const w = s.wheels[wheelIndex] || {},
+          has = hasData(id),
+          photoLabel =
+            id === "schein"
+              ? "Fahrzeugschein"
+              : id === "fin"
+                ? "FIN an der Scheibe"
+                : id === "plate"
+                  ? "Kennzeichen mit HU-Plakette"
+                  : id === "tacho"
+                    ? "Tacho"
+                    : id === "unfall"
+                      ? "Unfallbericht / Schreiben"
+                      : wheelIndex >= 0
+                        ? "Reifenflanke und DOT"
+                        : "Schaden";
+        const pairs =
+          wheelIndex >= 0
+            ? [
+                [WHEELS[wheelIndex] + " · Reifen", [w.brand, w.model].filter(Boolean).join(" ")],
+                ["Größe / Index", [w.size, w.index].filter(Boolean).join(" ")],
+                ["DOT", w.dot],
+                ["Profiltiefe", w.profile !== undefined ? w.profile + " mm" : "Noch offen"],
+              ]
+            : cam.fields.map(([label, ...keys]) => [label, keys.map((k) => d[k] || "").join(" ")]);
+        return html`<div class="stack">
+          <section
+            class=${"photo-area " + (cap || id === "damage" ? "photo-compact" : "")}
+            aria-label=${photoLabel}
+            aria-busy=${busy}
+          >
+            <div class="photo-preview">
+              ${images[id]
+                ? html`<img
+                    src=${images[id]}
+                    alt="Ausgewähltes Foto; keine automatische Auswertung im Prototyp"
+                  />`
+                : html`<${Icon} name=${cam.icon} /><span>${photoLabel}</span
+                    ><small>${cap ? "Musteraufnahme" : "Foto liest die Angaben für Sie"}</small>`}
+            </div>
+            ${!/^Beispielfoto/.test(action.text) &&
+            html`<button class="link" disabled=${busy} data-demo-photo onClick=${() => capture()}>
+              ${busy ? "Beispiel wird gelesen …" : "Beispielfoto erneut lesen"}
+            </button>`}
+            <p class="small muted">
+              ${cap?.source === "Eigenes Foto"
+                ? "Foto nur für diese Sitzung aufgenommen. Keine echte Erkennung; bitte Angaben eintippen oder Beispielfoto nutzen."
+                : cap
+                  ? "Beispielfoto · Vorschläge bitte prüfen."
+                  : "Nur die Beispielaufnahme füllt erfundene Werte ein."}
+            </p>
+          </section>
+          ${id === "fin"
+            ? html`<${Facts}
+                  items=${[
+                    ["FIN im Schein", d.fin],
+                    ["FIN an der Scheibe", d.finSeen],
+                  ]}
+                />
+                <div class="fields">
+                  <${Field}
+                    label="FIN an der Scheibe korrigieren"
+                    value=${d.finSeen || ""}
+                    onChange=${(v) => field("finSeen", v.toUpperCase())}
+                  />
+                </div>
+                ${d.fin &&
+                d.finSeen &&
+                html`<${Notice} kind=${d.fin === d.finSeen ? "" : "warning"} icon=${d.fin === d.finSeen ? "check" : "alert"}>${d.fin === d.finSeen ? "Beide Nummern sind gleich. Bitte selbst am Fahrzeug bestätigen." : "FIN-Konflikt: Schein und Scheibe weichen ab. Am Fahrzeug prüfen; kein automatischer Abgleich."}</${Notice}>${d.fin !== d.finSeen && html`<div class="fields">${formField("FIN im Schein korrigieren", "fin")}</div>`}<button class="btn full" onClick=${() => {
+                  if (d.fin !== d.finSeen) {
+                    focusIssue("Bitte die falsch gelesene Nummer zuerst korrigieren.");
+                    return;
+                  }
+                  field("finChoice", "Beide Quellen am Fahrzeug geprüft");
+                }}>FIN am Fahrzeug geprüft</button>`}<button
+                  class="link"
+                  onClick=${() => field("finSeen", "WVWZZZAUZGW123458")}
+                >
+                  Demo: FIN-Konflikt zeigen
+                </button>`
+            : html`${has &&
+              wheelIndex < 0 &&
+              id !== "damage" &&
+              html`<div>
+                <div class="row between">
+                  <h2>${s.confirmed[id] ? "Bestätigte Angaben" : "Vorschläge prüfen"}</h2>
+                  <span class="status">${s.confirmed[id] ? "Bestätigt" : "Vorschlag"}</span>
+                </div>
+                <${Facts} items=${pairs} />
+              </div>`}
+              ${wheelIndex >= 0 &&
+              html`<div class="fields two">
+                  ${[
+                    ["Hersteller", "brand"],
+                    ["Modell", "model"],
+                    ["Größe", "size"],
+                    ["Index", "index"],
+                    ["DOT (Woche/Jahr)", "dot"],
+                    ["Profiltiefe (mm)", "profile"],
+                  ].map(
+                    ([label, key]) =>
+                      html`<${Field}
+                        key=${key}
+                        id=${"wheel-" + key}
+                        label=${label}
+                        value=${w[key] ?? ""}
+                        type=${key === "profile" ? "decimal" : "text"}
+                        onChange=${(v) => wheelField(key, v)}
+                      />`,
+                  )}
+                </div>
+                <p class="small muted">
+                  Profil messen und einsprechen. Ein Flankenfoto liefert keine Profiltiefe.
+                </p>
+                <button class="link" onClick=${() => file.current?.click()}>
+                  <${Icon} name="camera" />Foto vom Profiltiefenmesser</button
+                >${wheelIndex === 0 &&
+                html`<button class="link" onClick=${() => receiveVoice("Alle Räder gleich", "Auswahl", id)}>
+                  Produkt für alle Räder übernehmen
+                </button>`}
+                <details>
+                  <summary>Weitere Reifeneigenschaften</summary>
+                  <div class="fields two space">
+                    ${[
+                      ["Saison", "season"],
+                      ["Kennzeichnung / M+S", "marking"],
+                      ["Reifeneigenschaft", "property"],
+                      ["Felge", "rim"],
+                    ].map(
+                      ([label, key]) =>
+                        html`<${Field}
+                          key=${key}
+                          label=${label}
+                          value=${w[key] ?? ""}
+                          onChange=${(v) => wheelField(key, v)}
+                        />`,
+                    )}${formField("Ersatzbereifung", "spare", "text", [
+                      "Reparaturkit",
+                      "Notrad",
+                      "Vollwertiges Rad",
+                      "Nicht vorhanden",
+                    ])}${formField("Zweiter Rädersatz", "secondSet", "text", [
+                      "Nicht vorhanden",
+                      "Vorhanden, gut",
+                      "Vorhanden, prüfen",
+                    ])}
+                  </div>
+                </details>
+                <details>
+                  <summary>
+                    Reifenpreis
+                    ${s.priceApproved
+                      ? "· freigegeben"
+                      : s.priceStatus === "found"
+                        ? "· Vorschlag"
+                        : "· in Bearbeitung"}
+                  </summary>
+                  ${priceBlock()}
+                </details>`}
+              ${id === "tacho" &&
+              options("Kilometerstand plausibel?", "kmPlausible", [
+                "Plausibel",
+                "Nicht plausibel",
+                "Keine Angabe",
+              ])}
+              ${id === "damage" &&
+              html`<div class="fields">${formField("Schadenbeschreibung", "damageText", "textarea")}</div>
+                <p class="small muted">${cap?.count || 0} Foto(s) · Übersicht und Details aufnehmen.</p>`}
+              ${wheelIndex < 0 &&
+              id !== "damage" &&
+              html`<details open=${editing} onToggle=${(e) => setEditing(e.currentTarget.open)}>
+                <summary>Angaben tippen oder korrigieren</summary>
+                <div class="fields two space">
+                  ${cam.keys.map((k) => formField(LABELS[k] || k, k, k === "km" ? "number" : "text"))}
+                </div>
+              </details>`}`}
+          <input
+            class="sr"
+            tabindex="-1"
+            ref=${file}
+            type="file"
+            accept="image/*"
+            capture="environment"
+            aria-label="Foto auswählen"
+            onChange=${fileChange}
+          />
+        </div>`;
+      }
+
+      function primary() {
+        if (id === "done") return { text: "Auftragsakte im Büro öffnen", fn: () => office("file") };
+        if (id === "review")
+          return requirements().length
+            ? { text: "Ersten offenen Punkt klären", fn: () => go(requirements()[0].step) }
+            : s.pending.length
               ? {
-                  text: `Noch ${requirements().length} Punkte offen`,
-                  fn: () => go(requirements()[0].step),
-                  context: "Zum ersten offenen Pflichtpunkt springen",
+                  text: "Rückfragen oben klären",
+                  fn: () => document.querySelector(".pending-notes")?.scrollIntoView({ block: "start" }),
                 }
               : {
-                  text: "Zum Auftrag & Honorar",
+                  text: "Geprüft – zum Auftrag & Honorar",
                   fn: () => {
                     update((p) => {
                       p.confirmed.review = true;
                     });
-                    next();
+                    go(19);
                   },
-                  context: "Reifenpreis und technische Lücken kann das Büro nachreichen",
                 };
-          case "document":
-          case "power":
-            return {
-              text: "Gelesen – zur Unterschrift",
-              fn: () => {
+        if (id === "document" || id === "power")
+          return {
+            text: "Muster gelesen – zur Unterschrift",
+            fn: () => {
+              update((p) => {
+                p.consents[id === "document" ? "order" : "power"] = true;
+                p.step = id === "document" ? 20 : 22;
+              });
+            },
+          };
+        if (id === "signature" || id === "powersign") {
+          const k = id === "signature" ? "order" : "power";
+          return {
+            text: !s.signatures[k]
+              ? "Demo-Unterschrift einsetzen"
+              : k === "order" && hasLawyer
+                ? "Weiter zur eigenen Vollmacht"
+                : "Auftrag abschließen",
+            fn: () => {
+              if (!s.signatures[k])
                 update((p) => {
-                  p.consents[id === "document" ? "order" : "power"] = true;
+                  p.signatures[k] = demoSignature();
                 });
-                next();
-              },
-              context: "Ich habe das Muster mit den Erklärungen angesehen",
-            };
-          case "signature":
-          case "powersign": {
-            const k = id === "signature" ? "order" : "power";
-            return {
-              text: s.signatures[k]
-                ? k === "order" && hasLawyer
-                  ? "Weiter zur Vollmacht"
-                  : "Auftrag abschließen"
-                : "Demo-Unterschrift einsetzen",
-              fn: () => {
-                if (!s.signatures[k])
-                  update((p) => {
-                    p.signatures[k] = demoSignature();
-                  });
-                else if (k === "order" && hasLawyer) next();
-                else complete();
-              },
-              context: s.signatures[k]
-                ? "Unterschrift gilt nur für die angezeigte Fassung"
-                : "Alternativ direkt mit Finger oder Maus im Feld unterschreiben",
-            };
-          }
-          case "done":
-            return {
-              text: "Auftragsakte im Büro öffnen",
-              fn: () => office("file"),
-              context: "Nächster Schritt: prüfen und ins Portal übertragen",
-            };
-          default:
-            return { text: "Weiter", fn: next };
+              else if (k === "order" && hasLawyer) go(21);
+              else complete();
+            },
+            context: !s.signatures[k]
+              ? "Oder selbst mit Finger / Maus unterschreiben"
+              : "Nur für diese geprüfte Fassung",
+          };
         }
+        if (busy) return { text: "Beispiel wird gelesen …", fn: () => {}, disabled: true };
+        if (id === "fin" && !d.finSeen) return { text: "Beispielfoto", fn: () => capture() };
+        if (id === "fin" && !d.finChoice)
+          return {
+            text: d.fin === d.finSeen ? "FIN am Fahrzeug geprüft" : "FIN-Konflikt oben klären",
+            fn: () => {
+              if (d.fin !== d.finSeen) {
+                focusIssue("Die beiden FIN-Angaben müssen zuerst am Fahrzeug geprüft und korrigiert werden.");
+                return;
+              }
+              field("finChoice", "Beide Quellen am Fahrzeug geprüft");
+            },
+          };
+        if (["schein", "plate", "tacho", "unfall"].includes(id) && !hasData(id))
+          return { text: "Beispielfoto", fn: () => capture() };
+        if (id === "schein" && blockIssue(id) && !s.captures.schein)
+          return { text: "Beispielfoto", fn: () => capture() };
+        if (wheelIndex >= 0 && !s.wheels[wheelIndex].brand)
+          return { text: "Beispielfoto der Flanke", fn: () => capture() };
+        if (wheelIndex >= 0 && (s.wheels[wheelIndex].profile === undefined || !s.wheels[wheelIndex].dot))
+          return {
+            text: "Beispiel diktieren",
+            fn: () => setDemoPulse((v) => v + 1),
+            context: "Profil messen; DOT am Reifen ablesen",
+          };
+        if (id === "tacho" && !d.kmPlausible)
+          return {
+            text: "Kilometerstand ist plausibel",
+            fn: () => field("kmPlausible", "Plausibel"),
+            context: "Ihre ausdrückliche fachliche Beurteilung",
+          };
+        if (id === "paint" && d.paintDone !== "Nein" && Object.keys(s.measurements).length < 11)
+          return { text: "Beispiel diktieren", fn: () => setDemoPulse((v) => v + 1) };
+        if (id === "paint" && d.paintDone !== "Nein" && !d.paintJudgement)
+          return {
+            text: "Demo: Lack als auffällig beurteilen",
+            fn: () => field("paintJudgement", "Nicht in Ordnung"),
+            context: "Beurteilung durch Sie; keine automatische KI-Entscheidung",
+          };
+        if (["damage", "condition", "roles", "ownership", "visit", "lawyer"].includes(id) && blockIssue(id))
+          return {
+            text: "Beispiel diktieren",
+            fn: () => setDemoPulse((v) => v + 1),
+            context: "Oder die passenden Antworten oben auswählen",
+          };
+        if (id === "delivery") {
+          if (!d.send)
+            return {
+              text: "Beispiel diktieren",
+              fn: () => setDemoPulse((v) => v + 1),
+              context: "Oder E-Mail / Post oben auswählen",
+            };
+          if (d.send === "E-Mail" && !d.email)
+            return {
+              text: "Beispieladresse einsetzen",
+              fn: () => field("email", DEMO.email),
+              context: "Im echten Termin tippt die Kundin ihre Adresse selbst",
+            };
+          if (!s.confirmed.email)
+            return {
+              text: d.send === "Post" ? "Postanschrift bestätigen" : "Kunden-Empfänger bestätigen",
+              fn: () => confirmRecipient("email"),
+            };
+          if (hasLawyer && !s.confirmed.lawyerEmail)
+            return { text: "Kanzlei-Empfänger bestätigen", fn: () => confirmRecipient("lawyerEmail") };
+        }
+        return {
+          text:
+            id === "roles"
+              ? "Rollen bestätigen"
+              : id === "condition"
+                ? "Zustand bestätigen"
+                : "Angaben bestätigen",
+          fn: confirmBlock,
+          context: "Diesen Bereich prüfen und zur Übersicht zurückkehren",
+        };
       }
       const action = primary();
       function actionBar() {
-        return html`<footer class="action-bar">
-          <button
-            data-primary="true"
-            class="btn primary full"
-            disabled=${!!action.disabled}
-            onClick=${action.fn}
-          >
-            ${action.text}${!action.disabled && html`<${Icon} name=${id === "done" ? "office" : "arrow"} />`}</button
-          >${action.context && html`<p class="context">${action.context}</p>`}
+        const canSpeak = !!EXAMPLES[id];
+        return html`<footer
+          class=${"detail-dock " + (!canSpeak && cam ? "photo-only-dock" : "")}
+          aria-label="Aktionen"
+        >
+          ${!canSpeak &&
+          cam &&
+          html`<button class="icon-btn" aria-label="Foto aufnehmen" onClick=${() => file.current?.click()}>
+            <${Icon} name="camera" />
+          </button>`}
+          ${canSpeak
+            ? html`<${SpeechBox}
+                key=${id}
+                context=${id}
+                pulse=${demoPulse}
+                suspended=${!!modal}
+                action=${action}
+                onResult=${(t, src, result) => receiveVoice(t, src, id, result)}
+                photo=${cam ? () => file.current?.click() : undefined}
+              />`
+            : html`<button
+                data-primary
+                class="btn primary full"
+                disabled=${!!action.disabled}
+                onClick=${action.fn}
+              >
+                ${action.text}
+              </button>`}
         </footer>`;
       }
-      function nav() {
-        return html`<aside class="sidebar">
-          <div class="case-label">
-            <strong>${d.first ? d.first + " " + d.last : "Jana Wieczorek"}</strong>
-            <p>Haftpflichtschaden</p>
-            <span class="plate">${d.plate || "D JW 284"}</span>
-          </div>
-          <nav aria-label="Auftragsschritte">
-            ${GROUPS.map((name, i) => {
-              const first = STEPS.findIndex((x) => x[2] === i);
-              return html`<button
-                class=${"side-link " + (s.view === "flow" && step[2] === i ? "current" : "")}
-                aria-current=${s.view === "flow" && step[2] === i ? "step" : undefined}
+      function detailScreen() {
+        const area = activeArea;
+        return html`<div class="detail-layout">
+          <aside class="detail-aside">
+            <h2>Ihre Auftragsmappe</h2>
+            <p>${d.first || "Neuer Kunde"} ${d.last || ""}</p>
+            ${d.plate && html`<span class="plate">${d.plate}</span>`}<button
+              class="btn full space"
+              onClick=${hub}
+            >
+              Zur Übersicht
+            </button>
+            <p class="small muted space">
+              Sprechen Sie Messwerte und Beobachtungen. Fotografieren Sie Dokumente und lange Nummern.
+            </p>
+          </aside>
+          <div class="detail-work">
+            <main class="detail-page" key=${id} ref=${main} tabindex="-1">
+              <button class="link back-to-hub" onClick=${hub}>
+                <${Icon} name="back" />Auftragsübersicht
+              </button>
+              ${area &&
+              area[3].length > 1 &&
+              html`<nav
+                class=${"detail-tabs " + (wheelIndex >= 0 ? "wheel-selector" : "")}
+                aria-label=${area[1] + " Teilbereiche"}
+              >
+                ${(wheelIndex >= 0 ? [6, 7, 9, 8] : area[3]).map(
+                  (n) =>
+                    html`<button class="option" aria-pressed=${s.step === n} onClick=${() => go(n)}>
+                      ${{
+                        1: "Schein",
+                        2: "HU",
+                        3: "FIN",
+                        4: "Kilometer",
+                        6: "Vorne links",
+                        7: "Vorne rechts",
+                        8: "Hinten rechts",
+                        9: "Hinten links",
+                        11: "Schaden",
+                        12: "Zustand",
+                        13: "Rollen",
+                        14: "Eigentum",
+                        15: "Ort",
+                        16: "Anwalt",
+                        17: "Versand",
+                        19: "Dokument",
+                        20: "Unterschrift",
+                        21: "Vollmacht",
+                        22: "Unterschrift",
+                      }[n] || STEPS[n][1]}${wheelIndex >= 0
+                        ? html`<small
+                            ><${Icon} name=${s.confirmed[STEPS[n][0]] ? "check" : "wheel"} />${s.confirmed[
+                              STEPS[n][0]
+                            ]
+                              ? "Erfasst"
+                              : hasData(STEPS[n][0])
+                                ? "Teilweise"
+                                : "Offen"}</small
+                          >`
+                        : s.confirmed[STEPS[n][0]] && html`<${Icon} name="check" />`}
+                    </button>`,
+                )}
+              </nav>`}
+              <div class="headline">
+                <h1>
+                  ${id === "done"
+                    ? "Fertig. Alles in der Mappe."
+                    : id === "review"
+                      ? "Was fehlt noch?"
+                      : step[1]}
+                </h1>
+                <p>
+                  ${id === "review"
+                    ? "Nur offene Angaben klären. Antworten Sie per Sprache, Foto oder Auswahl."
+                    : cam
+                      ? cam.help
+                      : HELP[id]}
+                </p>
+              </div>
+              ${error &&
+              html`<div class="space" role="alert"><${Notice} kind="warning">${error}</${Notice}></div>`}
+              ${EXAMPLES[id] &&
+              id !== "review" &&
+              html`<details class="example-hint">
+                <summary>
+                  <${Icon} name="mic" />${id === "schein"
+                    ? "Namen oder Anschrift korrigieren"
+                    : id === "delivery"
+                      ? "Versandart sprechen – Adresse selbst tippen"
+                      : "Was kann ich hier sagen?"}
+                </summary>
+                <p>„${EXAMPLES[id]}“</p>
+                <button class="link" onClick=${() => setDemoPulse((v) => v + 1)}>Beispiel diktieren</button>
+                <p class="small muted">Im echten System versteht OpenAI auch freie Sätze.</p>
+              </details>`}
+              ${flowBody()}${id === "delivery" &&
+              html`<section class="recipient-checks">
+                <button class="btn full" onClick=${() => confirmRecipient("email")}>
+                  ${s.confirmed.email ? "Kunden-Empfänger bestätigt" : "Kunden-Empfänger einzeln bestätigen"}</button
+                >${hasLawyer &&
+                html`<button class="btn full" onClick=${() => confirmRecipient("lawyerEmail")}>
+                  ${s.confirmed.lawyerEmail
+                    ? "Kanzlei-Empfänger bestätigt"
+                    : "Kanzlei-Empfänger einzeln bestätigen"}
+                </button>`}
+              </section>`}${pendingNotes(id === "review" ? undefined : id)}
+              ${s.step < 18 &&
+              html`<button
+                class="link space"
                 onClick=${() => {
-                  if (s.finished) {
-                    notify("Der Auftrag ist abgeschlossen. Die Akte zeigt den gespeicherten Stand.");
-                    office("file");
-                  } else go(first);
+                  hub();
+                  notify("Offen gelassen. Sie können den Bereich jederzeit ergänzen.");
                 }}
               >
-                <span class="step-index">${first < s.step ? html`<${Icon} name="check" />` : i + 1}</span
-                >${name}
-              </button>`;
-            })}
-          </nav>
-          <div class="sidebar-footer">
-            <button
-              class="side-link"
-              onClick=${() =>
-                update((p) => {
-                  p.view = "today";
-                })}
-            >
-              <${Icon} name="calendar" />Heute</button
-            ><button class="side-link" onClick=${() => office("orders")}>
-              <${Icon} name="office" />Büro öffnen
-            </button>
+                Später ergänzen
+              </button>`}
+            </main>
+            ${actionBar()}
           </div>
-        </aside>`;
+        </div>`;
       }
-      function today() {
-        return html`<div class="layout">${nav()}<div class="work-area"><main class="sheet-page" ref=${main} tabIndex="-1"><div class="row between" style="margin-bottom:24px"><span class="small muted">Donnerstag, 31. Dezember</span><span class="connect"><${Icon} name="wifi"/>${online ? "Online" : "Offline"}</span></div><div class="headline"><h1>Heute</h1><p>Ihr nächster Termin. Alles für die Aufnahme ist vorbereitet.</p></div><div class="appointment"><div class="appointment-time">10:30</div><div><h2>Jana Wieczorek</h2><p>Haftpflichtschaden · Stammkundin</p><span class="plate">D JW 284</span><p class="space">Volkswagen Golf VII<br/>Musterweg 18, Düsseldorf</p><div class="row small muted space"><${Icon} name="pin"/>Besichtigung bei der Kundin</div></div></div><${Notice} icon="camera">Fotografieren. Kurz prüfen. Unterschreiben. Die Auftragsmappe führt Sie durch den Termin.</${Notice}><button class="link space" onClick=${() => office("orders")}>Zur Büro-Ansicht</button></main>${actionBar()}</div></div>`;
-      }
-      function roleScreen() {
-        return html`<main class="intro">
-          <div class="brand-mark"><${Icon} name="folder" /></div>
-          <div class="headline">
-            <h1>Ein Termin.<br />Alles dabei.</h1>
-            <p>Vom ersten Foto bis zum fertigen Auftrag. Wählen Sie, wo Sie arbeiten.</p>
-          </div>
-          <button
-            class=${"choice " + (s.role === "field" ? "selected" : "")}
-            aria-pressed=${s.role === "field"}
-            onClick=${() =>
-              update((p) => {
-                p.role = "field";
-              })}
-          >
-            <${Icon} name="camera" />
-            <div class="grow">
-              <strong>Beim Kunden</strong>
-              <p>Aufnehmen, prüfen und unterschreiben</p>
-            </div>
-            <span class="selection">${s.role === "field" && html`<${Icon} name="check" />`}</span></button
-          ><button
-            class=${"choice " + (s.role === "office" ? "selected" : "")}
-            aria-pressed=${s.role === "office"}
-            onClick=${() =>
-              update((p) => {
-                p.role = "office";
-              })}
-          >
-            <${Icon} name="office" />
-            <div class="grow">
-              <strong>Im Büro</strong>
-              <p>Kunden, Aufträge und Portalübertragung</p>
-            </div>
-            <span class="selection">${s.role === "office" && html`<${Icon} name="check" />`}</span>
-          </button>
-          <div class="intro-footer">
-            <button
-              data-primary="true"
-              class="btn primary full"
-              onClick=${() =>
-                update((p) => {
-                  p.view = p.role === "field" ? "today" : "office";
-                })}
-            >
-              ${s.role === "field" ? "Meinen Tag öffnen" : "Büro öffnen"}<${Icon} />
-            </button>
-            <p class="small muted space">Zum Kennenlernen: ein geführter Beispielfall in etwa 3–4 Minuten.</p>
-          </div>
-        </main>`;
-      }
+
       const OFFICE_NAV = [
         ["orders", "Aufträge", "folder"],
         ["customers", "Kunden", "users"],
@@ -3505,7 +6026,7 @@
             {
               name,
               plate: od.plate || "D JW 284",
-              car: "Volkswagen Golf VII",
+              car: [od.make, od.model].filter(Boolean).join(" ") || "Fahrzeug noch offen",
               status: s.finished ? "Bereit zur Prüfung" : "In Aufnahme",
               time: "Heute, 10:30",
               key: "jana",
@@ -3530,7 +6051,7 @@
         switch (s.office) {
           case "orders":
             return html`<div class="office-surface">
-              <${Field} label="Aufträge durchsuchen" value=${search} onChange=${setSearch} />
+              ${searchControl()}
               <div class="space">
                 ${rows
                   .filter((r) =>
@@ -3564,7 +6085,7 @@
             </div>`;
           case "customers":
             return html`<div class="office-surface">
-              <${Field} label="Name, Kennzeichen oder Telefonnummer" value=${search} onChange=${setSearch} />
+              ${searchControl()}
               <div class="list space">
                 ${rows
                   .filter((r) =>
@@ -3632,7 +6153,8 @@
                 <h2 class="subhead">Fahrzeuge</h2>
                 <button class="list-row" onClick=${() => setModal({ type: "vehicle" })}>
                   <${Icon} name="car" /><span class="grow"
-                    ><strong>Volkswagen Golf VII</strong><small>D JW 284 · HU 05/2027</small></span
+                    ><strong>${[od.make, od.model].filter(Boolean).join(" ") || "Fahrzeug noch offen"}</strong
+                    ><small>${od.plate || "Kennzeichen offen"} · HU ${od.hu || "offen"}</small></span
                   ><${Icon} />
                 </button>
                 <h2 class="subhead">Aufträge</h2>
@@ -3669,7 +6191,12 @@
                 <${Facts}
                   items=${[
                     ["Auftrag", "2026-0284 · Haftpflichtschaden"],
-                    ["Fahrzeug", (od.plate || "D JW 284") + " · Golf VII"],
+                    [
+                      "Fahrzeug",
+                      (od.plate || "Kennzeichen offen") +
+                        " · " +
+                        [od.make, od.model].filter(Boolean).join(" "),
+                    ],
                     ["FIN", od.fin],
                     [
                       "Versand",
@@ -3722,7 +6249,8 @@
                 >
                   ${s.finished ? "Portalübertragung vorbereiten" : "Aufnahme fortsetzen"}<${Icon} />
                 </button>
-                <h2 class="subhead">Verlauf</h2>
+                ${transcriptBody()}
+                <h2 class="subhead">Weitere Ereignisse</h2>
                 <ol class="timeline">
                   <li>
                     <strong>${s.finished ? "Unterlagen unterschrieben" : "Aufnahme begonnen"}</strong
@@ -3768,9 +6296,9 @@
                   )}
                 </ol>
                 ${s.agent === "clarify" &&
-                html`<${Notice} kind="warning">DAT meldet eine andere Motorisierung. Der Agent hat angehalten und nichts abgesendet. Bitte Fahrzeugdaten prüfen.</${Notice}><button class="btn full space" onClick=${() => setModal({ type: "clarify" })}>Abweichung prüfen</button>`}${s.agent ===
+                html`<${Notice} kind="warning">DAT meldet eine andere Motorisierung. Der Agent hat angehalten und nichts abgesendet. Bitte Fahrzeugdaten prüfen.</${Notice}>`}${s.agent ===
                   "stopped" &&
-                html`<${Notice} kind="warning">Notaus aktiv. Alle simulierten Aufträge sind angehalten. Fortsetzen beginnt beim letzten bestätigten Schritt.</${Notice}>`}${s.agent ===
+                html`<div role="status"><${Notice} kind="warning">Notaus aktiv. Alle simulierten Aufträge sind angehalten. Fortsetzen beginnt beim letzten bestätigten Schritt.</${Notice}></div>`}${s.agent ===
                   "complete" &&
                 html`<${Notice} kind="success" icon="check">Portal-Nr. DEMO-28417 bestätigt. Keine Doppelanlage beim erneuten Öffnen.</${Notice}>`}${!s.finished &&
                 html`<div class="space"><${Notice} icon="doc">Der Beispielfall muss zuerst unterschrieben sein.</${Notice}></div>`}<button
@@ -3809,7 +6337,6 @@
                         time: new Date().toLocaleTimeString("de-DE"),
                       });
                     });
-                    notify("Notaus aktiv. Der Agent ist angehalten.");
                   }}
                 >
                   <${Icon} name="stop" />Zentraler Notaus
@@ -3900,6 +6427,81 @@
       }
       function modalBody() {
         switch (modal.type) {
+          case "searchvoice":
+            return html`<p class="muted">
+                Name oder Kennzeichen sprechen. Der Treffer erscheint direkt in der Suche.
+              </p>
+              <${SpeechBox}
+                context="search"
+                example="D JW"
+                label="Suche sprechen"
+                compact
+                onResult=${(t) => {
+                  setSearch(t.trim());
+                  setModal(null);
+                }}
+              />`;
+          case "searchphoto":
+            return html`<div class="photo-area">
+              <div class="photo-preview">
+                <${Icon} name="doc" /><span>Fahrzeugschein · Muster</span
+                ><small>D JW 284 · Jana Wieczorek</small>
+              </div>
+              <p class="muted">
+                Im echten System findet das Foto vorhandene Kunden. Hier ist die Erkennung simuliert.
+              </p>
+              <button
+                class="btn primary full"
+                onClick=${() => {
+                  setSearch("D JW");
+                  setModal(null);
+                }}
+              >
+                Beispielfoto – Kunden finden</button
+              ><label class="field space"
+                >Eigenen Fahrzeugschein auswählen<input
+                  type="file"
+                  accept="image/*"
+                  capture="environment"
+                  onChange=${() =>
+                    notify(
+                      "Keine echte OCR im Prototyp. Bitte den Namen tippen oder das Beispielfoto verwenden.",
+                    )}
+              /></label>
+            </div>`;
+          case "photos":
+            return html`<p class="muted">Was möchten Sie aufnehmen?</p>
+              <div class="list">
+                ${[
+                  [1, "Fahrzeugschein"],
+                  [3, "FIN an der Scheibe"],
+                  [2, "Kennzeichen / HU"],
+                  [4, "Tacho"],
+                  [5, "Unfallunterlagen"],
+                  [6, "Reifenflanke / DOT"],
+                  [11, "Schaden"],
+                ].map(
+                  ([n, label]) =>
+                    html`<button
+                      class="list-row"
+                      onClick=${() => {
+                        setModal(null);
+                        go(n);
+                      }}
+                    >
+                      <${Icon} name="camera" /><span class="grow">${label}</span><${Icon} />
+                    </button>`,
+                )}
+              </div>`;
+          case "switchcase":
+            return html`<p>
+                Es gibt bereits einen lokalen Beispielfall. Ein anderer Kunde ersetzt diesen Durchlauf. Ihre
+                Anmerkungen bleiben erhalten.
+              </p>
+              <button class="btn primary full" onClick=${() => chooseCustomer(modal.customer, true)}>
+                Anderen Beispielfall öffnen</button
+              ><button class="link full" onClick=${() => setModal(null)}>Aktuellen Fall behalten</button>`;
+
           case "restart":
             return html`<p>
                 Den Beispielfall mit allen Eingaben zurücksetzen? Ihre Anmerkungen bleiben erhalten.
@@ -4036,14 +6638,15 @@
               setModal(null);
               office("file");
             }}>Zur Auftragsakte, angehalten lassen</button>`;
-          case "vehicle":
+          case "vehicle": {
+            const vehicle = s.finished ? snapshot.d : d;
             return html`<${Facts}
                 items=${[
-                  ["Fahrzeug", "Volkswagen Golf VII"],
-                  ["Kennzeichen", "D JW 284"],
+                  ["Fahrzeug", [vehicle.make, vehicle.model].filter(Boolean).join(" ") || "Noch offen"],
+                  ["Kennzeichen", vehicle.plate],
                   ["FIN", odFin()],
-                  ["Erstzulassung", "18.05.2016"],
-                  ["Nächste HU", "05/2027"],
+                  ["Erstzulassung", vehicle.firstReg],
+                  ["Nächste HU", vehicle.hu],
                 ]}
               /><button
                 class="list-row space"
@@ -4054,6 +6657,7 @@
               >
                 <${Icon} name="folder" /><span class="grow">Auftrag 2026-0284 öffnen</span><${Icon} />
               </button>`;
+          }
           case "record":
             return html`<${Facts}
                 items=${[
@@ -4098,6 +6702,10 @@
       }
       const titles = {
         restart: "Neu starten",
+        searchvoice: "Kunde suchen",
+        searchphoto: "Fahrzeugschein scannen",
+        photos: "Foto aufnehmen",
+        switchcase: "Beispielfall wechseln",
         steps: "Ihr Ablauf",
         measure: modal?.type === "measure" ? POINTS[modal.index][0] : "Messwert",
         "measure-list": "Alle Messpunkte",
@@ -4113,14 +6721,25 @@
         <header class="app-header">
           <button
             class="brand"
-            aria-label="Auftragsmappe: Heute öffnen"
+            aria-label="Auftragsmappe: Unterwegs öffnen"
             onClick=${() =>
               update((p) => {
                 p.view = "today";
               })}
           >
-            <span class="brand-mark"><${Icon} name="folder" /></span>Auftragsmappe
+            <span class="brand-mark"><${Icon} name="folder" /></span><span>Auftragsmappe</span>
           </button>
+          <div class="role-toggle" role="group" aria-label="Arbeitsbereich">
+            <button
+              aria-pressed=${s.view !== "office"}
+              onClick=${() =>
+                update((p) => {
+                  p.view = "today";
+                })}
+            >
+              Unterwegs</button
+            ><button aria-pressed=${s.view === "office"} onClick=${() => office("orders")}>Büro</button>
+          </div>
           <div class="header-tools">
             <button
               class="icon-btn"
@@ -4136,65 +6755,28 @@
                 setModal({ type: "notes" });
               }}
             >
-              <${Icon} name="note" /></button
-            ><button
-              class="icon-btn"
-              aria-label="Rolle wechseln"
-              onClick=${() =>
-                update((p) => {
-                  p.view = "role";
-                })}
-            >
-              <${Icon} name="user" />
+              <${Icon} name="note" />
             </button>
           </div>
         </header>
         <div class="demo-bar">
-          <span>Prototyp · Daten erfunden · Erkennung simuliert</span
+          <span>Prototyp · nur erfundene Daten</span
           ><button onClick=${() => setModal({ type: "restart" })}>Neu starten</button>
         </div>
         ${!storageOK &&
-        html`<div style="max-width:640px;margin:auto;padding:16px"><${Notice} kind="warning">Der Browser erlaubt keine dauerhafte Speicherung. Lassen Sie diese Seite geöffnet; beim Neuladen gehen die Eingaben verloren.</${Notice}></div>`}${s.view ===
-        "role"
-          ? roleScreen()
-          : s.view === "today"
-            ? today()
-            : s.view === "office"
-              ? officeScreen()
-              : html`<div class="layout">
-                  ${nav()}
-                  <div class="work-area">
-                    <main class="sheet-page" key=${id} ref=${main} tabIndex="-1">
-                      <div class="progress">
-                        <button
-                          class="row"
-                          aria-label="Vorheriger Schritt"
-                          onClick=${() =>
-                            s.step > 0
-                              ? go(s.step === 23 && !hasLawyer ? 20 : s.step - 1)
-                              : update((p) => {
-                                  p.view = "today";
-                                })}
-                        >
-                          <${Icon} name="back" /><span>${GROUPS[step[2]]}</span></button
-                        ><button onClick=${() => setModal({ type: "steps" })}>
-                          ${step[2] + 1} von 7 · Ablauf ansehen
-                        </button>
-                      </div>
-                      <div class="progress-track" aria-hidden="true">
-                        ${GROUPS.map((_, i) => html`<span class=${i <= step[2] ? "on" : ""} />`)}
-                      </div>
-                      <div class="headline">
-                        <h1>${id === "done" ? "Alles für heute erledigt." : cam ? cam.title : step[1]}</h1>
-                        <p>${cam ? cam.help : HELP[id]}</p>
-                      </div>
-                      ${error &&
-                      html`<div class="space" role="alert" style="margin-bottom:20px"><${Notice} kind="warning">${error}</${Notice}></div>`}${flowBody()}
-                    </main>
-                    ${actionBar()}
-                  </div>
-                </div>`}${toast && html`<div class="toast" role="status">${toast}</div>`}${modal &&
-        html`<${Dialog} title=${titles[modal.type]} onClose=${() => setModal(null)}>${modalBody()}</${Dialog}>`}
+        html`<div class="storage-notice"><${Notice} kind="warning">Speicherung nicht möglich. Die Angaben bleiben nur bis zum Neuladen erhalten. Anmerkungen bitte kopieren.</${Notice}></div>`}
+        ${s.view === "today"
+          ? today()
+          : s.view === "hub"
+            ? hubScreen()
+            : s.view === "new"
+              ? newCustomer()
+              : s.view === "office"
+                ? officeScreen()
+                : detailScreen()}
+        ${toast && html`<div class="toast" role="status">${toast}</div>`}
+        ${modal &&
+        html`<${Dialog} key=${modal.type} title=${titles[modal.type]} onClose=${() => setModal(null)}>${modalBody()}</${Dialog}>`}
       </div>`;
     }
     const LABELS = {
@@ -4228,7 +6810,7 @@
     };
     const HELP = {
       customer: "Ordnen Sie den Termin der Kundin und ihrem Fahrzeug zu.",
-      paint: "Tippen Sie einen Messpunkt an und tragen Sie den abgelesenen Wert ein.",
+      paint: "Messwerte beim Rundgang sprechen. Oder einen Punkt auf der Skizze antippen.",
       condition: "Beurteilen Sie das Fahrzeug und halten Sie Vorschäden getrennt fest.",
       roles: "Klären Sie mit der Kundin, wer welche Rolle in diesem Auftrag übernimmt.",
       ownership: "Diese Angaben kann ein Foto nicht beantworten. Fragen Sie die Kundin.",
