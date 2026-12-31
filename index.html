@@ -1,0 +1,1228 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Auftragsmappe Prototyp</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#1b2a4a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: Handy zuerst – eine Spalte mit Daumenzone unten; ab Tablet Büro als Raster, Außendienst bleibt eine schmale Spalte. */
+:root{
+  --bg:#f3f5fb; --surface:#ffffff; --surface-2:#eef1f8; --line:#d9deea; --ink:#16213a; --ink-2:#4a5672; --ink-3:#59637c; --fab-bg:#c2410c; --fab-ink:#ffffff; --danger-bg:#b4232c;
+  --accent:#2f5bea; --accent-ink:#ffffff; --accent-soft:#e3e9ff; --accent-2:#ff6a3d;
+  --suggest:#8a5a00; --suggest-bg:#fff4d1; --suggest-line:#f2c94c;
+  --ok:#11724b; --ok-bg:#ddf5ea; --warn:#a24a00; --warn-bg:#ffe8d6; --bad:#b4232c; --bad-bg:#fde3e4;
+  --plate:#ffffff; --plate-ink:#111; --eu:#1f4fbf;
+  --shadow:0 1px 2px rgba(22,33,58,.06),0 8px 24px rgba(22,33,58,.08);
+  --r:16px; --r-s:10px;
+  --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1424; --surface:#161e33; --surface-2:#1d2740; --line:#2c3854; --ink:#eef1f8; --ink-2:#b6bfd6; --ink-3:#8f9ab5;
+  --accent:#7d9bff; --accent-ink:#0b1020; --accent-soft:#243262; --accent-2:#ff8a63;
+  --suggest:#ffd66b; --suggest-bg:#3a2f0e; --suggest-line:#8a6d14;
+  --ok:#5fd39f; --ok-bg:#123a2a; --warn:#ffb27a; --warn-bg:#3d2414; --bad:#ff8b91; --bad-bg:#3e1a1d;
+  --plate:#f4f4f4; --plate-ink:#111; --eu:#2a5bd0; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35); --fab-bg:#ff8a63; --fab-ink:#1a0d05; --danger-bg:#c22d36; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1424; --surface:#161e33; --surface-2:#1d2740; --line:#2c3854; --ink:#eef1f8; --ink-2:#b6bfd6; --ink-3:#8f9ab5;
+  --accent:#7d9bff; --accent-ink:#0b1020; --accent-soft:#243262; --accent-2:#ff8a63;
+  --suggest:#ffd66b; --suggest-bg:#3a2f0e; --suggest-line:#8a6d14;
+  --ok:#5fd39f; --ok-bg:#123a2a; --warn:#ffb27a; --warn-bg:#3d2414; --bad:#ff8b91; --bad-bg:#3e1a1d;
+  --plate:#f4f4f4; --plate-ink:#111; --eu:#2a5bd0; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35); --fab-bg:#ff8a63; --fab-ink:#1a0d05; --danger-bg:#c22d36; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--f-body);-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+h1,h2,h3{font-family:var(--f-display);line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(1.6rem,5vw,2.1rem);font-weight:800}
+h2{font-size:1.3rem;font-weight:700}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.muted{color:var(--ink-2)}
+.small{font-size:.875rem}
+.tiny{font-size:.78rem}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--ink-3)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* App-Rahmen */
+.app{min-height:100%;display:flex;flex-direction:column}
+.demo{background:var(--ink);color:var(--bg);font-size:.8rem;padding-block:6px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;gap:10px;align-items:center;justify-content:space-between}
+.demo b{font-weight:700}
+.demo button{background:transparent;border:1px solid currentColor;border-radius:999px;padding:2px 10px;font-size:.78rem;color:inherit;min-height:30px;white-space:nowrap}
+@media (max-width:480px){.demo .lang{display:none}}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:12px;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:800;font-size:1.1rem;background:none;border:0;padding:0}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:var(--accent);display:grid;place-items:center;color:var(--accent-ink)}
+.spacer{flex:1}
+.seg{display:flex;background:var(--surface-2);border-radius:999px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:6px 12px;font-weight:600;font-size:.88rem;color:var(--ink-2);min-height:36px}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.avatar{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:var(--accent-soft);color:var(--accent);font-weight:700;display:grid;place-items:center}
+.main{flex:1;width:100%;max-width:1200px;margin:0 auto;padding-block:18px 120px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.narrow{max-width:600px;margin:0 auto}
+
+/* Bausteine */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.stack{display:flex;flex-direction:column;gap:12px}
+.stack-l{display:flex;flex-direction:column;gap:20px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:420px){.grid3{grid-template-columns:1fr 1fr}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;border:1px solid var(--line);background:var(--surface);padding:12px 16px;font-weight:600;min-height:48px;text-align:center}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.btn.small{min-height:38px;padding:6px 12px;font-size:.9rem;border-radius:11px}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.danger{background:var(--danger-bg);border-color:var(--danger-bg);color:#fff}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:.78rem;font-weight:700;border:1px solid transparent;white-space:nowrap}
+.chip.sug{background:var(--suggest-bg);color:var(--suggest);border-color:var(--suggest-line)}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.info{background:var(--accent-soft);color:var(--accent)}
+.chip.mute{background:var(--surface-2);color:var(--ink-2)}
+.plate{display:inline-flex;align-items:stretch;border:2px solid #222;border-radius:6px;background:var(--plate);color:var(--plate-ink);font-family:var(--f-mono);font-weight:700;letter-spacing:.06em;overflow:hidden;line-height:1;font-size:1rem;vertical-align:middle}
+.plate .eu{background:var(--eu);color:#fff;font-size:.6rem;display:grid;place-items:end center;padding:3px 4px 3px;min-width:16px;letter-spacing:0}
+.plate .num{padding:5px 8px}
+.plate.big{font-size:1.5rem}
+.plate.big .eu{min-width:22px;font-size:.75rem}
+
+/* Felder */
+.field{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+.field.s-vorschlag{background:var(--suggest-bg);border-color:var(--suggest-line)}
+.field.s-konflikt{background:var(--bad-bg);border-color:var(--bad)}
+.field.s-bestaetigt{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+.field-top{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.field label{font-size:.8rem;font-weight:700;color:var(--ink-2)}
+.field input,.field select,.field textarea,.inp{width:100%;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);min-height:46px}
+.field textarea{min-height:84px;resize:vertical}
+.field .actions{display:flex;gap:8px;flex-wrap:wrap}
+.src{font-size:.75rem;color:var(--ink-3)}
+.fields{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:560px){.fields.two{grid-template-columns:1fr 1fr}}
+
+/* Wizard */
+.wiz-head{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.progress{display:flex;gap:4px}
+.progress span{flex:1;height:6px;border-radius:99px;background:var(--line)}
+.progress span.done{background:var(--accent)}
+.progress span.cur{background:var(--accent-2)}
+.stepnav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-block:10px calc(10px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.stepnav-in{max-width:600px;margin:0 auto;display:flex;gap:10px}
+.stepnav-in .btn{flex:1}
+.stepnav-in .btn.back{flex:0 0 auto;min-width:96px}
+
+/* Aufnahme */
+.capture{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center}
+.capture .ill{width:96px;height:96px;border-radius:14px;background:var(--surface-2);display:grid;place-items:center;overflow:hidden;position:relative}
+.capture .ill img{width:100%;height:100%;object-fit:cover}
+.capture .ill svg{width:84px;height:84px}
+.scan::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 0,color-mix(in srgb,var(--accent) 40%,transparent) 50%,transparent 100%);height:40%;animation:scan 1.1s ease-in-out infinite}
+@keyframes scan{0%{transform:translateY(-100%)}100%{transform:translateY(250%)}}
+.capbtns{display:flex;gap:8px;flex-wrap:wrap}
+.filelbl{position:relative;overflow:hidden}
+.filelbl input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.filelbl:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.analysing{display:flex;align-items:center;gap:8px;color:var(--accent);font-weight:600;font-size:.9rem}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.25}}
+
+/* Listen */
+.list{display:flex;flex-direction:column}
+.li{display:flex;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);background:none;border-left:0;border-right:0;border-top:0;text-align:left;width:100%}
+.li:last-child{border-bottom:0}
+.li .grow{flex:1;min-width:0}
+.time{font-family:var(--f-mono);font-weight:700;font-size:.95rem;min-width:52px}
+.tl{position:relative;padding-left:22px;display:flex;flex-direction:column;gap:14px}
+.tl::before{content:"";position:absolute;left:6px;top:4px;bottom:4px;width:2px;background:var(--line)}
+.tl-i{position:relative}
+.tl-i::before{content:"";position:absolute;left:-21px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:3px solid var(--accent)}
+.tl-i.ok::before{border-color:var(--ok)}
+.tl-i.warn::before{border-color:var(--accent-2)}
+
+/* Räder */
+.wheels{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wheel{border-radius:14px;border:1px solid var(--line);background:var(--surface);padding:12px;display:flex;flex-direction:column;gap:8px;text-align:left}
+.wheel.cur{border:2px solid var(--accent-2)}
+.wheel.done{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:.88rem}
+.kv dt{color:var(--ink-3)}
+.kv dd{margin:0;font-weight:600;min-width:0;overflow-wrap:anywhere}
+.price{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:12px;border:1px dashed var(--line)}
+
+/* Lack */
+.carwrap{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:700px){.carwrap{grid-template-columns:1.1fr 1fr}}
+.car{width:100%;max-width:340px;margin:0 auto;display:block}
+.hot{cursor:pointer}
+.hot circle{stroke-width:3}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.keypad button{min-height:56px;font-size:1.3rem;font-weight:700;border-radius:14px;border:1px solid var(--line);background:var(--surface)}
+.reading{font-family:var(--f-mono);font-size:2.4rem;font-weight:700;text-align:center;padding:8px;border-radius:12px;background:var(--surface-2)}
+
+/* Wahlknöpfe */
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 14px;min-height:46px;font-weight:600}
+.choice[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.q{display:flex;flex-direction:column;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.q .qt{font-weight:700}
+.check{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer}
+.check input{width:24px;height:24px;flex:0 0 auto;margin-top:2px;accent-color:var(--accent)}
+
+/* Dokumente */
+.doc{background:#fff;color:#1a1a1a;border-radius:6px;box-shadow:var(--shadow);padding:20px 18px;font-size:.78rem;line-height:1.45;position:relative;overflow:hidden;border:1px solid var(--line)}
+.doc h4{font-family:var(--f-body);font-size:1rem;margin:0 0 2px}
+.doc .wm{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font-family:var(--f-display);font-weight:800;font-size:2.4rem;color:rgba(200,30,40,.13);transform:rotate(-24deg);white-space:nowrap}
+.doc .box{border:1px solid #888;padding:8px;margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+.doc .lbl{color:#666;font-size:.7rem}
+.doc .val{font-family:var(--f-mono);color:#0b2f8f;font-size:.74rem;border-bottom:1px solid #bbb;min-height:1.2em;overflow-wrap:anywhere}
+.doc .sig{height:56px;border-bottom:1px solid #555;margin-top:10px;display:flex;align-items:flex-end}
+.doc .sig img{max-height:54px}
+.sigpad{position:relative;border:2px dashed var(--line);border-radius:14px;background:var(--surface);touch-action:none;height:180px}
+.sigpad canvas{width:100%;height:100%;display:block;border-radius:12px}
+.sigpad .hint{position:absolute;left:14px;bottom:44px;right:14px;border-bottom:1px solid var(--ink-3);pointer-events:none}
+.sigpad .hint span{position:absolute;left:0;top:6px;font-size:.78rem;color:var(--ink-3)}
+
+/* Büro */
+.office{display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:900px){.office{grid-template-columns:240px 1fr}}
+.side{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+@media (min-width:900px){.side{flex-direction:column;overflow:visible}}
+.side button{border:0;background:transparent;text-align:left;padding:10px 14px;border-radius:12px;font-weight:600;color:var(--ink-2);white-space:nowrap;display:flex;justify-content:space-between;gap:10px;min-height:44px}
+.side button[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:700px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.kpi b{display:block;font-family:var(--f-display);font-size:1.9rem;line-height:1.1}
+.cols{display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:1000px){.cols{grid-template-columns:1fr 1fr}}
+.agent-step{display:flex;gap:10px;align-items:center;padding:8px 0}
+.agent-step .ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:700;background:var(--surface-2);color:var(--ink-3);flex:0 0 auto}
+.agent-step.done .ic{background:var(--ok-bg);color:var(--ok)}
+.agent-step.run .ic{background:var(--accent-soft);color:var(--accent)}
+.agent-step.err .ic{background:var(--bad-bg);color:var(--bad)}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
+
+/* Overlays */
+.fab{position:fixed;z-index:35;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));border-radius:999px;background:var(--fab-bg);color:var(--fab-ink);border:0;padding:12px 16px;font-weight:700;box-shadow:var(--shadow);min-height:48px;display:flex;gap:8px;align-items:center}
+.fab.low{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+.sheet-bg{position:fixed;inset:0;z-index:50;background:rgba(10,15,30,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--surface);width:100%;max-width:600px;border-radius:22px 22px 0 0;padding:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));max-height:88vh;overflow:auto;display:flex;flex-direction:column;gap:12px}
+@media (min-width:700px){.sheet-bg{align-items:center}.sheet{border-radius:22px}}
+.toast{position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:calc(150px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;max-width:calc(100% - 32px)}
+.hero{border-radius:22px;padding:20px;background:linear-gradient(135deg,var(--accent) 0%,color-mix(in srgb,var(--accent) 55%,var(--accent-2)) 100%);color:#fff;display:flex;flex-direction:column;gap:6px;overflow:hidden;position:relative}
+.hero h1{color:#fff}
+.hero .road{position:absolute;right:-30px;bottom:-30px;opacity:.18}
+.login-roles{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:640px){.login-roles{grid-template-columns:repeat(3,1fr)}}
+.role{border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:120px}
+.role:hover{border-color:var(--accent)}
+.hu{display:inline-block;vertical-align:middle}
+.status3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.status3 div{border-radius:12px;padding:10px;background:var(--surface-2);font-size:.82rem;font-weight:600;display:flex;flex-direction:column;gap:4px}
+.status3 div.on{background:var(--ok-bg);color:var(--ok)}
+.status3 div.run{background:var(--accent-soft);color:var(--accent)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:440px){.brand-text{display:none}.seg button{padding:6px 10px}}
+.sigpad{background:#fff;border-color:#b9c0d0}
+.sigpad .hint{border-color:#9aa3b5}.sigpad .hint span{color:#6b7590}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap}
+.thumbs span{width:44px;height:44px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;font-size:.7rem;color:var(--ink-3);overflow:hidden}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.missing{border:1px solid var(--bad);background:var(--bad-bg);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:8px}
+.missing li{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.missing ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.linkbtn{background:none;border:0;color:var(--accent);font-weight:700;text-decoration:underline;padding:6px 4px;min-height:36px}
+.partei{display:flex;flex-direction:column;gap:10px}
+.fehlt{font-size:.85rem;color:var(--warn);font-weight:600}
+details.more summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0;min-height:36px}
+.h-focus:focus{outline:none}
+.diff b{background:var(--bad-bg);color:var(--bad);padding:0 2px;border-radius:3px}
+</style>
+</head>
+<body>
+
+<div id="sperre" style="position:fixed;inset:0;z-index:2147483647;background:#1b2a4a;color:#fff;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;padding:16px">
+ <form id="sperre-form" style="max-width:360px;width:100%;background:#fff;color:#1b2a4a;border-radius:16px;padding:24px;box-shadow:0 10px 40px rgba(0,0,0,.3)">
+  <h1 style="font-size:22px;margin:0 0 8px">Auftragsmappe – Prototyp</h1>
+  <p style="margin:0 0 16px;font-size:15px;line-height:1.4">Bitte den Zugangscode eingeben, den Sie erhalten haben.</p>
+  <label for="sperre-code" style="font-size:14px;font-weight:600">Zugangscode</label>
+  <input id="sperre-code" type="password" autocomplete="off" style="display:block;width:100%;box-sizing:border-box;font-size:16px;padding:12px;margin:6px 0 12px;border:2px solid #c5cbe0;border-radius:10px">
+  <p id="sperre-fehler" role="alert" style="color:#b42318;font-size:14px;margin:0 0 12px;min-height:1em"></p>
+  <button type="submit" style="width:100%;font-size:16px;font-weight:700;padding:14px;border:0;border-radius:10px;background:#2f5bea;color:#fff">Öffnen</button>
+ </form>
+</div>
+<script>
+(function(){
+ var H="cd7342779b021738ac946b1c7a3fec1858b32160a853dc3f778648f7c200c050", s=document.getElementById("sperre");
+ try{ if(sessionStorage.getItem("am-frei")===H){ s.remove(); return; } }catch(e){}
+ document.getElementById("sperre-code").focus();
+ document.getElementById("sperre-form").addEventListener("submit", async function(ev){
+  ev.preventDefault();
+  var v=document.getElementById("sperre-code").value.trim();
+  var b=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v));
+  var x=Array.from(new Uint8Array(b)).map(function(n){return n.toString(16).padStart(2,"0")}).join("");
+  if(x===H){ try{sessionStorage.setItem("am-frei",H)}catch(e){} s.remove(); }
+  else document.getElementById("sperre-fehler").textContent="Der Code stimmt nicht.";
+ });
+})();
+</script>
+
+
+<div id="app"><p style="padding:24px">Prototyp lädt …</p></div>
+
+<script src="https://cdn.jsdelivr.net/npm/preact@10.19.3/dist/preact.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/preact@10.19.3/hooks/dist/hooks.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+(function(){
+"use strict";
+const {h, render} = preact;
+const {useState, useEffect, useRef, useMemo} = preactHooks;
+const html = htm.bind(h);
+try{ document.documentElement.lang="de"; }catch(e){}
+
+/* ---------- Testdaten (alles erfunden) ---------- */
+const HEUTE = "31.12.2026";
+const VERSICHERER = ["noch unbekannt","Allianz Versicherungs-AG","AXA Versicherung AG","DEVK Versicherungen","HDI Versicherung AG","HUK-COBURG","LVM Versicherung","Provinzial Versicherung AG","R+V Allgemeine Versicherung AG","VHV Allgemeine Versicherung AG","Zurich Insurance"];
+const WERKSTAETTEN = ["Autohaus Rheinblick GmbH, Düsseldorf-Bilk","Karosserie Lenz & Söhne, Düsseldorf-Flingern","Kfz-Meisterbetrieb Aydin, Düsseldorf-Oberbilk","Lackierzentrum Nord, Ratingen"];
+const KANZLEIEN = [
+  {id:"lobeck",name:"Lobeck Herkendell",ort:"Friedenstraße 61, 40219 Düsseldorf"},
+  {id:"meyer",name:"RAin Carole-Christine Meyer",ort:"Kamillenstraße 40, 41539 Dormagen"},
+  {id:"baron",name:"RAin Susanne Baron-Nieland",ort:"Georg-Büchner-Straße 48, 40699 Erkrath"}
+];
+const KUNDEN = [
+  {id:"k1",p:{typ:"Person",anrede:"Frau",vorname:"Jana",nachname:"Wieczorek",strasse:"Kölner Landstraße",hnr:"88",plz:"40591",ort:"Düsseldorf",mobil:"0151 2240 7781",mail:"jana.wieczorek@example.de"},seit:"2025",einw:"E-Mail (zugestimmt am 12.03.2026)",
+    fz:[{kz:"D-JW 4821",marke:"Volkswagen",typ:"Golf VIII 1.5 eTSI",fin:"WVWZZZCDZMW123456",hsn:"0603",tsn:"CFK",ez:"14.03.2021",hu:"06/2027"}],
+    auftraege:[{d:"12.03.2026",t:"Parkschaden hinten links",s:"abgeschlossen"}]},
+  {id:"k2",p:{typ:"Firma",firma:"Rheinland Mietwagen GmbH",strasse:"Erkrather Straße",hnr:"210",plz:"40233",ort:"Düsseldorf",fest:"0211 9988 120",mail:"schaden@rheinland-mietwagen.example",ansprech:"Fuhrparkleitung"},seit:"2024",einw:"keine",
+    fz:[{kz:"D-RM 1907",marke:"Skoda",typ:"Octavia Combi 2.0 TDI",fin:"TMBJJ7NX5MY000111",hsn:"8004",tsn:"BTV",ez:"20.02.2021",hu:"02/2027"},{kz:"D-RM 2210",marke:"Kia",typ:"Ceed SW 1.5 T-GDI",fin:"U5YH5819AML000222",hsn:"8253",tsn:"BEN",ez:"11.01.2022",hu:"01/2027"},{kz:"D-RM 3001",marke:"Toyota",typ:"Corolla Touring Sports Hybrid",fin:"SB1Z93BE10E000333",hsn:"5013",tsn:"AXU",ez:"03.03.2023",hu:"03/2027"}],
+    auftraege:[{d:"05.08.2026",t:"Heckschaden D-RM 2210",s:"abgeschlossen"},{d:"19.11.2026",t:"HU D-RM 1907",s:"abgeschlossen"}]},
+  {id:"k3",p:{typ:"Person",anrede:"Herr",vorname:"Peter",nachname:"Brandauer",strasse:"Am Seestern",hnr:"12",plz:"40547",ort:"Düsseldorf",mobil:"0172 5510 3366",mail:""},seit:"2026",einw:"keine",
+    fz:[{kz:"D-PB 77E",marke:"Tesla",typ:"Model 3 Long Range",fin:"LRW3E7FA0MC000444",hsn:"5YJ3",tsn:"AAG",ez:"28.05.2021",hu:"01/2027"}],
+    auftraege:[{d:"22.06.2026",t:"Hagelschaden",s:"Zahlung offen"}]}
+];
+const NEUKUNDE = {p:{typ:"Person",anrede:"Herr",vorname:"Murat",nachname:"Demir",strasse:"Bachstraße",hnr:"17",plz:"40223",ort:"Düsseldorf"},fz:{kz:"D-MD 3150",marke:"Ford",typ:"Focus Turnier 1.0 EcoBoost",fin:"WF0XXXGCDXLR98765",hsn:"8566",tsn:"BKR",ez:"02.09.2020",hu:"09/2027"}};
+const TERMINE = [
+  {zeit:"09:30",kunde:"Jana Wieczorek",kz:"D-JW 4821",ort:"Karosserie Lenz & Söhne, Flingern",werkstatt:"Karosserie Lenz & Söhne, Düsseldorf-Flingern",art:"Haftpflichtschaden",kid:"k1"},
+  {zeit:"11:15",kunde:"Murat Demir",kz:"D-MD 3150",ort:"beim Kunden, Bilk",art:"Haftpflichtschaden",kid:null},
+  {zeit:"14:00",kunde:"Rheinland Mietwagen GmbH",kz:"D-RM 3001",ort:"Erkrather Straße 210",art:"HU",kid:"k2"}
+];
+const LACKPUNKTE = [
+  {id:"motorhaube",n:"Motorhaube",x:150,y:70},
+  {id:"kotfl_vl",n:"Kotflügel vorne links",x:82,y:100},{id:"kotfl_vr",n:"Kotflügel vorne rechts",x:218,y:100},
+  {id:"tuer_vl",n:"Tür vorne links",x:74,y:176},{id:"tuer_vr",n:"Tür vorne rechts",x:226,y:176},
+  {id:"tuer_hl",n:"Tür hinten links",x:74,y:244},{id:"tuer_hr",n:"Tür hinten rechts",x:226,y:244},
+  {id:"fond_l",n:"Fondseite links",x:84,y:318},{id:"fond_r",n:"Fondseite rechts",x:216,y:318},
+  {id:"dach",n:"Dach",x:150,y:214},{id:"heck",n:"Heckklappe",x:150,y:372}
+];
+const LACK_DEMO = {motorhaube:"118",kotfl_vl:"112",kotfl_vr:"121",tuer_vl:"109",tuer_vr:"312",tuer_hl:"115",tuer_hr:"127",fond_l:"111",fond_r:"119",dach:"104",heck:"122"};
+const RADPOS = [{id:"vl",n:"vorne links",partner:"vr"},{id:"vr",n:"vorne rechts",partner:"vl"},{id:"hr",n:"hinten rechts",partner:"hl"},{id:"hl",n:"hinten links",partner:"hr"}];
+const PROFIL_DEMO = {vl:"6,2",vr:"6,0",hr:"4,8",hl:"4,9"};
+const DOT_DEMO = {vl:"1424",vr:"1424",hr:"0923",hl:"0923"};
+const PRODUKT = ["hersteller","modell","groesse","index","saison","ms","schnee","runflat"];
+const PLAB={anrede:"Anrede",vorname:"Vorname",nachname:"Nachname",firma:"Firma",strasse:"Straße",hnr:"Hausnummer",plz:"PLZ",ort:"Ort"};
+const RADLABEL={hersteller:"Hersteller",modell:"Modell",groesse:"Größe",index:"Last-/Geschw.-Index",saison:"Saison",dot:"DOT (Woche/Jahr)",ms:"M+S",schnee:"Schneeflocke",runflat:"Runflat",felge:"Felge",profil:"Profiltiefe (mm)"};
+const STEPS = ["Kunde & Fahrzeug","Fahrzeugschein","Fahrzeug","Unfallunterlagen","Räder fotografieren","Räder prüfen","Lackdicke","Schaden & Zustand","Offene Fragen","Vorschläge prüfen","Unterschreiben","Fertig"];
+
+/* ---------- Datenmodell ---------- */
+const F = (v,s,q)=>({v:v||"",s:s||(v?"vorschlag":"leer"),q:q||""});
+const geschuetzt = f => f && (f.s==="bestaetigt"||f.s==="manuell");
+function setV(obj,key,v,q){ if(!geschuetzt(obj[key])) obj[key]=F(v,"vorschlag",q); }
+function P(){ const o={typ:"Person"}; ["anrede","titel","vorname","nachname","firma","strasse","hnr","plz","ort","zusatz","mobil","fest","mail","ustid","ansprech"].forEach(k=>o[k]=F()); o.land=F("Deutschland","bestaetigt","Standard"); return o; }
+function fuelle(p,d,q,status){ p.typ=d.typ||p.typ; Object.keys(d).forEach(k=>{ if(k==="typ") return; if(status) p[k]=F(d[k],status,q); else setV(p,k,d[k],q); }); }
+const parteiName = p => !p ? "" : p.typ==="Firma" ? p.firma.v : [p.anrede.v, p.titel.v, p.vorname.v, p.nachname.v].filter(Boolean).join(" ");
+const parteiKurz = p => !p ? "" : p.typ==="Firma" ? p.firma.v : [p.vorname.v,p.nachname.v].filter(Boolean).join(" ");
+const parteiAdr = p => !p ? "" : [[p.strasse.v,p.hnr.v].filter(Boolean).join(" "),[p.plz.v,p.ort.v].filter(Boolean).join(" ")].filter(Boolean).join(", ");
+function neuerAuftrag(){
+  return {
+    id:"A-"+Math.random().toString(36).slice(2,7), termin:null, kunde:null, fzIdx:0, neukunde:false, adresseOk:"",
+    p:{halter:P(),auftraggeber:P(),gegner:P()},
+    fz:{fin:F(),kz:F(),hsn:F(),tsn:F(),ez:F(),zul:F(),marke:F(),typ:F(),finScheibe:F(),hu:F(),km:F(),kmKunde:F(),kmSchaetz:F(),einheit:"km",kmPlaus:""},
+    capt:{},
+    unfall:{gegnerKz:F(),gegnerFin:F(),vers:F(),schadenNr:F(),versNr:F(),datum:F(),zeit:F(),ort:F()},
+    reifen:{vl:{},vr:{},hr:{},hl:{}}, radAktiv:"vl", radEdit:"", preis:{st:"aus"}, preisSelten:false, preisManuell:"",
+    bereifung:{eigenschaft:"",ersatz:"",ersatzZust:"",satz2:"",satz2Zust:""},
+    lack:{}, lackGeprueft:"", lackAktiv:"motorhaube", lackEingabe:"", lackErg:"",
+    zustand:{allg:"",karo:"",lack:"",innen:"",verkehr:"",fahr:"",schluessel:"",vorbesitzer:""},
+    unfallfrei:"", vorUnrep:"", vorRep:"",
+    offen:{halterGleich:"",geleast:"",ebatt:"",vorsteuer:"",versand:"",besOrt:"",besAdr:"",werkstatt:"",anwalt:"",andererName:"",andererMail:""},
+    rollenOk:false, vm:{inSachen:"",wegen:""},
+    einw:{ja:false,mail:false,sms:false,geb:"",zeit:""},
+    erkl:{agb:false,datenschutz:false,sofort:false,kopie:false,vollmacht:false},
+    sig:{tuev:null,vollmacht:null}, fertig:false
+  };
+}
+function initState(notizen){ return {view:"start",rolle:null,step:0,a:neuerAuftrag(),buero:"uebersicht",kundeDetail:null,notizen:notizen||[],agent:{notaus:false,freigabe:false,lauf:"",i:-1}}; }
+const LS="auftragsmappe-prototyp-v2";
+function laden(){ try{ const s=localStorage.getItem(LS); if(s){ const o=JSON.parse(s); if(o&&o.a&&o.a.p) return Object.assign(initState(),o,{agent:Object.assign(initState().agent,o.agent||{},{lauf:"",i:-1})}); } }catch(e){} return initState(); }
+function speichern(st){ try{ localStorage.setItem(LS,JSON.stringify(st)); return true; }catch(e){ return false; } }
+const kanzleiVon = a => KANZLEIEN.find(k=>k.name===a.offen.anwalt);
+const auftraggeber = a => a.offen.halterGleich==="Nein, jemand anderes" ? a.p.auftraggeber : a.p.halter;
+function vollmachtNoetig(a){ return !!kanzleiVon(a); }
+function hashStr(s){ let h=5381; for(let i=0;i<s.length;i++) h=((h<<5)+h+s.charCodeAt(i))|0; return String(h>>>0); }
+const werte = o => JSON.stringify(o,(k,v)=> (v&&typeof v==="object"&&"v" in v&&"s" in v)? v.v : v);
+function hashTuev(a){ return hashStr(werte({p:[a.p.halter,a.offen.halterGleich,a.p.auftraggeber,a.p.gegner],fz:[a.fz.fin,a.fz.kz,a.fz.marke,a.fz.typ],u:a.unfall,o:[a.offen.geleast,a.offen.ebatt,a.offen.vorsteuer,a.offen.versand,a.offen.anwalt,a.offen.werkstatt],vor:[a.unfallfrei,a.vorUnrep,a.vorRep],e:[a.erkl.agb,a.erkl.datenschutz,a.erkl.sofort,a.erkl.kopie]})); }
+function hashVm(a){ return hashStr(werte({k:a.offen.anwalt,n:parteiName(auftraggeber(a)),g:parteiName(a.p.gegner),v:a.unfall.vers,d:a.unfall.datum,kz:a.fz.kz,vm:a.vm,e:a.erkl.vollmacht})); }
+const sigOk = (a,art) => !!(a.sig[art] && a.sig[art].hash === (art==="tuev"?hashTuev(a):hashVm(a)));
+const finNorm = s => (s||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+const finKonflikt = a => { const x=finNorm(a.fz.fin.v), y=finNorm(a.fz.finScheibe.v); return !!(x && y && x!==y); };
+const KRITISCH = [["fz","fin","FIN"],["fz","kz","Kennzeichen"],["unfall","schadenNr","Schaden-Nr."],["unfall","datum","Schadentag"]];
+
+function fehlend(a){
+  const f=[]; const ag=auftraggeber(a);
+  if(!parteiKurz(a.p.halter)) f.push({t:"Name des Halters fehlt",s:1});
+  if(!a.p.halter.strasse.v||!a.p.halter.plz.v||!a.p.halter.ort.v) f.push({t:"Anschrift des Halters unvollständig (Straße, PLZ, Ort)",s:1});
+  if(!a.fz.fin.v) f.push({t:"FIN fehlt",s:1});
+  if(!a.fz.kz.v) f.push({t:"Kennzeichen fehlt",s:1});
+  if(finKonflikt(a)) f.push({t:"FIN-Widerspruch (Schein ≠ Fahrzeug) klären",s:2});
+  if(!a.unfall.datum.v) f.push({t:"Schadentag fehlt",s:3});
+  if(!a.unfall.vers.v) f.push({t:"Versicherer des Gegners wählen (oder „noch unbekannt“)",s:3});
+  if(!a.offen.halterGleich) f.push({t:"Frage offen: Ist der Halter auch Auftraggeber?",s:8});
+  if(a.offen.halterGleich==="Nein, jemand anderes" && (!parteiKurz(ag)||!ag.plz.v)) f.push({t:"Daten des Auftraggebers unvollständig",s:8});
+  if(!a.offen.versand) f.push({t:"Versandweg für Gutachten/Rechnung wählen",s:8});
+  if(a.offen.versand==="per E-Mail" && !ag.mail.v) f.push({t:"E-Mail-Adresse des Auftraggebers fehlt",s:8});
+  if(a.offen.anwalt==="anderer Anwalt" && !a.offen.andererName) f.push({t:"Name des anderen Anwalts fehlt",s:8});
+  KRITISCH.forEach(([b,k,l])=>{ const x=a[b][k]; if(x&&x.s==="vorschlag") f.push({t:l+" noch nicht bestätigt",s:9}); });
+  ["vorname","nachname","firma","strasse","plz","ort"].forEach(k=>{ if(a.p.halter[k].s==="vorschlag") { if(!f.find(x=>x.t==="Halterdaten noch nicht bestätigt")) f.push({t:"Halterdaten noch nicht bestätigt",s:9}); } });
+  if(!a.rollenOk) f.push({t:"Rollen und Empfänger noch nicht geprüft",s:9});
+  return f;
+}
+function nachreichbar(a){
+  const f=[];
+  const r=RADPOS.filter(p=>!(a.reifen[p.id]&&a.reifen[p.id].profil&&a.reifen[p.id].profil.v)).length; if(r) f.push(r+" Rad/Räder ohne Profiltiefe");
+  if(!a.lackGeprueft) f.push("Lackdicke: geprüft ja/nein offen");
+  if(!a.fz.km.v) f.push("Kilometerstand fehlt");
+  return f;
+}
+function abschlussFehlt(a){
+  const f=[];
+  if(!a.erkl.agb) f.push("Häkchen: Auftrag und Honorar");
+  if(!a.erkl.datenschutz) f.push("Häkchen: Datenschutzhinweise");
+  if(!sigOk(a,"tuev")) f.push(a.sig.tuev?"Daten wurden geändert – Auftrag bitte neu unterschreiben":"Unterschrift unter dem Auftrag");
+  if(vollmachtNoetig(a)){ if(!a.erkl.vollmacht) f.push("Häkchen: Vollmacht erteilen"); if(!sigOk(a,"vollmacht")) f.push(a.sig.vollmacht?"Vollmacht geändert – bitte neu unterschreiben":"Unterschrift unter der Vollmacht"); }
+  return f;
+}
+
+/* ---------- Grafiken ---------- */
+const IconCar = ()=>html`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16l1.5-5.2A2 2 0 0 1 8.4 9.4h7.2a2 2 0 0 1 1.9 1.4L19 16"/><rect x="3" y="15" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="19.5" r="1.5"/><circle cx="16.5" cy="19.5" r="1.5"/></svg>`;
+const IconCam = ()=>html`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>`;
+const IconMic = ()=>html`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>`;
+const IconNote = ()=>html`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>`;
+function Illu({art}){
+  const c="var(--ink-3)", a="var(--accent)";
+  const m={
+    schein:html`<svg viewBox="0 0 84 84" aria-hidden="true"><rect x="6" y="16" width="72" height="52" rx="4" fill="#cfe8d6" stroke="#5b8f6b"/><rect x="12" y="22" width="22" height="6" fill="#5b8f6b"/><g stroke="#5b8f6b" stroke-width="2"><line x1="12" y1="36" x2="70" y2="36"/><line x1="12" y1="44" x2="60" y2="44"/><line x1="12" y1="52" x2="66" y2="52"/><line x1="12" y1="60" x2="48" y2="60"/></g></svg>`,
+    kz:html`<svg viewBox="0 0 84 84" aria-hidden="true"><rect x="4" y="30" width="76" height="24" rx="3" fill="#fff" stroke="#222" stroke-width="2"/><rect x="4" y="30" width="11" height="24" fill="#1f4fbf"/><circle cx="34" cy="42" r="7" fill="#e86aa6" stroke="#222"/><text x="34" y="45" font-size="7" text-anchor="middle" font-family="monospace" fill="#222">27</text><text x="62" y="47" font-size="12" text-anchor="middle" font-family="monospace" font-weight="700" fill="#222">4821</text></svg>`,
+    fin:html`<svg viewBox="0 0 84 84" aria-hidden="true"><path d="M8 60 L20 24 H64 L76 60 Z" fill="#cfe0f4" stroke="${c}"/><rect x="14" y="52" width="40" height="8" fill="#fff" stroke="${c}"/><text x="34" y="58.5" font-size="5" text-anchor="middle" font-family="monospace" fill="#222">WVWZZZ…</text></svg>`,
+    tacho:html`<svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="44" r="32" fill="#1b2235"/><path d="M18 56 A28 28 0 1 1 66 56" fill="none" stroke="#5c6b8f" stroke-width="3"/><line x1="42" y1="44" x2="60" y2="28" stroke="#ff6a3d" stroke-width="3"/><rect x="24" y="54" width="36" height="12" rx="2" fill="#0d1220"/><text x="42" y="63" font-size="8" text-anchor="middle" font-family="monospace" fill="#9cf">048215</text></svg>`,
+    unfall:html`<svg viewBox="0 0 84 84" aria-hidden="true"><rect x="12" y="8" width="60" height="70" rx="3" fill="#fdf3c4" stroke="#b39a2e"/><rect x="16" y="13" width="24" height="30" fill="#cfe0f4" stroke="#6d86b0"/><rect x="44" y="13" width="24" height="30" fill="#f8d7c8" stroke="#b07a6d"/><g stroke="#b39a2e" stroke-width="2"><line x1="18" y1="52" x2="66" y2="52"/><line x1="18" y1="60" x2="58" y2="60"/><line x1="18" y1="68" x2="62" y2="68"/></g></svg>`,
+    vers:html`<svg viewBox="0 0 84 84" aria-hidden="true"><rect x="14" y="8" width="56" height="70" rx="3" fill="#fff" stroke="${c}"/><rect x="20" y="14" width="18" height="8" fill="${a}"/><g stroke="${c}" stroke-width="2"><line x1="20" y1="32" x2="64" y2="32"/><line x1="20" y1="40" x2="56" y2="40"/><line x1="20" y1="48" x2="62" y2="48"/></g><rect x="20" y="56" width="30" height="8" fill="#ffe9a8"/></svg>`,
+    reifen:html`<svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="#222"/><circle cx="42" cy="42" r="22" fill="#9aa3b5"/><circle cx="42" cy="42" r="6" fill="#59627a"/><text x="42" y="16" font-size="7" fill="#ddd" text-anchor="middle" font-family="sans-serif" font-weight="700">205/55 R16</text></svg>`,
+    dot:html`<svg viewBox="0 0 84 84" aria-hidden="true"><rect x="6" y="26" width="72" height="32" rx="6" fill="#2a2a2a"/><text x="42" y="47" font-size="10" fill="#ddd" text-anchor="middle" font-family="monospace" font-weight="700">DOT 1424</text></svg>`,
+    messer:html`<svg viewBox="0 0 84 84" aria-hidden="true"><rect x="22" y="8" width="40" height="56" rx="6" fill="#ffb000" stroke="#8a5a00"/><rect x="28" y="16" width="28" height="16" rx="2" fill="#13202a"/><text x="42" y="28" font-size="9" text-anchor="middle" font-family="monospace" fill="#7ef">6.2</text><rect x="39" y="64" width="6" height="16" fill="#777"/></svg>`,
+    schaden:html`<svg viewBox="0 0 84 84" aria-hidden="true"><path d="M10 52 L18 34 H62 L74 52 V62 H10 Z" fill="#cbd6ec" stroke="${c}"/><path d="M48 36 l6 6 -4 4 8 6" stroke="#d33" stroke-width="3" fill="none"/><circle cx="24" cy="62" r="7" fill="#333"/><circle cx="60" cy="62" r="7" fill="#333"/></svg>`
+  };
+  return m[art]||html`<svg viewBox="0 0 84 84" aria-hidden="true"><rect x="10" y="10" width="64" height="64" rx="10" fill="var(--surface-2)" stroke="${c}"/></svg>`;
+}
+const HU_FARBEN = {2026:"#9a6a3b",2027:"#e86aa6",2028:"#3aa35b",2029:"#f39a2b",2030:"#3f7ad9"};
+function HuPlakette({wert,size}){
+  const [mm,jj]=(wert||"06/2027").split("/"); const j=+jj||2027, m=+mm||6, col=HU_FARBEN[j]||"#999", s=size||54;
+  const nums=[];for(let i=1;i<=12;i++){const ang=((i-m)*30-90)*Math.PI/180; nums.push(html`<text x=${32+22*Math.cos(ang)} y=${32+22*Math.sin(ang)+2.5} font-size="6.5" text-anchor="middle" font-family="sans-serif" font-weight="700" fill="#222">${i}</text>`);}
+  return html`<svg class="hu" width=${s} height=${s} viewBox="0 0 64 64" role="img" aria-label=${"HU-Plakette "+m+"/"+j}><circle cx="32" cy="32" r="30" fill=${col} stroke="#222"/>${nums}<circle cx="32" cy="32" r="12" fill="#fff" opacity=".85"/><text x="32" y="36" font-size="11" text-anchor="middle" font-family="monospace" font-weight="700" fill="#222">${String(j).slice(2)}</text></svg>`;
+}
+function Plate({kz,big}){ if(!kz) return html`<span class="muted">–</span>`; return html`<span class=${"plate"+(big?" big":"")} aria-label=${"Kennzeichen "+kz}><span class="eu" aria-hidden="true">D</span><span class="num">${kz}</span></span>`; }
+
+/* ---------- Bausteine ---------- */
+function StatusChip({s}){
+  if(s==="vorschlag") return html`<span class="chip sug"><span aria-hidden="true">✦</span> Vorschlag</span>`;
+  if(s==="bestaetigt") return html`<span class="chip ok"><span aria-hidden="true">✓</span> bestätigt</span>`;
+  if(s==="manuell") return html`<span class="chip ok"><span aria-hidden="true">✎</span> selbst eingegeben</span>`;
+  return html`<span class="chip mute">offen</span>`;
+}
+function Feld({id,label,f,onChange,num,mono,options,hinweis,placeholder}){
+  const cls = f.s==="vorschlag"?"s-vorschlag":(f.s==="bestaetigt"||f.s==="manuell")?"s-bestaetigt":"";
+  return html`<div class=${"field "+cls}>
+    <div class="field-top"><label for=${id}>${label}</label><${StatusChip} s=${f.s}/></div>
+    ${options? html`<select id=${id} value=${f.v} onChange=${e=>onChange({v:e.target.value,s:"manuell",q:"selbst gewählt"})}><option value="">Bitte wählen</option>${options.map(o=>html`<option value=${o}>${o}</option>`)}</select>`
+      : html`<input id=${id} class=${mono?"mono":""} type="text" inputmode=${num?"decimal":undefined} placeholder=${placeholder||""} value=${f.v} autocomplete="off" onInput=${e=>onChange({v:e.target.value,s:"manuell",q:"selbst eingegeben"})}/>`}
+    ${f.q && html`<span class="src">Quelle: ${f.q}</span>`}
+    ${hinweis && html`<span class="src">${hinweis}</span>`}
+    ${f.s==="vorschlag" && html`<div class="actions"><button class="btn small ok" onClick=${()=>onChange({...f,s:"bestaetigt"})}>Stimmt</button></div>`}
+  </div>`;
+}
+function Partei({id,p,onSet,titel,mitKontakt}){
+  const up=(k)=>(f)=>onSet(x=>{x[k]=f;});
+  return html`<div class="partei">
+    ${titel&&html`<h3>${titel}</h3>`}
+    <div class="choices" role="group" aria-label="Person oder Firma">${["Person","Firma"].map(t=>html`<button class="choice" aria-pressed=${p.typ===t?"true":"false"} onClick=${()=>onSet(x=>{x.typ=t;})}>${t}</button>`)}</div>
+    <div class="fields two">
+      ${p.typ==="Firma" ? html`<${Feld} id=${id+"-firma"} label="Firmenname" f=${p.firma} onChange=${up("firma")}/>` : html`
+        <${Feld} id=${id+"-anrede"} label="Anrede" f=${p.anrede} options=${["Frau","Herr","ohne Anrede"]} onChange=${up("anrede")}/>
+        <${Feld} id=${id+"-vorname"} label="Vorname" f=${p.vorname} onChange=${up("vorname")}/>
+        <${Feld} id=${id+"-nachname"} label="Nachname" f=${p.nachname} onChange=${up("nachname")}/>`}
+      <${Feld} id=${id+"-strasse"} label="Straße" f=${p.strasse} onChange=${up("strasse")}/>
+      <${Feld} id=${id+"-hnr"} label="Hausnummer" f=${p.hnr} onChange=${up("hnr")}/>
+      <${Feld} id=${id+"-plz"} label="PLZ" num mono f=${p.plz} onChange=${up("plz")}/>
+      <${Feld} id=${id+"-ort"} label="Ort" f=${p.ort} onChange=${up("ort")}/>
+    </div>
+    ${mitKontakt&&html`<div class="fields two">
+      <${Feld} id=${id+"-mobil"} label="Telefon mobil" num f=${p.mobil} onChange=${up("mobil")}/>
+      <${Feld} id=${id+"-mail"} label="E-Mail" f=${p.mail} onChange=${up("mail")}/>
+    </div>`}
+    <details class="more"><summary>Weitere Angaben (Titel, Zusatz, Land, Festnetz${p.typ==="Firma"?", USt-ID, Ansprechpartner":""})</summary>
+      <div class="fields two" style="margin-top:8px">
+        ${p.typ!=="Firma"&&html`<${Feld} id=${id+"-titel"} label="Titel" f=${p.titel} onChange=${up("titel")}/>`}
+        <${Feld} id=${id+"-zusatz"} label="Adresszusatz" f=${p.zusatz} onChange=${up("zusatz")}/>
+        <${Feld} id=${id+"-land"} label="Land" f=${p.land} onChange=${up("land")}/>
+        <${Feld} id=${id+"-fest"} label="Telefon Festnetz" num f=${p.fest} onChange=${up("fest")}/>
+        ${!mitKontakt&&html`<${Feld} id=${id+"-mobil2"} label="Telefon mobil" num f=${p.mobil} onChange=${up("mobil")}/><${Feld} id=${id+"-mail2"} label="E-Mail" f=${p.mail} onChange=${up("mail")}/>`}
+        ${p.typ==="Firma"&&html`<${Feld} id=${id+"-ust"} label="Umsatzsteuer-ID" mono f=${p.ustid} onChange=${up("ustid")}/><${Feld} id=${id+"-ansp"} label="Ansprechpartner" f=${p.ansprech} onChange=${up("ansprech")}/>`}
+      </div></details>
+  </div>`;
+}
+function Aufnahme({titel,text,art,cap,onFoto,onFehlt,dauer,serie}){
+  const [an,setAn]=useState(false); const tRef=useRef(null);
+  useEffect(()=>()=>clearTimeout(tRef.current),[]);
+  const c=cap||{};
+  function start(datei){ setAn(true); const url=datei?URL.createObjectURL(datei):null; tRef.current=setTimeout(()=>{ setAn(false); onFoto(url); }, dauer||1300); }
+  const n=c.n||0;
+  return html`<div class="card"><div class="capture">
+    <div class=${"ill"+(an?" scan":"")}>${c.urls&&c.urls[0]?html`<img src=${c.urls[0]} alt="Ihr Foto"/>`:html`<${Illu} art=${art}/>`}</div>
+    <div class="stack" style="gap:8px;min-width:0">
+      <div class="row" style="justify-content:space-between;gap:6px"><h3>${titel}</h3>
+        ${c.fehlt&&!an?html`<span class="chip warn">nicht vorhanden</span>`:n>0&&!an?html`<span class="chip ok">✓ ${serie&&n>1?n+" Fotos":"erkannt"}</span>`:""}</div>
+      ${text&&html`<p class="small muted">${text}</p>`}
+      ${serie&&n>1&&html`<div class="thumbs" aria-label=${n+" Fotos"}>${Array.from({length:Math.min(n,8)}).map((_,i)=>html`<span>${c.urls&&c.urls[i]?html`<img src=${c.urls[i]} alt=""/>`:"#"+(i+1)}</span>`)}</div>`}
+      ${an? html`<div class="analysing" role="status"><span class="dot"></span> ${serie&&!onFehlt?"Foto wird gespeichert …":"KI liest das Foto …"}</div>`
+        : html`<div class="capbtns">
+          <label class="btn small primary filelbl"><${IconCam}/> ${n?(serie?"Weiteres Foto":"Neu aufnehmen"):"Foto aufnehmen"}<input type="file" accept="image/*" capture="environment" aria-label=${titel+": Foto aufnehmen"} onChange=${e=>{const f=e.target.files&&e.target.files[0]; if(f) start(f); e.target.value="";}}/></label>
+          <button class="btn small" onClick=${()=>start(null)}>Beispielfoto</button>
+          ${onFehlt&&!c.fehlt&&html`<button class="btn small ghost" onClick=${onFehlt}>Nicht vorhanden</button>`}
+        </div>`}
+    </div></div></div>`;
+}
+function capAdd(x,key,url){ const c=x.capt[key]||{n:0,urls:[]}; c.n=(c.n||0)+1; c.urls=(c.urls||[]).concat(url?[url]:[]); c.fehlt=false; x.capt[key]=c; }
+function Wahl({werte,wert,onWahl,label}){
+  return html`<div class="choices" role="group" aria-label=${label}>${werte.map(w=>html`<button class="choice" aria-pressed=${wert===w?"true":"false"} onClick=${()=>onWahl(wert===w?"":w)}>${w}</button>`)}</div>`;
+}
+function Diktat({wert,onText,beispiel,label,id}){
+  const [lauf,setLauf]=useState(false); const [echt,setEcht]=useState(false);
+  const dict=useRef(null), iv=useRef(null), subs=useRef(false), basis=useRef("");
+  useEffect(()=>{ let ok=true; try{ if(window.claude&&window.claude.use){ window.claude.use("dictation").then(d=>{ if(ok&&d){ dict.current=d; setEcht(true);} }).catch(()=>{}); } }catch(e){} return ()=>{ok=false; clearInterval(iv.current); try{ if(dict.current&&lauf) dict.current.stop(); }catch(e){} };},[]);
+  function los(){
+    if(lauf){ clearInterval(iv.current); if(dict.current){ dict.current.stop().catch(()=>{});} setLauf(false); return; }
+    const d=dict.current;
+    if(d){ basis.current=wert?wert+" ":"";
+      if(!subs.current){ subs.current=true; d.onFinal(({text})=>{ basis.current+=text+" "; onText(basis.current.trim()); }); d.onState(({state})=>{ if(state==="idle") setLauf(false); if(state==="listening") setLauf(true); }); }
+      d.start().catch(()=>{ setEcht(false); setLauf(false); }); return; }
+    setLauf(true); let i=0; const b=wert?wert+" ":"";
+    iv.current=setInterval(()=>{ i+=3; onText(b+beispiel.slice(0,i)); if(i>=beispiel.length){clearInterval(iv.current);setLauf(false);} },30);
+  }
+  return html`<div class="field">
+    <div class="field-top"><label for=${id}>${label}</label>${lauf&&html`<span class="chip info"><span class="dot"></span> ${echt?"hört zu":"fügt Beispiel ein"}</span>`}</div>
+    <textarea id=${id} value=${wert} onInput=${e=>onText(e.target.value)}></textarea>
+    <div class="actions"><button class="btn small" onClick=${los}><${IconMic}/> ${lauf?"Stopp":echt?"Diktieren":"Diktieren (Beispieltext)"}</button></div>
+  </div>`;
+}
+function Dialog({titelId,zu,children}){
+  const ref=useRef(null);
+  useEffect(()=>{ const vorher=document.activeElement; const el=ref.current; const fokus=el&&el.querySelector("textarea,input,button"); if(fokus) fokus.focus();
+    const key=e=>{ if(e.key==="Escape"){ e.preventDefault(); zu(); } if(e.key==="Tab"&&el){ const f=[...el.querySelectorAll("button,textarea,input,select,a[href]")].filter(x=>!x.disabled); if(!f.length) return; const a=f[0], b=f[f.length-1]; if(e.shiftKey&&document.activeElement===a){e.preventDefault();b.focus();} else if(!e.shiftKey&&document.activeElement===b){e.preventDefault();a.focus();} } };
+    document.addEventListener("keydown",key); return ()=>{ document.removeEventListener("keydown",key); try{ vorher&&vorher.focus&&vorher.focus(); }catch(e){} }; },[]);
+  return html`<div class="sheet-bg" onClick=${e=>{if(e.target===e.currentTarget)zu();}}><div class="sheet" role="dialog" aria-modal="true" aria-labelledby=${titelId} ref=${ref}>${children}</div></div>`;
+}
+
+/* ---------- App ---------- */
+const sclone = o => { try{ return structuredClone(o);}catch(e){ return JSON.parse(JSON.stringify(o)); } };
+function App(){
+  const [st,setSt]=useState(laden);
+  const [toast,setToast]=useState("");
+  const [notiz,setNotiz]=useState(false); const [info,setInfo]=useState(false); const [resetFrage,setResetFrage]=useState(false);
+  const [speicherFehler,setSpeicherFehler]=useState(false);
+  const preisT=useRef(null);
+  useEffect(()=>{ setSpeicherFehler(!speichern(st)); },[st]);
+  useEffect(()=>{ if(!toast) return; const t=setTimeout(()=>setToast(""),2800); return ()=>clearTimeout(t);},[toast]);
+  useEffect(()=>{ if(!resetFrage) return; const t=setTimeout(()=>setResetFrage(false),4000); return ()=>clearTimeout(t);},[resetFrage]);
+  useEffect(()=>()=>clearTimeout(preisT.current),[]);
+  const set=(fn)=>setSt(s=>{const c=sclone(s); fn(c); return c;});
+  const sa=(fn)=>set(s=>fn(s.a));
+  // Reifenpreis-Job im Hintergrund – unabhängig vom aktuellen Schritt
+  useEffect(()=>{ if(st.a.preis.st!=="wartet") return; const id=st.a.id, selten=st.a.preisSelten; set(s=>{ s.a.preis={st:"sucht"}; });
+    clearTimeout(preisT.current);
+    preisT.current=setTimeout(()=>set(s=>{ if(s.a.id!==id||s.a.preis.st!=="sucht") return; s.a.preis = selten ? {st:"keiner"} : {st:"gefunden",netto:"94,87",brutto:"112,90",quelle:"Beispiel-Reifenhandel (Demo-Quelle)",zeit:HEUTE+", 09:52",produkt:"Continental PremiumContact 7 205/55 R16 91V"}; }),2600);
+  },[st.a.preis.st]);
+  const ort = st.view==="auftrag" ? ("Außendienst · Schritt "+(st.step+1)+": "+STEPS[st.step]) : st.view==="buero" ? ("Büro · "+st.buero) : st.view==="heute"?"Tagesliste":"Start";
+  function reset(){ if(!resetFrage){ setResetFrage(true); return; } setResetFrage(false); setSt(initState(st.notizen)); setToast("Demo neu gestartet – Ihre Anmerkungen bleiben erhalten"); }
+  return html`<div class="app">
+    <div class="demo" role="note"><span><b>Prototyp</b> · Daten erfunden<span class="lang"> · Erkennung simuliert</span></span><span class="row" style="gap:6px;flex-wrap:nowrap"><button onClick=${()=>setInfo(true)}>Info</button><button onClick=${reset}>${resetFrage?"Wirklich neu starten?":"Neu starten"}</button></span></div>
+    ${speicherFehler&&html`<div class="demo" style="background:var(--bad)">Speichern auf diesem Gerät nicht möglich (z. B. privates Fenster). Der Stand geht beim Neuladen verloren.</div>`}
+    <header class="top"><div class="top-in">
+      <button class="brand" onClick=${()=>set(s=>{s.view=s.rolle?(s.rolle==="buero"?"buero":"heute"):"start";})} aria-label="Auftragsmappe – zur Startseite"><span class="brand-mark"><${IconCar}/></span><span class="brand-text">Auftragsmappe</span></button>
+      <span class="spacer"></span>
+      ${st.rolle && html`<div class="seg" role="group" aria-label="Ansicht wechseln">
+        <button aria-pressed=${st.view!=="buero"?"true":"false"} onClick=${()=>set(s=>{s.view=(s.view==="auftrag"?"auftrag":"heute");})}>Unterwegs</button>
+        <button aria-pressed=${st.view==="buero"?"true":"false"} onClick=${()=>set(s=>{s.view="buero";})}>Büro</button>
+      </div>`}
+      ${st.rolle && html`<button class="avatar" aria-label="Rolle wechseln" onClick=${()=>set(s=>{s.view="start";})}>${{inhaber:"IN",aussen:"AD",buero:"BÜ"}[st.rolle]}</button>`}
+    </div></header>
+    <main class="main">
+      ${st.view==="start" && html`<${Start} set=${set}/>`}
+      ${st.view==="heute" && html`<${Heute} st=${st} set=${set} toast=${setToast}/>`}
+      ${st.view==="auftrag" && html`<${Wizard} st=${st} set=${set} sa=${sa} toast=${setToast}/>`}
+      ${st.view==="buero" && html`<${Buero} st=${st} set=${set} toast=${setToast}/>`}
+    </main>
+    ${st.view!=="start" && html`<button class=${"fab"+(st.view==="auftrag"?"":" low")} onClick=${()=>setNotiz(true)}><${IconNote}/> Anmerkung</button>`}
+    ${notiz && html`<${Notizen} ort=${ort} st=${st} set=${set} zu=${()=>setNotiz(false)} toast=${setToast}/>`}
+    ${info && html`<${Info} zu=${()=>setInfo(false)}/>`}
+    ${toast && html`<div class="toast" role="status">${toast}</div>`}
+  </div>`;
+}
+function Info({zu}){
+  return html`<${Dialog} titelId="info-t" zu=${zu}>
+    <h2 id="info-t">Was ist das hier?</h2>
+    <p>Ein <b>Klick-Prototyp</b> der geplanten Auftrags-App für das Gutachterbüro. Bitte alles durchklicken und prüfen, ob Ablauf und Felder passen.</p>
+    <ul class="small" style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px">
+      <li>Alle Namen, Kennzeichen und Nummern sind <b>erfunden</b>.</li>
+      <li>Die Foto-Erkennung ist <b>nur nachgestellt</b>. Ein echtes Foto wird angezeigt, das Ergebnis ist aber immer das Beispiel.</li>
+      <li>Formular, Vollmacht und Protokoll sind <b>vereinfachte Muster</b>. Im echten System wird das Original-PDF befüllt.</li>
+      <li>Nichts wird an TÜV NORD, Kanzleien oder Kunden geschickt.</li>
+      <li>Über den orangefarbenen Knopf <b>„Anmerkung“</b> können Sie zu jedem Bildschirm notieren, was fehlt oder anders sein soll.</li>
+    </ul>
+    <button class="btn primary block" onClick=${zu}>Verstanden</button>
+  </${Dialog}>`;
+}
+function Start({set}){
+  const rollen=[
+    {id:"aussen",e:"Unterwegs",t:"Außendienst",d:"Fährt zum Kunden, fotografiert, lässt unterschreiben. Sieht nur eigene Aufträge.",v:"heute"},
+    {id:"inhaber",e:"Alles",t:"Inhaber",d:"Sieht alles: Außendienst und Büro, alle Mitarbeiter und Auswertungen.",v:"heute"},
+    {id:"buero",e:"Im Büro",t:"Büro",d:"Prüft Aufträge, pflegt Kunden, behält den Portal-Agenten im Blick.",v:"buero"}];
+  return html`<div class="stack-l narrow" style="max-width:900px">
+    <section class="hero"><span class="eyebrow" style="color:rgba(255,255,255,.85)">Gutachterbüro · Düsseldorf</span><h1>Fotografieren statt abschreiben.</h1>
+      <p style="max-width:52ch">Auftrag vor Ort aufnehmen, Kunde unterschreibt am Handy, das TÜV-Portal wird automatisch befüllt.</p>
+      <svg class="road" width="220" height="160" viewBox="0 0 220 160" aria-hidden="true"><path d="M20 160 L100 0 H120 L200 160 Z" fill="#fff"/></svg></section>
+    <section class="stack"><h2>Als wer möchten Sie sich umsehen?</h2>
+      <p class="muted small">Im echten System hat jeder Mitarbeiter einen eigenen Zugang (z. B. Fingerabdruck). Hier können Sie die Rolle frei wechseln.</p>
+      <div class="login-roles">${rollen.map(r=>html`<button class="role" onClick=${()=>set(s=>{s.rolle=r.id;s.view=r.v;})}><span class="eyebrow">${r.e}</span><h3>${r.t}</h3><span class="small muted">${r.d}</span></button>`)}</div></section>
+  </div>`;
+}
+function Heute({st,set,toast}){
+  const entwurf = st.a && !st.a.fertig && (st.step>0||st.a.kunde||st.a.neukunde) ? st.a : null;
+  function oeffnen(t){
+    if(t&&t.art==="HU"){ toast("Der HU-Ablauf ist nicht Teil dieses Prototyps – bitte einen Schadentermin wählen"); return; }
+    if(entwurf && t && entwurf.termin && entwurf.termin.kz===t.kz){ set(s=>{s.view="auftrag";}); return; }
+    set(s=>{ s.a=neuerAuftrag(); s.view="auftrag"; s.step=0; s.a.termin=t; if(t&&t.werkstatt){ s.a.offen.besOrt="in einer Werkstatt"; s.a.offen.werkstatt=t.werkstatt; } });
+  }
+  return html`<div class="stack-l narrow">
+    <div class="stack" style="gap:4px"><span class="eyebrow">Donnerstag, ${HEUTE}</span><h1>Guten Morgen!</h1><p class="muted">3 Termine heute · 1 Auftrag noch nicht übertragen</p></div>
+    ${entwurf&&html`<div class="card stack" style="border-color:var(--accent-2)"><div class="row" style="justify-content:space-between"><span class="chip warn">Angefangen</span><span class="small muted">Schritt ${st.step+1} von ${STEPS.length}</span></div><b>${parteiKurz(entwurf.p.halter)||(entwurf.termin&&entwurf.termin.kunde)||"Neuer Auftrag"}</b><button class="btn primary" onClick=${()=>set(s=>{s.view="auftrag";})}>Fortsetzen</button></div>`}
+    <div class="card"><div class="list">${TERMINE.map(t=>html`<button class="li" onClick=${()=>oeffnen(t)}>
+      <span class="time">${t.zeit}</span>
+      <span class="grow stack" style="gap:6px"><span><b>${t.kunde}</b><br/><span class="small muted">${t.art} · ${t.ort}</span></span><span class="row" style="gap:6px"><${Plate} kz=${t.kz}/>${t.kid?html`<span class="chip info">Stammkunde</span>`:html`<span class="chip mute">neu</span>`}</span></span>
+      <span aria-hidden="true" class="muted" style="font-size:1.4rem">›</span></button>`)}</div></div>
+    <button class="btn block" onClick=${()=>oeffnen(null)}>+ Neuer Auftrag ohne Termin</button>
+    <div class="card stack"><div class="row" style="justify-content:space-between"><h3>Noch zu übertragen</h3><span class="chip warn">1</span></div>
+      <p class="small muted">Auftrag Brandauer (Hagel-Nachbesichtigung) liegt nur auf diesem Handy. Wird automatisch hochgeladen, sobald Netz da ist.</p>
+      <div class="status3"><div class="on">✓ auf dem Handy</div><div class="run"><span class="dot"></span> warte auf Netz</div><div>○ im Portal</div></div></div>
+  </div>`;
+}
+
+/* ---------- Assistent ---------- */
+function Wizard({st,set,sa,toast}){
+  const step=st.step, a=st.a; const hRef=useRef(null);
+  useEffect(()=>{ try{ window.scrollTo(0,0); }catch(e){} if(hRef.current) hRef.current.focus(); },[step]);
+  const go=(n)=>set(s=>{s.step=Math.max(0,Math.min(STEPS.length-1,n));});
+  const Comp=[S1Kunde,S2Schein,S3Fahrzeug,S4Unfall,S5Raeder,S6RaederPruefen,S7Lack,S8Zustand,S9Offen,S10Pruefen,S11Unterschrift,S12Fertig][step];
+  const fehl = step===9 ? fehlend(a) : [];
+  const abschl = step===10 ? abschlussFehlt(a) : [];
+  const kannWeiter = step===9 ? fehl.length===0 : step===10 ? abschl.length===0 : step===0 ? !!(a.kunde||a.neukunde) : true;
+  const weiterText = step===9 ? "Weiter zur Unterschrift" : step===10 ? "Abschließen" : step===11 ? "Zur Tagesliste" : "Weiter";
+  return html`<div class="narrow">
+    <div class="wiz-head">
+      <div class="row" style="justify-content:space-between"><span class="eyebrow">Schritt ${step+1} von ${STEPS.length}</span><span class="small muted">${parteiKurz(a.p.halter)||(a.termin&&a.termin.kunde)||""}</span></div>
+      <div class="progress" aria-hidden="true">${STEPS.map((x,i)=>html`<span class=${i<step?"done":i===step?"cur":""}></span>`)}</div>
+      <h1 tabindex="-1" class="h-focus" ref=${hRef}>${STEPS[step]}</h1>
+    </div>
+    <${Comp} a=${a} sa=${sa} set=${set} go=${go} toast=${toast} st=${st}/>
+    <nav class="stepnav" aria-label="Schritte"><div class="stepnav-in">
+      ${step>0 && step<11 && html`<button class="btn back" onClick=${()=>go(step-1)}>Zurück</button>`}
+      <button class="btn primary" disabled=${!kannWeiter} onClick=${()=>{
+        if(step===11){ set(s=>{s.view="heute"; s.a=neuerAuftrag(); s.step=0;}); return; }
+        if(step===10){ set(s=>{ s.a.fertig=true; s.a.fertigZeit=new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}); }); }
+        go(step+1);
+      }}>${weiterText}</button>
+    </div></nav>
+  </div>`;
+}
+function S1Kunde({a,sa,go,toast}){
+  const [q,setQ]=useState(a.termin?a.termin.kz:"");
+  const treffer = useMemo(()=>{ const n=q.trim().toLowerCase().replace(/[\s-]/g,""); if(n.length<2) return []; return KUNDEN.filter(k=>[parteiTxt(k.p),k.p.mobil||"",k.p.fest||"",...k.fz.map(f=>f.kz+" "+f.fin)].join(" ").toLowerCase().replace(/[\s-]/g,"").includes(n)); },[q]);
+  const k = a.kunde && KUNDEN.find(x=>x.id===a.kunde);
+  function nimm(kk,idx){ const n=q.trim().toLowerCase().replace(/[\s-]/g,""); let i=idx; if(i===undefined){ i=Math.max(0,kk.fz.findIndex(f=>(f.kz+f.fin).toLowerCase().replace(/[\s-]/g,"").includes(n))); }
+    sa(x=>{ x.kunde=kk.id; x.neukunde=false; x.fzIdx=i; x.p.halter=P(); fuelle(x.p.halter,kk.p,"Kundendatenbank","bestaetigt"); waehleFz(x,kk.fz[i]); }); toast("Kunde und Fahrzeug übernommen"); }
+  return html`<div class="stack-l">
+    ${a.termin && html`<div class="card row" style="justify-content:space-between"><span><span class="eyebrow">Termin ${a.termin.zeit}</span><br/><b>${a.termin.art}</b><br/><span class="small muted">${a.termin.ort}</span></span><${Plate} kz=${a.termin.kz}/></div>`}
+    ${k ? html`<div class="card stack">
+        <div class="row" style="justify-content:space-between"><span class="chip ok">✓ Kunde bekannt</span><button class="btn small ghost" onClick=${()=>sa(x=>{const t=x.termin; Object.assign(x,neuerAuftrag(),{termin:t,id:x.id});})}>Anderen Kunden wählen</button></div>
+        <h2>${parteiTxt(k.p)}</h2>
+        <p class="small muted">${k.p.strasse} ${k.p.hnr}, ${k.p.plz} ${k.p.ort} · ${k.p.mobil||k.p.fest}${k.p.mail?" · "+k.p.mail:" · keine E-Mail"}</p>
+        <p class="small">Kunde seit ${k.seit} · letzter Auftrag: ${k.auftraege[0].d} – ${k.auftraege[0].t}</p>
+        <div class="q"><span class="qt">Um welches Fahrzeug geht es?</span><div class="choices" role="group" aria-label="Fahrzeug wählen">${k.fz.map((f,i)=>html`<button class="choice" aria-pressed=${a.fzIdx===i?"true":"false"} onClick=${()=>sa(x=>{x.fzIdx=i; waehleFz(x,f);})}><${Plate} kz=${f.kz}/> <span class="small">${f.marke} ${f.typ.split(" ")[0]}</span></button>`)}<button class="choice" onClick=${()=>toast("Neues Fahrzeug: einfach im nächsten Schritt den Fahrzeugschein fotografieren")}>+ anderes Fahrzeug</button></div></div>
+        <div class="q"><span class="qt">Adresse und Telefon noch aktuell?</span><${Wahl} label="Adresse aktuell" werte=${["Ja, stimmt","Nein, ändern"]} wert=${a.adresseOk} onWahl=${v=>sa(x=>{x.adresseOk=v;})}/></div>
+        ${a.adresseOk==="Nein, ändern" && html`<${Partei} id="h1" p=${a.p.halter} mitKontakt onSet=${fn=>sa(x=>fn(x.p.halter))}/>`}
+      </div>`
+    : html`<div class="card stack">
+        <label for="suche" class="eyebrow">Kunde suchen</label>
+        <input id="suche" class="inp" placeholder="Kennzeichen, Name, Telefon oder FIN" value=${q} onInput=${e=>setQ(e.target.value)} autocomplete="off"/>
+        ${treffer.length>0 && html`<div class="list">${treffer.map(kk=>html`<button class="li" onClick=${()=>nimm(kk)}><span class="grow"><b>${parteiTxt(kk.p)}</b><br/><span class="small muted">${kk.p.strasse} ${kk.p.hnr}, ${kk.p.ort} · ${kk.fz.length} Fahrzeug${kk.fz.length>1?"e":""}</span></span><span class="row" style="gap:6px">${kk.fz.slice(0,2).map(f=>html`<${Plate} kz=${f.kz}/>`)}</span></button>`)}</div>`}
+        ${q.trim().length>=2 && treffer.length===0 && html`<p class="small muted">Kein Kunde gefunden – dann ist es ein Neukunde.</p>`}
+      </div>
+      <div class="card stack"><h3>Oder: Fahrzeugschein fotografieren</h3><p class="small muted">Die App gleicht FIN und Kennzeichen mit der Kundendatenbank ab und schlägt den Kunden vor.</p>
+        <button class="btn" onClick=${()=>{ setQ("D-JW 4821"); toast("Fahrzeug erkannt: D-JW 4821 – Kunde bekannt"); }}>Beispiel: Schein eines Stammkunden</button></div>
+      <button class="btn block" onClick=${()=>{ sa(x=>{x.neukunde=true;x.kunde=null;}); go(1); }}>Neukunde – weiter zum Fahrzeugschein</button>`}
+  </div>`;
+}
+function parteiTxt(p){ return p.typ==="Firma"?p.firma:[p.vorname,p.nachname].join(" "); }
+function waehleFz(x,f){ const q="Kundendatenbank"; x.fz.kz=F(f.kz,"bestaetigt",q); x.fz.fin=F(f.fin,"bestaetigt",q); x.fz.marke=F(f.marke,"bestaetigt",q); x.fz.typ=F(f.typ,"bestaetigt",q); x.fz.hsn=F(f.hsn,"bestaetigt",q); x.fz.tsn=F(f.tsn,"bestaetigt",q); x.fz.ez=F(f.ez,"bestaetigt",q); x.fz.hu=F(f.hu,"bestaetigt",q+" (letzte Erfassung)"); x.fz.finScheibe=F(); x.reifen={vl:{},vr:{},hr:{},hl:{}}; x.preis={st:"aus"}; }
+function demoFz(a){ const k=a.kunde&&KUNDEN.find(x=>x.id===a.kunde); return k? {p:k.p, fz:k.fz[a.fzIdx||0]} : NEUKUNDE; }
+function S2Schein({a,sa}){
+  const fz=a.fz, up=(k)=>(f)=>sa(x=>{x.fz[k]=f;});
+  function erkannt(url){ sa(x=>{ capAdd(x,"schein",url); const q="Foto Fahrzeugschein"; const d=demoFz(x);
+    setV(x.fz,"fin",d.fz.fin,q+" (Feld E)"); setV(x.fz,"kz",d.fz.kz,q+" (Feld A)"); setV(x.fz,"marke",d.fz.marke,q+" (D.1)"); setV(x.fz,"typ",d.fz.typ,q+" (D.2/D.3)");
+    setV(x.fz,"hsn",d.fz.hsn,q+" (2.1)"); setV(x.fz,"tsn",d.fz.tsn,q+" (2.2)"); setV(x.fz,"ez",d.fz.ez,q+" (B)"); setV(x.fz,"zul","18.05.2023",q+" (Feld I)");
+    const hp={typ:d.p.typ}; ["vorname","nachname","firma","strasse","hnr","plz","ort"].forEach(k=>{ if(d.p[k]) hp[k]=d.p[k]; }); fuelle(x.p.halter,hp,q+" (C.1)"); }); }
+  return html`<div class="stack-l">
+    <${Aufnahme} titel="Fahrzeugschein (Teil I)" art="schein" text="Ganz im Rahmen, ohne Spiegelung. Bei Faltung einfach ein weiteres Foto." cap=${a.capt.schein} serie onFoto=${erkannt}/>
+    <div class="fields two">
+      <${Feld} id="fin" label="FIN (Feld E)" mono f=${fz.fin} onChange=${up("fin")}/>
+      <${Feld} id="kz" label="Kennzeichen (Feld A)" mono f=${fz.kz} onChange=${up("kz")}/>
+      <${Feld} id="hsn" label="HSN (2.1)" mono f=${fz.hsn} onChange=${up("hsn")}/>
+      <${Feld} id="tsn" label="TSN (2.2)" mono f=${fz.tsn} onChange=${up("tsn")}/>
+      <${Feld} id="marke" label="Marke (D.1)" f=${fz.marke} onChange=${up("marke")}/>
+      <${Feld} id="typ" label="Typ / Handelsname (D.2/D.3)" f=${fz.typ} onChange=${up("typ")}/>
+      <${Feld} id="ez" label="Erstzulassung (B)" f=${fz.ez} onChange=${up("ez")}/>
+      <${Feld} id="zul" label="Datum dieser Zulassung (I)" f=${fz.zul} onChange=${up("zul")}/>
+    </div>
+    <div class="card"><${Partei} id="halter" titel="Halter laut Fahrzeugschein (C.1)" p=${a.p.halter} mitKontakt onSet=${fn=>sa(x=>fn(x.p.halter))}/><p class="src" style="margin-top:8px">Der Halter ist nicht automatisch der Auftraggeber – das fragen wir in Schritt 9.</p></div>
+    <p class="small muted">Baujahr, Haupt-/Untertyp und DAT-Code holt später der Portal-Agent über die DAT-Abfrage im TÜV-Portal.</p>
+  </div>`;
+}
+function FinDiff({x,y}){ const a=finNorm(x), b=finNorm(y); return html`<span class="mono diff">${[...b].map((c,i)=>c!==a[i]?html`<b>${c}</b>`:c)}</span>`; }
+function S3Fahrzeug({a,sa}){
+  const fz=a.fz, up=(k)=>(f)=>sa(x=>{x.fz[k]=f;});
+  const konflikt=finKonflikt(a);
+  return html`<div class="stack-l">
+    <${Aufnahme} titel="Kennzeichen mit HU-Plakette" art="kz" text="Hinteres Kennzeichen, Plakette scharf im Bild." cap=${a.capt.kz} onFehlt=${()=>sa(x=>{x.capt.kz={n:0,fehlt:true};})} onFoto=${url=>sa(x=>{capAdd(x,"kz",url); setV(x.fz,"kz",demoFz(x).fz.kz,"Foto Kennzeichen"); x.fz.hu=F("06/2027","vorschlag","Foto HU-Plakette");})}/>
+    <div class="card row" style="align-items:flex-start">${fz.hu.v&&html`<${HuPlakette} wert=${fz.hu.v} size=${64}/>`}<div class="stack" style="gap:6px;min-width:0;flex:1"><${Feld} id="hu" label="Nächste HU (Monat/Jahr)" mono placeholder="MM/JJJJ" f=${fz.hu} onChange=${up("hu")}/><span class="src">Eine eigene AU-Plakette gibt es seit 2010 nicht mehr – die AU ist Teil der HU (steht im HU-Bericht).</span></div></div>
+    <${Aufnahme} titel="FIN am Fahrzeug" art="fin" text="Unten an der Frontscheibe oder am Typenschild. Wird mit dem Fahrzeugschein verglichen." cap=${a.capt.fin} onFehlt=${()=>sa(x=>{x.capt.fin={n:0,fehlt:true};})} onFoto=${url=>sa(x=>{capAdd(x,"fin",url); const f=x.fz.fin.v||demoFz(x).fz.fin; const letzt=f.slice(-1)==="8"?"6":"8"; x.fz.finScheibe=F(f.slice(0,-1)+letzt,"vorschlag","Foto Frontscheibe (Demo mit Lesefehler)");})}/>
+    <div class=${"card stack"} style=${konflikt?"border-color:var(--bad)":""}>
+      <div class="row" style="justify-content:space-between"><h3>FIN-Abgleich</h3>${!fz.finScheibe.v?html`<span class="chip mute">noch kein Abgleich</span>`:konflikt?html`<span class="chip bad">! Widerspruch</span>`:html`<span class="chip ok">✓ gleich</span>`}</div>
+      <dl class="kv"><dt>Fahrzeugschein</dt><dd class="mono">${fz.fin.v||"–"}</dd><dt>Am Fahrzeug</dt><dd>${fz.finScheibe.v?html`<${FinDiff} x=${fz.fin.v} y=${fz.finScheibe.v}/>`:"–"}</dd></dl>
+      <div class="fields"><${Feld} id="finS" label="FIN am Fahrzeug (selbst eintippen möglich)" mono f=${fz.finScheibe} onChange=${up("finScheibe")}/></div>
+      ${konflikt && html`<p class="small">Die rot markierten Zeichen weichen ab. Bitte am Fahrzeug nachsehen – die App entscheidet nicht selbst.</p>
+      <div class="row"><button class="btn small" onClick=${()=>sa(x=>{x.fz.finScheibe=F(x.fz.fin.v,"bestaetigt","am Fahrzeug geprüft"); x.fz.fin.s="bestaetigt";})}>Schein stimmt (${fz.fin.v.slice(-4)})</button><button class="btn small" onClick=${()=>sa(x=>{x.fz.fin=F(x.fz.finScheibe.v,"bestaetigt","am Fahrzeug geprüft");x.fz.finScheibe.s="bestaetigt";})}>Fahrzeug stimmt (${fz.finScheibe.v.slice(-4)})</button></div>`}
+    </div>
+    <${Aufnahme} titel="Tacho: Gesamt-Kilometer" art="tacho" text="Gesamtzähler anzeigen lassen – nicht Tageskilometer oder Reichweite." cap=${a.capt.tacho} onFehlt=${()=>sa(x=>{x.capt.tacho={n:0,fehlt:true};})} onFoto=${url=>sa(x=>{capAdd(x,"tacho",url); setV(x.fz,"km","48215","Foto Tacho");})}/>
+    <div class="card stack">
+      <div class="q" style="padding-top:0"><span class="qt">Einheit</span><${Wahl} label="Einheit" werte=${["km","Meilen"]} wert=${fz.einheit} onWahl=${v=>sa(x=>{x.fz.einheit=v||"km";})}/></div>
+      <div class="fields two">
+        <${Feld} id="km" label="abgelesen" num mono f=${fz.km} onChange=${up("km")}/>
+        <${Feld} id="kmk" label="laut Kunde (optional)" num mono f=${fz.kmKunde} onChange=${up("kmKunde")}/>
+        <${Feld} id="kms" label="geschätzt (optional)" num mono f=${fz.kmSchaetz} onChange=${up("kmSchaetz")}/>
+      </div>
+      <div class="q" style="border:0"><span class="qt">Kilometerstand plausibel? (Ihre Einschätzung)</span><${Wahl} label="Plausibilität" werte=${["plausibel","nicht plausibel","keine Angabe"]} wert=${fz.kmPlaus} onWahl=${v=>sa(x=>{x.fz.kmPlaus=v;})}/></div>
+    </div>
+  </div>`;
+}
+function S4Unfall({a,sa}){
+  const u=a.unfall, up=(k)=>(f)=>sa(x=>{x.unfall[k]=f;});
+  return html`<div class="stack-l">
+    <${Aufnahme} titel="Europäischer Unfallbericht" art="unfall" serie text="Beide Seiten (A und B), ggf. mehrere Fotos. Handschrift wird mit Rückfrage gelesen." cap=${a.capt.unfall} onFehlt=${()=>sa(x=>{x.capt.unfall={n:0,fehlt:true};})} onFoto=${url=>sa(x=>{capAdd(x,"unfall",url); const q="Foto Unfallbericht"; fuelle(x.p.gegner,{typ:"Firma",firma:"Rheinland Mietwagen GmbH",strasse:"Erkrather Straße",hnr:"210",plz:"40233",ort:"Düsseldorf"},q); setV(x.unfall,"gegnerKz","D-RM 1907",q); setV(x.unfall,"datum","29.12.2026",q); setV(x.unfall,"zeit","14:20",q+" (ungefähr)"); setV(x.unfall,"ort","Corneliusstraße / Herzogstraße, Düsseldorf",q); setV(x.unfall,"vers","VHV Allgemeine Versicherung AG",q);})}/>
+    <${Aufnahme} titel="Schreiben oder Karte der Versicherung" art="vers" text="Liefert Versicherer, Schaden-Nr. und Versicherungs-Nr." cap=${a.capt.vers} onFehlt=${()=>sa(x=>{x.capt.vers={n:0,fehlt:true};})} onFoto=${url=>sa(x=>{capAdd(x,"vers",url); const q="Foto Versicherungsschreiben"; setV(x.unfall,"vers","VHV Allgemeine Versicherung AG",q+" · in Stammliste gefunden"); setV(x.unfall,"schadenNr","KH-26-0481193",q); setV(x.unfall,"versNr","AS-77120934",q);})}/>
+    <div class="card stack"><${Partei} id="gegner" titel="Unfallgegner (Versicherungsnehmer / Verursacher)" p=${a.p.gegner} onSet=${fn=>sa(x=>fn(x.p.gegner))}/>
+      <div class="fields two"><${Feld} id="gk" label="Kennzeichen Gegner" mono f=${u.gegnerKz} onChange=${up("gegnerKz")}/><${Feld} id="gf" label="FIN Gegner (falls bekannt)" mono f=${u.gegnerFin} onChange=${up("gegnerFin")}/></div></div>
+    <h2>Versicherung des Gegners</h2>
+    <div class="fields two">
+      <${Feld} id="vs" label="Versicherer (Stammliste)" f=${u.vers} options=${VERSICHERER} onChange=${up("vers")}/>
+      <${Feld} id="sn" label="Schaden-Nr." mono f=${u.schadenNr} onChange=${up("schadenNr")} hinweis="Noch keine? Leer lassen – das Büro bekommt eine Wiedervorlage."/>
+      <${Feld} id="vn" label="Versicherungs-Nr." mono f=${u.versNr} onChange=${up("versNr")}/>
+    </div>
+    <h2>Unfall</h2>
+    <div class="fields two">
+      <${Feld} id="ud" label="Schadentag" placeholder="TT.MM.JJJJ" f=${u.datum} onChange=${up("datum")}/>
+      <${Feld} id="uz" label="Uhrzeit" placeholder="HH:MM" f=${u.zeit} onChange=${up("zeit")}/>
+      <${Feld} id="uo" label="Unfallort" f=${u.ort} onChange=${up("ort")}/>
+    </div>
+  </div>`;
+}
+function reifenDemo(pos, selten){
+  const hinten=(pos==="hr"||pos==="hl")&&selten; const q="Foto Reifenflanke";
+  return { hersteller:F(hinten?"Nankang":"Continental","vorschlag",q), modell:F(hinten?"Cross Seasons AW-6":"PremiumContact 7","vorschlag",q),
+    groesse:F("205/55 R16","vorschlag",q), index:F("91V","vorschlag",q), saison:F(hinten?"Ganzjahr":"Sommer","vorschlag","Modell laut Hersteller"),
+    ms:F(hinten?"ja":"nein","vorschlag","Flankensymbol"), schnee:F(hinten?"ja":"nein","vorschlag","Flankensymbol"), runflat:F("nein","vorschlag","Flanke"),
+    dot:F(pos==="hr"?"":DOT_DEMO[pos],pos==="hr"?"leer":"vorschlag",pos==="hr"?"":"Foto DOT-Nummer"), felge:F("Alu","vorschlag","Foto Rad"), profil:F(), foto:true };
+}
+function S5Raeder({a,sa}){
+  const akt=a.radAktiv, r=a.reifen[akt]||{}; const pos=RADPOS.find(p=>p.id===akt);
+  const naechstes=()=>{ const i=RADPOS.findIndex(p=>p.id===akt); sa(x=>{x.radAktiv=RADPOS[(i+1)%4].id;}); };
+  return html`<div class="stack-l">
+    <p class="muted">Feste Reihenfolge, immer in Fahrtrichtung: <b>vorne links → vorne rechts → hinten rechts → hinten links</b>.</p>
+    <div class="wheels">${RADPOS.map(p=>{const rr=a.reifen[p.id]||{}; return html`<button class=${"wheel"+(p.id===akt?" cur":"")+(rr.foto?" done":"")} onClick=${()=>sa(x=>{x.radAktiv=p.id;})} aria-pressed=${p.id===akt?"true":"false"}>
+      <span class="row" style="justify-content:space-between;width:100%"><b>${p.n}</b>${rr.foto?html`<span class="chip ok">✓ Foto</span>`:rr.hersteller?html`<span class="chip info">übernommen</span>`:html`<span class="chip mute">offen</span>`}</span>
+      <span class="small muted">${rr.hersteller?(rr.hersteller.v+" · "+rr.groesse.v):"noch kein Foto"}</span></button>`;})}</div>
+    <h2>Rad ${pos.n}</h2>
+    <div key=${akt} class="stack-l">
+      <${Aufnahme} titel="Reifenflanke" art="reifen" text="Hersteller, Modell und Größe im Bild." cap=${a.capt["rad_"+akt]} onFoto=${url=>sa(x=>{capAdd(x,"rad_"+akt,url); const alt=x.reifen[akt]||{}; const neu=reifenDemo(akt,x.preisSelten); Object.keys(neu).forEach(k=>{ if(alt[k]&&geschuetzt(alt[k])) neu[k]=alt[k]; }); if(alt.profil) neu.profil=alt.profil; x.reifen[akt]=neu; if(x.preis.st==="aus") x.preis={st:"wartet"};})}/>
+      ${r.foto && !r.dot.v && html`<${Aufnahme} titel="DOT-Nummer (zweites Foto)" art="dot" text="Die DOT-Nummer stand nicht im ersten Bild – oft auf der Innenseite." cap=${a.capt["dot_"+akt]} onFehlt=${()=>sa(x=>{x.capt["dot_"+akt]={n:0,fehlt:true};})} onFoto=${url=>sa(x=>{capAdd(x,"dot_"+akt,url); x.reifen[akt].dot=F("0923","vorschlag","Foto DOT-Nummer");})}/>`}
+      <${Aufnahme} titel="Profiltiefenmesser" art="messer" text="Display des Messers ablesen lassen – oder den Wert unten eintippen." cap=${a.capt["mess_"+akt]} onFoto=${url=>sa(x=>{capAdd(x,"mess_"+akt,url); x.reifen[akt]=Object.assign({},x.reifen[akt]||{},{profil:F(PROFIL_DEMO[akt],"vorschlag","Foto Profiltiefenmesser")});})}/>
+      <div class="fields two"><${Feld} id=${"pt_"+akt} label="Profiltiefe in mm" num mono f=${r.profil||F()} onChange=${f=>sa(x=>{x.reifen[akt]=Object.assign({},x.reifen[akt]||{},{profil:f});})} hinweis="Kein Schätzen aus einem normalen Reifenfoto."/></div>
+    </div>
+    <button class="btn block" onClick=${naechstes}>Nächstes Rad →</button>
+  </div>`;
+}
+function S6RaederPruefen({a,sa,toast}){
+  function kopiere(von,nach){ sa(x=>{ const q=x.reifen[von]; nach.forEach(id=>{ const alt=x.reifen[id]||{}; const neu=Object.assign({},alt); PRODUKT.forEach(k=>{ if(!geschuetzt(alt[k])) neu[k]={...q[k],s:"vorschlag",q:"übernommen von "+RADPOS.find(p=>p.id===von).n}; }); ["dot","felge","profil"].forEach(k=>{ if(!neu[k]) neu[k]=F(); }); x.reifen[id]=neu; }); if(x.preis.st==="aus") x.preis={st:"wartet"}; }); }
+  function alleGleich(){ const q=a.reifen.vl; if(!q||!q.hersteller){toast("Erst Rad vorne links fotografieren");return;} kopiere("vl",["vr","hr","hl"]); toast("Reifenprodukt übernommen – Felge, DOT und Profil bleiben je Rad offen"); }
+  function bestaetigeRad(id){ sa(x=>{ const r=x.reifen[id]; Object.keys(r).forEach(k=>{ if(r[k]&&r[k].s==="vorschlag") r[k].s="bestaetigt"; }); }); }
+  const b=a.bereifung, setB=(k)=>(v)=>sa(x=>{x.bereifung[k]=v;});
+  return html`<div class="stack-l">
+    <div class="row"><button class="btn small" onClick=${alleGleich}>Alle wie vorne links</button><button class="btn small ghost" onClick=${()=>{sa(x=>{x.preisSelten=!x.preisSelten; RADPOS.forEach(p=>{ if(x.reifen[p.id]&&x.reifen[p.id].foto){ const pr=x.reifen[p.id].profil; x.reifen[p.id]=Object.assign(reifenDemo(p.id,x.preisSelten),{profil:pr||F()}); } }); x.preis={st:"wartet"};}); toast(a.preisSelten?"Demo: normale Reifen":"Demo: seltener Reifen hinten (Mischbereifung)");}}>Demo: ${a.preisSelten?"normale Reifen":"seltener Reifen hinten"}</button></div>
+    <div class="stack">${RADPOS.map(p=>{const r=a.reifen[p.id]; if(!r||!r.hersteller) return html`<div class="card row" style="justify-content:space-between"><b>${p.n}</b><span class="chip mute">noch kein Foto</span></div>`;
+      const offen=Object.keys(r).filter(k=>r[k]&&r[k].s==="vorschlag").length; const leer=["dot","felge","profil"].filter(k=>!r[k]||!r[k].v); const edit=a.radEdit===p.id;
+      const partner=a.reifen[p.partner];
+      return html`<div class="card stack">
+        <div class="row" style="justify-content:space-between"><h3>${p.n}</h3>${offen?html`<span class="chip sug">✦ ${offen} Vorschläge</span>`:leer.length?html`<span class="chip warn">${leer.length} offen</span>`:html`<span class="chip ok">✓ bestätigt</span>`}</div>
+        ${!edit? html`<dl class="kv">
+          <dt>Reifen</dt><dd>${r.hersteller.v} ${r.modell.v}</dd><dt>Größe</dt><dd class="mono">${r.groesse.v} ${r.index.v}</dd>
+          <dt>Saison</dt><dd>${r.saison.v} · M+S ${r.ms.v} · Schneeflocke ${r.schnee.v}</dd>
+          <dt>DOT</dt><dd class="mono">${r.dot&&r.dot.v? r.dot.v+" (Woche "+r.dot.v.slice(0,2)+"/20"+r.dot.v.slice(2)+")" : html`<span class="fehlt">nicht lesbar – zweites Foto in Schritt 5</span>`}</dd>
+          <dt>Felge</dt><dd>${r.felge&&r.felge.v?r.felge.v:html`<span class="fehlt">offen</span>`} · Runflat ${r.runflat.v}</dd>
+          <dt>Profil</dt><dd class="mono">${r.profil&&r.profil.v? r.profil.v+" mm":html`<span class="fehlt">fehlt</span>`}</dd></dl>`
+        : html`<div class="fields two">${["hersteller","modell","groesse","index","dot"].map(k=>html`<${Feld} id=${p.id+"-"+k} label=${RADLABEL[k]} mono=${k!=="hersteller"&&k!=="modell"} f=${r[k]||F()} onChange=${f=>sa(x=>{x.reifen[p.id][k]=f;})}/>`)}
+            <${Feld} id=${p.id+"-saison"} label="Saison" f=${r.saison} options=${["Sommer","Winter","Ganzjahr"]} onChange=${f=>sa(x=>{x.reifen[p.id].saison=f;})}/>
+            <${Feld} id=${p.id+"-felge"} label="Felge" f=${r.felge||F()} options=${["Alu","Stahl","unbekannt (verdeckt)"]} onChange=${f=>sa(x=>{x.reifen[p.id].felge=f;})}/>
+            <${Feld} id=${p.id+"-profil"} label="Profiltiefe (mm)" num mono f=${r.profil||F()} onChange=${f=>sa(x=>{x.reifen[p.id].profil=f;})}/></div>`}
+        <div class="row">
+          ${offen>0 && !edit && html`<button class="btn small ok" onClick=${()=>bestaetigeRad(p.id)}>Alles Sichtbare stimmt</button>`}
+          <button class="btn small" onClick=${()=>sa(x=>{x.radEdit=edit?"":p.id;})}>${edit?"Fertig":"Daten ändern"}</button>
+          ${partner&&partner.hersteller&&html`<button class="btn small ghost" onClick=${()=>{kopiere(p.partner,[p.id]); toast("Produkt der gleichen Achse übernommen");}}>Wie ${RADPOS.find(x=>x.id===p.partner).n}</button>`}
+        </div></div>`;})}</div>
+    <div class="card stack"><h3>Weitere Bereifung</h3>
+      <div class="q" style="padding-top:0"><span class="qt">Reifeneigenschaft (Portal-Kürzel)</span><${Wahl} label="Reifeneigenschaft" werte=${["keine","R","N","K","H","RF"]} wert=${b.eigenschaft} onWahl=${setB("eigenschaft")}/><span class="tiny muted">R runderneuert · N nachgeschnitten · K kaltrunderneuert · H heißrunderneuert · RF Runflat (laut Portal-Legende)</span></div>
+      <div class="q"><span class="qt">Ersatzbereifung</span><${Wahl} label="Ersatzbereifung" werte=${["Reserverad","Notrad","Reparaturkit","nicht vorhanden"]} wert=${b.ersatz} onWahl=${setB("ersatz")}/>${b.ersatz&&b.ersatz!=="nicht vorhanden"&&html`<${Wahl} label="Zustand Ersatzbereifung" werte=${["gut","mittel","schlecht","nicht geprüft"]} wert=${b.ersatzZust} onWahl=${setB("ersatzZust")}/>`}</div>
+      <div class="q"><span class="qt">2. Rädersatz</span><${Wahl} label="Zweiter Rädersatz" werte=${["vorhanden","nicht vorhanden","nicht vorgelegt"]} wert=${b.satz2} onWahl=${setB("satz2")}/>${b.satz2==="vorhanden"&&html`<${Wahl} label="Zustand zweiter Rädersatz" werte=${["gut","mittel","schlecht","nicht geprüft"]} wert=${b.satz2Zust} onWahl=${setB("satz2Zust")}/>`}</div>
+      <p class="tiny muted">Auswahlwerte vorläufig – die echten Listen aus dem TÜV-Portal fehlen uns noch.</p>
+    </div>
+    <${PreisKarte} a=${a} sa=${sa}/>
+  </div>`;
+}
+function PreisKarte({a,sa}){
+  const p=a.preis;
+  return html`<div class="card stack" aria-live="polite">
+    <div class="row" style="justify-content:space-between"><h3>Reifenpreis</h3>
+      ${p.st==="sucht"&&html`<span class="chip info"><span class="dot"></span> sucht im Hintergrund</span>`}
+      ${p.st==="gefunden"&&!p.frei&&html`<span class="chip sug">✦ Vorschlag</span>`}
+      ${p.frei&&html`<span class="chip ok">✓ freigegeben</span>`}
+      ${p.st==="keiner"&&html`<span class="chip warn">kein Treffer</span>`}</div>
+    ${(p.st==="aus"||p.st==="wartet") && html`<p class="small muted">Startet automatisch, sobald ein Reifen erkannt ist. Gesucht wird nur mit Reifendaten – nie mit Name, FIN oder Kennzeichen.</p>`}
+    ${p.st==="sucht" && html`<p class="small muted">Sie können weiterarbeiten – das Ergebnis erscheint hier.</p>`}
+    ${p.st==="gefunden" && html`<div class="price"><b>${p.produkt}</b>
+      <div class="row" style="gap:16px"><span><span class="eyebrow">Stück brutto</span><br/><b class="mono" style="font-size:1.4rem">${p.brutto} €</b></span><span><span class="eyebrow">netto</span><br/><span class="mono">${p.netto} €</span></span></div>
+      <span class="small muted">Ohne Montage, Wuchten, Entsorgung · Quelle: ${p.quelle} · abgerufen ${p.zeit}</span>
+      ${!p.frei && html`<div class="row"><button class="btn small ok" onClick=${()=>sa(x=>{x.preis.frei=true;})}>Preis freigeben</button><button class="btn small" onClick=${()=>sa(x=>{x.preis={st:"keiner"};})}>Passt nicht</button></div>`}</div>`}
+    ${p.st==="keiner" && html`<div class="price"><b>Kein belastbarer Preis gefunden</b><span class="small muted">Für diesen Reifen gibt es keinen exakten Treffer. Die App erfindet keinen Betrag – tragen Sie ein Händlerangebot ein.</span>
+      <label for="pman" class="small" style="font-weight:700">Preis € brutto pro Stück (Händlerangebot)</label><input id="pman" class="inp mono" inputmode="decimal" value=${a.preisManuell} onInput=${e=>sa(x=>{x.preisManuell=e.target.value;})}/>
+      ${a.preisManuell&&html`<span class="chip ok" style="align-self:flex-start">✎ selbst eingetragen am ${HEUTE}</span>`}</div>`}
+  </div>`;
+}
+const lackFarbe = v => { if(!v) return "var(--surface)"; if(v==="n. v.") return "var(--ink-3)"; const n=+v; if(n>=250) return "var(--bad)"; if(n>=160) return "var(--accent-2)"; return "var(--ok)"; };
+function S7Lack({a,sa}){
+  const akt=a.lackAktiv, p=LACKPUNKTE.find(x=>x.id===akt), wert=a.lackEingabe;
+  const gemessen=Object.values(a.lack).filter(v=>v&&v!=="n. v.").length, nv=Object.values(a.lack).filter(v=>v==="n. v.").length;
+  function speichere(v){ sa(x=>{ x.lack[akt]=v; x.lackEingabe=""; const i=LACKPUNKTE.findIndex(q=>q.id===akt); const n=LACKPUNKTE.slice(i+1).concat(LACKPUNKTE.slice(0,i)).find(q=>!x.lack[q.id]); if(n) x.lackAktiv=n.id; }); }
+  const taste=(t)=>sa(x=>{ if(t==="⌫") x.lackEingabe=x.lackEingabe.slice(0,-1); else if(x.lackEingabe.length<4) x.lackEingabe+=t; });
+  const hoch=LACKPUNKTE.filter(q=>a.lack[q.id]&&a.lack[q.id]!=="n. v."&&+a.lack[q.id]>=250);
+  return html`<div class="stack-l">
+    <div class="card"><div class="q" style="padding:0;border:0"><span class="qt">Wurde die Lackdicke geprüft?</span><${Wahl} label="Lackdicke geprüft" werte=${["ja","nein"]} wert=${a.lackGeprueft} onWahl=${v=>sa(x=>{x.lackGeprueft=v;})}/></div></div>
+    ${a.lackGeprueft==="ja" && html`
+    <div class="row" style="justify-content:space-between"><span class="chip info">${gemessen} gemessen${nv?" · "+nv+" Bauteil fehlt":""} · ${11-gemessen-nv} offen</span><button class="btn small ghost" onClick=${()=>sa(x=>{x.lack={...LACK_DEMO};})}>Demo: alle ausfüllen</button></div>
+    <div class="carwrap">
+      <div class="card"><svg class="car" viewBox="0 0 300 430" role="group" aria-label="Fahrzeug von oben, Messpunkte antippen">
+        <rect x="70" y="20" width="160" height="390" rx="62" fill="var(--surface-2)" stroke="var(--ink-3)" stroke-width="2"/>
+        <rect x="92" y="120" width="116" height="40" rx="12" fill="var(--surface)" stroke="var(--ink-3)"/><rect x="96" y="290" width="108" height="34" rx="12" fill="var(--surface)" stroke="var(--ink-3)"/>
+        <line x1="70" y1="210" x2="230" y2="210" stroke="var(--ink-3)" stroke-dasharray="4 4"/>
+        <text x="150" y="14" text-anchor="middle" font-size="11" fill="var(--ink-3)">↑ vorne (Fahrtrichtung)</text>
+        ${LACKPUNKTE.map(q=>{const v=a.lack[q.id]; const on=q.id===akt; const sel=()=>sa(x=>{x.lackAktiv=q.id;x.lackEingabe="";}); return html`<g class="hot" role="button" tabindex="0" aria-label=${q.n+(v==="n. v."?": Bauteil nicht vorhanden":v?": "+v+" Mikrometer":": noch nicht gemessen")} onClick=${sel} onKeyDown=${e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();sel();}}}>
+          <circle cx=${q.x} cy=${q.y} r=${on?23:20} fill=${lackFarbe(v)} stroke=${on?"var(--accent)":"var(--ink-3)"} stroke-width=${on?4:2}/>
+          <text x=${q.x} y=${q.y+4} text-anchor="middle" font-size=${v==="n. v."?9:11} font-weight="700" font-family="JetBrains Mono,monospace" fill=${v?"#fff":"var(--ink-2)"}>${v||"?"}</text></g>`;})}
+      </svg><p class="tiny muted" style="text-align:center">Grün bis 159 µm · Orange 160–249 µm · Rot ab 250 µm · Grau = Bauteil fehlt (Beispielgrenzen – legt der Gutachter fest)</p></div>
+      <div class="card stack"><span class="eyebrow">Messpunkt</span><h2>${p.n}</h2>
+        <div class="reading" aria-live="polite">${wert||a.lack[akt]||"—"} ${a.lack[akt]!=="n. v."||wert?html`<span style="font-size:1rem">µm</span>`:""}</div>
+        <div class="keypad">${["1","2","3","4","5","6","7","8","9","⌫","0","✓"].map(t=>html`<button aria-label=${t==="⌫"?"Löschen":t==="✓"?"Wert speichern":t} onClick=${()=>{ if(t==="✓"){ if(wert) speichere(wert);} else taste(t); }} style=${t==="✓"?"background:var(--accent);color:var(--accent-ink);border-color:var(--accent)":""}>${t}</button>`)}</div>
+        <div class="row"><button class="btn small" onClick=${()=>speichere(LACK_DEMO[akt])}><${IconCam}/> Display fotografieren</button><button class="btn small" onClick=${()=>speichere(LACK_DEMO[akt])}><${IconMic}/> Sagen</button><button class="btn small ghost" onClick=${()=>speichere("n. v.")}>Bauteil fehlt</button></div>
+      </div></div>
+    <div class="q"><span class="qt">Ergebnis Lackdicke (Ihre Entscheidung)</span><${Wahl} label="Ergebnis Lackdicke" werte=${["in Ordnung","nicht in Ordnung","keine Angabe"]} wert=${a.lackErg} onWahl=${v=>sa(x=>{x.lackErg=v;})}/>
+      ${hoch.map(q=>html`<span class="small" style="color:var(--bad)">${q.n}: ${a.lack[q.id]} µm – deutlich höher, möglicherweise nachlackiert.</span>`)}</div>`}
+    ${a.lackGeprueft==="nein" && html`<p class="muted">Messrundgang übersprungen. Im Portal wird „Lackdicke geprüft: nein“ eingetragen.</p>`}
+  </div>`;
+}
+function S8Zustand({a,sa}){
+  const z=a.zustand, w=["sehr gut","gut","mittel","schlecht"], setz=(k)=>(v)=>sa(x=>{x.zustand[k]=v;});
+  const n=(a.capt.schaden&&a.capt.schaden.n)||0;
+  return html`<div class="stack-l">
+    <${Aufnahme} titel="Rundum- und Schadenfotos" art="schaden" serie text="Vier Ecken, dann Schaden nah. Jedes Foto einzeln – diese Bilder gehen ins Gutachten, die KI wertet sie nicht aus." cap=${a.capt.schaden} dauer=${400} onFoto=${url=>sa(x=>{capAdd(x,"schaden",url);})}/>
+    ${n>0&&n<6&&html`<p class="small muted">${n} Foto${n>1?"s":""}. Empfohlen: mindestens 4 Übersichtsfotos und je Schaden 2 Nahaufnahmen.</p>`}
+    <div class="card">
+      <div class="q"><span class="qt">Allgemeiner Zustand</span><${Wahl} label="Allgemeiner Zustand" werte=${w} wert=${z.allg} onWahl=${setz("allg")}/></div>
+      <div class="q"><span class="qt">Karosserie</span><${Wahl} label="Karosserie" werte=${w} wert=${z.karo} onWahl=${setz("karo")}/></div>
+      <div class="q"><span class="qt">Lack</span><${Wahl} label="Lack" werte=${w} wert=${z.lack} onWahl=${setz("lack")}/></div>
+      <div class="q"><span class="qt">Innenraum</span><${Wahl} label="Innenraum" werte=${w} wert=${z.innen} onWahl=${setz("innen")}/></div>
+      <div class="q"><span class="qt">Verkehrssicherheit</span><${Wahl} label="Verkehrssicherheit" werte=${["verkehrssicher","nicht verkehrssicher","nicht geprüft"]} wert=${z.verkehr} onWahl=${setz("verkehr")}/></div>
+      <div class="q"><span class="qt">Fahrbereitschaft</span><${Wahl} label="Fahrbereitschaft" werte=${["fahrbereit","nicht fahrbereit","nicht geprüft"]} wert=${z.fahr} onWahl=${setz("fahr")}/></div>
+      <div class="q"><span class="qt">Anzahl Schlüssel</span><${Wahl} label="Anzahl Schlüssel" werte=${["1","2","3","4+"]} wert=${z.schluessel} onWahl=${setz("schluessel")}/></div>
+      <div class="q"><span class="qt">Anzahl Vorbesitzer</span><${Wahl} label="Vorbesitzer" werte=${["0","1","2","3+","unbekannt"]} wert=${z.vorbesitzer} onWahl=${setz("vorbesitzer")}/></div>
+      <p class="tiny muted" style="padding-top:8px">Auswahlwerte sind Platzhalter – die echten Listen aus dem TÜV-Portal fehlen uns noch.</p>
+    </div>
+    <div class="card stack">
+      <div class="q" style="border:0;padding-top:0"><span class="qt">War das Fahrzeug vor dem Unfall unfallfrei? (fragen Sie den Kunden)</span><${Wahl} label="Unfallfrei" werte=${["Ja","Nein","weiß nicht"]} wert=${a.unfallfrei} onWahl=${v=>sa(x=>{x.unfallfrei=v;})}/></div>
+      <${Diktat} id="vu" label="Nicht reparierte Vorschäden" wert=${a.vorUnrep} onText=${t=>sa(x=>{x.vorUnrep=t;})} beispiel="Kundenangabe: Kratzer Stoßfänger hinten rechts, ca. 10 cm, schon vor dem Unfall."/>
+      <${Diktat} id="vr" label="Reparierte Vorschäden" wert=${a.vorRep} onText=${t=>sa(x=>{x.vorRep=t;})} beispiel="Eigene Feststellung: Tür vorne rechts nachlackiert. Kunde: Parkschaden 2024 in Werkstatt repariert, Rechnung nicht vorgelegt."/>
+    </div>
+  </div>`;
+}
+function S9Offen({a,sa}){
+  const o=a.offen, setz=(k)=>(v)=>sa(x=>{x.offen[k]=v;}); const k=kanzleiVon(a);
+  const ag=auftraggeber(a);
+  return html`<div class="stack-l">
+    <p class="muted">Nur was kein Foto liefern kann. Bekanntes ist vorbelegt.</p>
+    <div class="card">
+      <div class="q"><span class="qt">Ist der Halter (${parteiKurz(a.p.halter)||"laut Schein"}) auch Auftraggeber?</span><${Wahl} label="Halter ist Auftraggeber" werte=${["Ja, dieselbe Person","Nein, jemand anderes"]} wert=${o.halterGleich} onWahl=${setz("halterGleich")}/>
+        ${o.halterGleich==="Nein, jemand anderes"&&html`<${Partei} id="ag" titel="Auftraggeber" p=${a.p.auftraggeber} mitKontakt onSet=${fn=>sa(x=>fn(x.p.auftraggeber))}/>`}</div>
+      <div class="q"><span class="qt">Ist das Fahrzeug finanziert oder geleast?</span><${Wahl} label="Finanzierung" werte=${["nein","finanziert","geleast"]} wert=${o.geleast} onWahl=${setz("geleast")}/></div>
+      <div class="q"><span class="qt">Ist es ein E-Auto – und wem gehört die Batterie?</span><${Wahl} label="E-Auto Batterie" werte=${["kein E-Auto","Batterie gehört dem Kunden","Batterie gemietet"]} wert=${o.ebatt} onWahl=${setz("ebatt")}/>${a.fz.marke.v==="Tesla"&&!o.ebatt&&html`<span class="tiny muted">Hinweis: Tesla ist ein E-Auto.</span>`}</div>
+      <div class="q"><span class="qt">Vorsteuerabzugsberechtigt?</span><span class="tiny muted">Darf der Halter die Mehrwertsteuer vom Finanzamt zurückholen? Meist nur bei Firmen und Selbstständigen.</span><${Wahl} label="Vorsteuer" werte=${["Ja","Nein","weiß nicht"]} wert=${o.vorsteuer} onWahl=${setz("vorsteuer")}/></div>
+      <div class="q"><span class="qt">Wo wird besichtigt?</span><${Wahl} label="Besichtigungsort" werte=${["beim Kunden","in einer Werkstatt","andere Adresse"]} wert=${o.besOrt} onWahl=${setz("besOrt")}/>
+        ${o.besOrt==="in einer Werkstatt"&&html`<select class="inp" aria-label="Werkstatt als Besichtigungsort" value=${o.werkstattBes||o.werkstatt} onChange=${e=>sa(x=>{x.offen.werkstattBes=e.target.value;})}><option value="">Werkstatt wählen</option>${WERKSTAETTEN.map(w=>html`<option>${w}</option>`)}</select>`}
+        ${o.besOrt==="andere Adresse"&&html`<input class="inp" aria-label="Adresse des Besichtigungsorts" placeholder="Straße, PLZ Ort" value=${o.besAdr} onInput=${e=>sa(x=>{x.offen.besAdr=e.target.value;})}/>`}</div>
+      <div class="q"><span class="qt">Welche Werkstatt repariert? (Kopie an Werkstatt)</span><select class="inp" aria-label="Reparaturwerkstatt" value=${o.werkstatt} onChange=${e=>sa(x=>{x.offen.werkstatt=e.target.value;})}><option value="">noch offen / keine</option>${WERKSTAETTEN.map(w=>html`<option>${w}</option>`)}</select></div>
+      <div class="q"><span class="qt">Wie bekommt der Auftraggeber Gutachten und Rechnung?</span><${Wahl} label="Versand" werte=${["per E-Mail","per Post"]} wert=${o.versand} onWahl=${setz("versand")}/>
+        ${o.versand==="per E-Mail"&&html`<div class="fields"><${Feld} id="vmail" label=${"E-Mail von "+(parteiKurz(ag)||"Auftraggeber")} f=${ag.mail} onChange=${f=>sa(x=>{auftraggeber(x).mail=f;})}/></div>`}</div>
+    </div>
+    <div class="card stack"><h3>Rechtsanwalt</h3>
+      <p class="small muted">Wählt der Kunde eine dieser Kanzleien, entsteht sofort deren Vollmacht – er unterschreibt sie gleich mit.</p>
+      <div class="stack" style="gap:8px">${KANZLEIEN.map(kz=>html`<button class="choice" style="text-align:left;display:flex;flex-direction:column;gap:2px" aria-pressed=${o.anwalt===kz.name?"true":"false"} onClick=${()=>setz("anwalt")(o.anwalt===kz.name?"":kz.name)}><span>${kz.name}</span><span class="tiny" style="font-weight:500">${kz.ort}</span></button>`)}
+        <${Wahl} label="Kein oder anderer Anwalt" werte=${["kein Anwalt","anderer Anwalt"]} wert=${o.anwalt} onWahl=${setz("anwalt")}/></div>
+      ${o.anwalt==="anderer Anwalt"&&html`<div class="fields two"><div class="field"><label for="aname">Kanzlei / Name</label><input id="aname" class="inp" value=${o.andererName} onInput=${e=>sa(x=>{x.offen.andererName=e.target.value;})}/></div><div class="field"><label for="amail">E-Mail der Kanzlei</label><input id="amail" class="inp" value=${o.andererMail} onInput=${e=>sa(x=>{x.offen.andererMail=e.target.value;})}/></div></div><p class="tiny muted">Für unbekannte Kanzleien gibt es keine Vollmachtvorlage – die Kanzlei bekommt nur eine Kopie.</p>`}
+      ${k && html`<span class="chip info" style="align-self:flex-start">Vollmacht „${k.name}“ wird erzeugt</span>`}
+    </div>
+  </div>`;
+}
+function S10Pruefen({a,sa,go}){
+  const v=[]; const add=(block,label,f,pfad,step,cap)=>{ if(f&&f.s==="vorschlag") v.push({block,label,f,pfad,step,cap}); };
+  [["fin","FIN","schein"],["kz","Kennzeichen","schein"],["hsn","HSN","schein"],["tsn","TSN","schein"],["marke","Marke","schein"],["typ","Typ","schein"],["ez","Erstzulassung","schein"],["zul","Datum dieser Zulassung","schein"]].forEach(([k,l,c])=>add("Fahrzeugschein",l,a.fz[k],["fz",k],1,c));
+  ["anrede","vorname","nachname","firma","strasse","hnr","plz","ort"].forEach(k=>add("Halter",PLAB[k],a.p.halter[k],["p","halter",k],1,"schein"));
+  [["hu","Nächste HU","kz"],["km","km abgelesen","tacho"],["finScheibe","FIN am Fahrzeug","fin"]].forEach(([k,l,c])=>add("Fahrzeug",l,a.fz[k],["fz",k],2,c));
+  ["firma","vorname","nachname","strasse","hnr","plz","ort"].forEach(k=>add("Unfallgegner",PLAB[k],a.p.gegner[k],["p","gegner",k],3,"unfall"));
+  [["gegnerKz","Kennzeichen Gegner","unfall"],["vers","Versicherer","vers"],["schadenNr","Schaden-Nr.","vers"],["versNr","Versicherungs-Nr.","vers"],["datum","Schadentag","unfall"],["zeit","Uhrzeit","unfall"],["ort","Unfallort","unfall"]].forEach(([k,l,c])=>add("Unfall",l,a.unfall[k],["unfall",k],3,c));
+  RADPOS.forEach(p=>{ const r=a.reifen[p.id]; if(!r||!r.hersteller) return; Object.keys(r).forEach(k=>{ if(r[k]&&r[k].s==="vorschlag") v.push({block:"Rad "+p.n,label:RADLABEL[k]||k,f:r[k],pfad:["reifen",p.id,k],step:5,cap:"rad_"+p.id}); }); });
+  const einzeln = x => ["FIN","Kennzeichen","Schaden-Nr.","Schadentag","Nachname","Firma","Vorname"].includes(x.label);
+  const bloecke=[...new Set(v.map(x=>x.block))];
+  function bestaetige(items){ sa(x=>{ items.forEach(it=>{ let o=x; for(let i=0;i<it.pfad.length-1;i++) o=o[it.pfad[i]]; o[it.pfad[it.pfad.length-1]].s="bestaetigt"; }); }); }
+  const fehl=fehlend(a), nach=nachreichbar(a), ag=auftraggeber(a), k=kanzleiVon(a);
+  const Thumb=({cap,art})=>{ const c=a.capt[cap]; return html`<span class="thumbs"><span>${c&&c.urls&&c.urls[0]?html`<img src=${c.urls[0]} alt="Quellfoto"/>`:html`<${Illu} art=${art}/>`}</span></span>`; };
+  const artVon=c=>c&&c.startsWith("rad")?"reifen":c==="vers"?"vers":c==="unfall"?"unfall":c==="tacho"?"tacho":c==="fin"?"fin":c==="kz"?"kz":"schein";
+  return html`<div class="stack-l">
+    ${fehl.length>0 ? html`<div class="missing" role="alert"><b>Vor der Unterschrift noch nötig (${fehl.length})</b><ul>${fehl.map(f=>html`<li><span class="small">${f.t}</span>${f.s===9?html`<span class="small" style="font-weight:700">hier unten</span>`:html`<button class="linkbtn" onClick=${()=>go(f.s)}>Zu Schritt ${f.s+1}</button>`}</li>`)}</ul></div>`
+      : html`<div class="card"><span class="chip ok">✓ Alles Nötige für den Vertrag ist da</span></div>`}
+    ${nach.length>0&&html`<div class="card stack"><b>Kann nachgereicht werden</b><p class="small muted">${nach.join(" · ")}</p></div>`}
+    <div class="card stack"><div class="row" style="justify-content:space-between"><h3>Rollen und Empfänger</h3>${a.rollenOk?html`<span class="chip ok">✓ geprüft</span>`:html`<span class="chip sug">✦ prüfen</span>`}</div>
+      <dl class="kv"><dt>Auftraggeber</dt><dd>${parteiName(ag)||"–"}</dd><dt>Halter</dt><dd>${parteiName(a.p.halter)||"–"}</dd><dt>Gutachten an</dt><dd>${a.offen.versand==="per E-Mail"?(ag.mail.v||"E-Mail fehlt"):a.offen.versand==="per Post"?"Post: "+parteiAdr(ag):"–"}</dd><dt>Anwalt</dt><dd>${a.offen.anwalt==="anderer Anwalt"?a.offen.andererName:a.offen.anwalt||"–"}${k?" (mit Vollmacht)":""}</dd><dt>Werkstatt</dt><dd>${a.offen.werkstatt||"–"}</dd></dl>
+      ${!a.rollenOk&&html`<button class="btn small ok" onClick=${()=>sa(x=>{x.rollenOk=true;})}>Rollen und Empfänger stimmen</button>`}</div>
+    ${v.length>0&&html`<p class="muted">${v.length===1?"1 gelber Vorschlag.":v.length+" gelbe Vorschläge."} Wichtige Werte bestätigen Sie einzeln, den Rest blockweise. „Ändern“ springt zum Feld.</p>`}
+    ${bloecke.map(b=>{ const it=v.filter(x=>x.block===b); const ein=it.filter(einzeln), rest=it.filter(x=>!einzeln(x)); const step=it[0].step, cap=it[0].cap;
+      return html`<div class="card stack">
+        <div class="row" style="justify-content:space-between"><div class="row" style="gap:10px"><${Thumb} cap=${cap} art=${artVon(cap)}/><h3>${b}</h3></div><span class="chip sug">✦ ${it.length}</span></div>
+        ${ein.map(x=>html`<div class="field s-vorschlag"><div class="field-top"><label>${x.label}</label><span class="src">${x.f.q}</span></div><span class="mono" style="font-weight:700;overflow-wrap:anywhere">${x.f.v}</span><div class="actions"><button class="btn small ok" onClick=${()=>bestaetige([x])}>Stimmt</button><button class="linkbtn" onClick=${()=>go(x.step)}>Ändern</button></div></div>`)}
+        ${rest.length>0 && html`<dl class="kv" style="row-gap:8px">${rest.map(x=>html`<dt>${x.label}</dt><dd class="mono">${x.f.v}</dd>`)}</dl>
+        <div class="row"><button class="btn ok small" onClick=${()=>bestaetige(rest)}>${rest.length===1?"Diesen Wert gelesen – stimmt":"Diese "+rest.length+" Werte gelesen – stimmen"}</button><button class="linkbtn" onClick=${()=>go(step)}>Ändern</button></div>`}
+      </div>`; })}
+  </div>`;
+}
+function SigPad({onSig,label,vorhanden}){
+  const ref=useRef(null); const [leer,setLeer]=useState(!vorhanden);
+  useEffect(()=>{ const c=ref.current; const r=c.getBoundingClientRect(); const d=window.devicePixelRatio||1; c.width=r.width*d; c.height=r.height*d; const ctx=c.getContext("2d"); ctx.scale(d,d); ctx.lineWidth=2.4; ctx.lineCap="round"; ctx.lineJoin="round"; ctx.strokeStyle="#14204a";
+    if(vorhanden){ const img=new Image(); img.onload=()=>ctx.drawImage(img,0,0,r.width,r.height); img.src=vorhanden; }
+    let zeichnet=false,striche=0,lx=0,ly=0;
+    const pos=e=>{const b=c.getBoundingClientRect(); return [e.clientX-b.left,e.clientY-b.top];};
+    const down=e=>{zeichnet=true;striche=0;[lx,ly]=pos(e);try{c.setPointerCapture(e.pointerId);}catch(x){}};
+    const move=e=>{if(!zeichnet)return;const [x,y]=pos(e); if(Math.abs(x-lx)+Math.abs(y-ly)<1) return; ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(x,y);ctx.stroke();lx=x;ly=y;striche++;};
+    const up=e=>{ if(!zeichnet) return; zeichnet=false; if(e.type==="pointercancel") return; if(striche>=3){ setLeer(false); onSig(c.toDataURL("image/png")); } };
+    c.addEventListener("pointerdown",down);c.addEventListener("pointermove",move);c.addEventListener("pointerup",up);c.addEventListener("pointercancel",up);
+    return ()=>{c.removeEventListener("pointerdown",down);c.removeEventListener("pointermove",move);c.removeEventListener("pointerup",up);c.removeEventListener("pointercancel",up);};
+  },[]);
+  function leeren(){ const c=ref.current; c.getContext("2d").clearRect(0,0,c.width,c.height); setLeer(true); onSig(null); }
+  function demo(){ const c=ref.current, ctx=c.getContext("2d"), w=c.getBoundingClientRect().width; ctx.beginPath(); ctx.moveTo(30,110); for(let i=0;i<=40;i++){ const x=30+i*(w-80)/40; ctx.lineTo(x,100-Math.sin(i/2.2)*22-(i%7)*2); } ctx.stroke(); setLeer(false); onSig(c.toDataURL("image/png")); }
+  return html`<div class="stack" style="gap:8px">
+    <div class="sigpad"><canvas ref=${ref} aria-label=${label+" – mit dem Finger unterschreiben"} role="img"></canvas><div class="hint"><span>${label}: mit dem Finger unterschreiben</span></div></div>
+    <div class="row"><button class="btn small" onClick=${leeren} disabled=${leer}>Löschen</button><button class="btn small ghost" onClick=${demo}>Demo-Unterschrift</button></div>
+  </div>`;
+}
+function V({x}){ return html`<div class="val">${x||""}</div>`; }
+function DokTuev({a}){
+  const ag=auftraggeber(a), sig=sigOk(a,"tuev")&&a.sig.tuev.img;
+  return html`<div class="doc" aria-label="Mustervorschau Auftrag und Honorarvereinbarung">
+    <div class="wm" aria-hidden="true">MUSTER – Prototyp</div>
+    <h4>Haftpflicht-Schadengutachten – Auftrag / Honorarvereinbarung</h4>
+    <div style="color:#666">Vereinfachte Mustervorschau (Vorlage TÜV NORD SofortGutachten). Im echten System wird das Original-PDF mit allen Texten und der Honorartabelle befüllt.</div>
+    <div class="box">
+      <div><div class="lbl">Auftraggeber</div><${V} x=${parteiName(ag)}/><div class="lbl">Anschrift</div><${V} x=${parteiAdr(ag)}/><div class="lbl">E-Mail / Telefon</div><${V} x=${[ag.mail.v,ag.mobil.v||ag.fest.v].filter(Boolean).join(" · ")}/><div class="lbl">Hersteller / Typ</div><${V} x=${a.fz.marke.v+" "+a.fz.typ.v}/><div class="lbl">Kennzeichen / FIN</div><${V} x=${a.fz.kz.v+" · "+a.fz.fin.v}/></div>
+      <div><div class="lbl">Fahrzeughalter</div><${V} x=${a.offen.halterGleich==="Ja, dieselbe Person"?"☒ wie Auftraggeber":parteiName(a.p.halter)+", "+parteiAdr(a.p.halter)}/><div class="lbl">Vorsteuerabzug</div><${V} x=${a.offen.vorsteuer}/><div class="lbl">Unfallgegner</div><${V} x=${parteiName(a.p.gegner)+(parteiAdr(a.p.gegner)?", "+parteiAdr(a.p.gegner):"")}/><div class="lbl">Kennzeichen / FIN Gegner</div><${V} x=${[a.unfall.gegnerKz.v,a.unfall.gegnerFin.v].filter(Boolean).join(" · ")}/><div class="lbl">Schadentag / Uhrzeit / Ort</div><${V} x=${[a.unfall.datum.v,a.unfall.zeit.v,a.unfall.ort.v].filter(Boolean).join(" · ")}/></div>
+      <div><div class="lbl">Haftpflichtversicherung Gegner</div><${V} x=${a.unfall.vers.v}/><div class="lbl">Schaden-Nr. / Vers.-Nr.</div><${V} x=${[a.unfall.schadenNr.v,a.unfall.versNr.v].filter(Boolean).join(" / ")}/></div>
+      <div><div class="lbl">Fahrzeug ist</div><${V} x=${a.offen.geleast}/><div class="lbl">E-Fahrzeug / Batterie</div><${V} x=${a.offen.ebatt}/></div>
+    </div>
+    <div class="box"><div><div class="lbl">Unfallfrei</div><${V} x=${a.unfallfrei}/><div class="lbl">Nicht reparierte Vorschäden</div><${V} x=${a.vorUnrep}/></div><div><div class="lbl">Reparierte Vorschäden</div><${V} x=${a.vorRep}/><div class="lbl">Versand · Kopie Anwalt · Kopie Werkstatt</div><${V} x=${[a.offen.versand,a.offen.anwalt==="anderer Anwalt"?a.offen.andererName:a.offen.anwalt,a.offen.werkstatt].filter(Boolean).join(" · ")}/></div></div>
+    <p style="margin-top:8px;color:#444">Hier stehen im Original die Abschnitte 1. Auftrag · 2. Honorar · 3. Datenschutz · 4. Widerrufsrecht · 5. Folgen des Widerrufs sowie Seite 3 (Honorartabelle, liegt uns noch nicht vor).</p>
+    <div class="row" style="gap:16px;align-items:flex-end"><div style="flex:1"><div class="lbl">Ort, Datum</div><${V} x=${"Düsseldorf, "+HEUTE}/></div><div style="flex:1.4"><div class="sig">${sig&&html`<img src=${sig} alt="Unterschrift Auftraggeber"/>`}</div><div class="lbl">Unterschrift des Auftraggebers</div></div></div>
+  </div>`;
+}
+function vmAuto(a){ return { inSachen: parteiKurz(auftraggeber(a))+" ./. "+(parteiKurz(a.p.gegner)||"Unfallgegner")+(a.unfall.vers.v&&a.unfall.vers.v!=="noch unbekannt"?" bzw. "+a.unfall.vers.v:""), wegen:"Verkehrsunfall vom "+(a.unfall.datum.v||"…")+", amtl. Kennzeichen "+(a.fz.kz.v||"…") }; }
+function DokVollmacht({a,k}){
+  const auto=vmAuto(a), sig=sigOk(a,"vollmacht")&&a.sig.vollmacht.img;
+  return html`<div class="doc" aria-label=${"Mustervorschau Vollmacht "+k.name}>
+    <div class="wm" aria-hidden="true">MUSTER – Prototyp</div>
+    <h4>Vollmacht</h4><div style="color:#666">${k.name}, ${k.ort} – vereinfachte Mustervorschau, im echten System die Originalvorlage der Kanzlei</div>
+    <div class="lbl" style="margin-top:10px">in Sachen</div><${V} x=${a.vm.inSachen||auto.inSachen}/>
+    ${k.id!=="meyer"&&html`<div class="lbl">wegen</div><${V} x=${a.vm.wegen||auto.wegen}/>`}
+    ${k.id==="baron"&&html`<div class="lbl">Aktenzeichen</div><${V} x=""/>`}
+    <p style="margin-top:8px;color:#444">Hier steht der Vollmachtstext der Kanzlei (Prozessführung, außergerichtliche Vertretung …)${k.id==="meyer"?" – diese Vollmacht enthält außerdem die Abtretung künftiger Kostenerstattungsansprüche an die Anwältin":""}.</p>
+    <div class="row" style="gap:16px;align-items:flex-end"><div style="flex:1"><div class="lbl">Ort, Datum</div><${V} x=${k.id==="meyer"?"Dormagen (vorgedruckt), den "+HEUTE:"Düsseldorf, "+HEUTE}/></div><div style="flex:1.4"><div class="sig">${sig&&html`<img src=${sig} alt="Unterschrift Vollmacht"/>`}</div><div class="lbl">Unterschrift</div></div></div>
+  </div>`;
+}
+function S11Unterschrift({a,sa}){
+  const k=kanzleiVon(a); const e=a.erkl, setE=(n)=>(ev)=>sa(x=>{x.erkl[n]=ev.target.checked;});
+  const auto=vmAuto(a); const fehlt=abschlussFehlt(a);
+  const geaendertT = a.sig.tuev && !sigOk(a,"tuev"), geaendertV = a.sig.vollmacht && !sigOk(a,"vollmacht");
+  return html`<div class="stack-l">
+    <p class="muted">Jetzt das Handy dem Kunden geben. Er sieht die Angaben, die er unterschreibt.</p>
+    <h2>1. Auftrag und Honorarvereinbarung</h2>
+    <${DokTuev} a=${a}/>
+    <div class="stack" style="gap:8px">
+      <label class="check" for="e1"><input id="e1" type="checkbox" checked=${e.agb} onChange=${setE("agb")}/><span>Ich beauftrage das Gutachten und akzeptiere Honorar und Geschäftsbedingungen. <b>(Pflicht)</b></span></label>
+      <label class="check" for="e2"><input id="e2" type="checkbox" checked=${e.datenschutz} onChange=${setE("datenschutz")}/><span>Ich habe die Datenschutzhinweise erhalten. <b>(Pflicht)</b></span></label>
+      <label class="check" for="e3"><input id="e3" type="checkbox" checked=${e.sofort} onChange=${setE("sofort")}/><span>Das Büro soll sofort beginnen, auch vor Ablauf der Widerrufsfrist. (freiwillig)</span></label>
+      <label class="check" for="e4"><input id="e4" type="checkbox" checked=${e.kopie} onChange=${setE("kopie")}/><span>Meine Kopie bekomme ich per E-Mail statt auf Papier. (freiwillig)</span></label>
+    </div>
+    ${geaendertT&&html`<div class="missing" role="alert"><b>Angaben wurden nach der Unterschrift geändert.</b><span class="small">Bitte neu unterschreiben – die alte Unterschrift gilt nicht für die neue Fassung.</span></div>`}
+    <${SigPad} key=${"t"+(a.sig.tuev?a.sig.tuev.hash:"0")+(geaendertT?"x":"")} label="Auftrag" vorhanden=${!geaendertT&&a.sig.tuev&&a.sig.tuev.img} onSig=${d=>sa(x=>{x.sig.tuev=d?{img:d,hash:hashTuev(x),zeit:new Date().toISOString()}:null;})}/>
+    ${k && html`<h2>2. Vollmacht für ${k.name}</h2>
+      <details class="more"><summary>Text „in Sachen“ / „wegen“ anpassen</summary><div class="fields" style="margin-top:8px">
+        <div class="field"><label for="vmS">in Sachen</label><input id="vmS" class="inp" value=${a.vm.inSachen||auto.inSachen} onInput=${ev=>sa(x=>{x.vm.inSachen=ev.target.value;})}/></div>
+        ${k.id!=="meyer"&&html`<div class="field"><label for="vmW">wegen</label><input id="vmW" class="inp" value=${a.vm.wegen||auto.wegen} onInput=${ev=>sa(x=>{x.vm.wegen=ev.target.value;})}/></div>`}
+      </div></details>
+      <${DokVollmacht} a=${a} k=${k}/>
+      <label class="check" for="e5"><input id="e5" type="checkbox" checked=${e.vollmacht} onChange=${setE("vollmacht")}/><span>Ich erteile diese Vollmacht. (eigene Unterschrift)</span></label>
+      ${geaendertV&&html`<div class="missing" role="alert"><b>Vollmacht geändert – bitte neu unterschreiben.</b></div>`}
+      <${SigPad} key=${"v"+(a.sig.vollmacht?a.sig.vollmacht.hash:"0")+(geaendertV?"x":"")} label="Vollmacht" vorhanden=${!geaendertV&&a.sig.vollmacht&&a.sig.vollmacht.img} onSig=${d=>sa(x=>{x.sig.vollmacht=d?{img:d,hash:hashVm(x),zeit:new Date().toISOString()}:null;})}/>`}
+    <div class="card stack"><h3>Freiwillig: Erinnerungen</h3>
+      <label class="check" for="einw"><input id="einw" type="checkbox" checked=${a.einw.ja} onChange=${ev=>sa(x=>{x.einw.ja=ev.target.checked; x.einw.zeit=ev.target.checked?new Date().toLocaleString("de-DE"):""; if(!ev.target.checked){x.einw.mail=false;x.einw.sms=false;x.einw.geb="";}})}/><span><b>Ich möchte an die HU erinnert werden und Grüße erhalten.</b><br/><span class="small muted">Jederzeit abbestellbar. Nicht vorausgewählt. (Die Erinnerungen selbst werden später gebaut.)</span></span></label>
+      ${a.einw.ja && html`<div class="row"><label class="check" for="em" style="flex:1"><input id="em" type="checkbox" checked=${a.einw.mail} onChange=${ev=>sa(x=>{x.einw.mail=ev.target.checked;})}/> per E-Mail</label><label class="check" for="sm" style="flex:1"><input id="sm" type="checkbox" checked=${a.einw.sms} onChange=${ev=>sa(x=>{x.einw.sms=ev.target.checked;})}/> per SMS</label></div>
+        <div class="field"><label for="geb">Geburtsdatum für Grüße (optional)</label><input id="geb" class="inp" inputmode="numeric" placeholder="TT.MM.JJJJ" value=${a.einw.geb} onInput=${ev=>sa(x=>{x.einw.geb=ev.target.value;})}/></div>`}
+    </div>
+    ${fehlt.length>0 && html`<div class="missing"><b>Noch fehlt:</b><ul>${fehlt.map(f=>html`<li class="small">${f}</li>`)}</ul></div>`}
+  </div>`;
+}
+function versandPlan(a){
+  const ag=auftraggeber(a), k=kanzleiVon(a), plan=[];
+  const mail = a.offen.versand==="per E-Mail" && a.erkl.kopie && ag.mail.v;
+  plan.push({t:"PDF 1 Auftrag/Honorar an Auftraggeber",w: mail?"E-Mail an "+ag.mail.v : "Ausdruck – Post an "+parteiAdr(ag), mail});
+  plan.push({t:"PDF 2 Besichtigungsprotokoll",w:"intern (geht mit ins Portal)",mail:true});
+  if(k) plan.push({t:"PDF 3 Vollmacht an "+k.name,w:"E-Mail an Kanzlei (Adresse aus Stammdaten)",mail:true});
+  if(a.offen.anwalt==="anderer Anwalt") plan.push({t:"Kopie an "+a.offen.andererName,w:a.offen.andererMail?"E-Mail an "+a.offen.andererMail:"Adresse fehlt – Büro klärt",mail:!!a.offen.andererMail});
+  if(a.offen.werkstatt) plan.push({t:"Kopie an Werkstatt",w:a.offen.werkstatt,mail:true});
+  return plan;
+}
+const J=(arr,sep)=>{const x=arr.filter(v=>v&&String(v).trim()); return x.length?x.join(sep||" / "):"–";};
+function DokProtokoll({a}){
+  return html`<div class="doc" aria-label="Mustervorschau Besichtigungsprotokoll">
+    <div class="wm" aria-hidden="true">MUSTER – Prototyp</div>
+    <h4>Besichtigungsprotokoll (PDF 2)</h4><div style="color:#666">Zusatzangaben fürs TÜV-Portal · Auftrag ${a.id}</div>
+    <div class="box"><div><div class="lbl">Fahrzeug</div><${V} x=${a.fz.marke.v+" "+a.fz.typ.v+" · "+a.fz.kz.v}/><div class="lbl">HSN/TSN · EZ</div><${V} x=${a.fz.hsn.v+"/"+a.fz.tsn.v+" · "+a.fz.ez.v}/><div class="lbl">Nächste HU</div><${V} x=${a.fz.hu.v}/><div class="lbl">km abgelesen / Kunde / geschätzt · plausibel</div><${V} x=${J([a.fz.km.v,a.fz.kmKunde.v,a.fz.kmSchaetz.v])+" "+a.fz.einheit+" · "+(a.fz.kmPlaus||"–")}/></div>
+      <div><div class="lbl">Zustand allg./Karosserie/Lack/Innen</div><${V} x=${J([a.zustand.allg,a.zustand.karo,a.zustand.lack,a.zustand.innen])}/><div class="lbl">Verkehrssicher · fahrbereit</div><${V} x=${J([a.zustand.verkehr,a.zustand.fahr]," · ")}/><div class="lbl">Schlüssel · Vorbesitzer</div><${V} x=${J([a.zustand.schluessel&&a.zustand.schluessel+" Schlüssel",a.zustand.vorbesitzer&&a.zustand.vorbesitzer+" Vorbesitzer"]," · ")}/><div class="lbl">Lackdicke</div><${V} x=${a.lackGeprueft==="ja"?LACKPUNKTE.map(q=>q.n.replace("Kotflügel","Kotfl.").replace("vorne","v.").replace("hinten","h.")+" "+(a.lack[q.id]||"–")).join("; ")+" · "+(a.lackErg||""):a.lackGeprueft==="nein"?"nicht geprüft":"–"}/></div></div>
+    <div class="box">${RADPOS.map(p=>{const r=a.reifen[p.id]||{}; return html`<div><div class="lbl">Rad ${p.n}</div><${V} x=${r.hersteller?J([r.hersteller.v,r.modell.v,r.groesse.v+" "+r.index.v,r.saison.v,"DOT "+(r.dot&&r.dot.v||"offen"),"Felge "+((r.felge&&r.felge.v)||"offen"),"Profil "+(r.profil&&r.profil.v?r.profil.v+" mm":"offen")]," · "):"–"}/></div>`;})}</div>
+    <div class="box"><div><div class="lbl">Reifeneigenschaft · Ersatz · 2. Satz</div><${V} x=${J([a.bereifung.eigenschaft,J([a.bereifung.ersatz,a.bereifung.ersatzZust]," ").replace("–",""),J([a.bereifung.satz2&&"2. Satz "+a.bereifung.satz2,a.bereifung.satz2Zust]," ").replace("–","")]," · ")}/></div><div><div class="lbl">Reifenpreis</div><${V} x=${a.preis.frei?a.preis.brutto+" € brutto/Stück · "+a.preis.quelle+" · "+a.preis.zeit:a.preisManuell?a.preisManuell+" € (Händlerangebot)":"–"}/></div></div>
+  </div>`;
+}
+function S12Fertig({a}){
+  const [phase,setPhase]=useState(0); const [zeig,setZeig]=useState(false);
+  useEffect(()=>{ const t1=setTimeout(()=>setPhase(1),1200), t2=setTimeout(()=>setPhase(2),3000); return ()=>{clearTimeout(t1);clearTimeout(t2);}; },[]);
+  const plan=versandPlan(a);
+  return html`<div class="stack-l">
+    <div class="hero"><span class="eyebrow" style="color:rgba(255,255,255,.85)">Auftrag aufgenommen</span><h1>Fertig – danke!</h1><p>Der Inhalt ist eingefroren. Jede spätere Korrektur ergibt eine neue Fassung.</p></div>
+    <div class="card stack"><h3>Stand der Übertragung</h3>
+      <div class="status3"><div class="on">✓ auf dem Handy</div><div class=${phase>=1?"on":"run"}>${phase>=1?"✓":html`<span class="dot"></span>`} beim Server</div><div class=${phase>=2?"run":""}>${phase>=2?"wartet auf Büro-Freigabe":"○ im Portal"}</div></div></div>
+    <div class="card stack"><h3>Dokumente und Versand</h3>
+      <div class="list">${plan.map(p=>html`<div class="li"><span class="grow"><b class="small">${p.t}</b><br/><span class="small muted">${p.w}</span></span><span class=${"chip "+(phase>=1?(p.mail?"ok":"warn"):"mute")}>${phase>=1?(p.mail?"bereit":"Post/klären"):"wartet"}</span></div>`)}</div>
+      <p class="tiny muted">Demo – es wird nichts verschickt.</p>
+      <button class="btn small" onClick=${()=>setZeig(!zeig)}>${zeig?"Protokoll ausblenden":"Besichtigungsprotokoll (PDF 2) ansehen"}</button>
+      ${zeig&&html`<${DokProtokoll} a=${a}/>`}
+    </div>
+  </div>`;
+}
+
+/* ---------- Büro ---------- */
+function Buero({st,set,toast}){
+  const tabs=[["uebersicht","Übersicht"],["kunden","Kunden"],["akte","Auftragsakte"],["agent","Portal-Agent"],["hu","HU fällig"]];
+  return html`<div class="office">
+    <nav class="side" aria-label="Büro-Bereiche">${tabs.map(([id,t])=>html`<button aria-current=${st.buero===id?"page":undefined} onClick=${()=>set(s=>{s.buero=id;})}>${t}</button>`)}</nav>
+    <section class="stack-l" style="min-width:0">
+      ${st.buero==="uebersicht"&&html`<${BUebersicht} st=${st} set=${set}/>`}
+      ${st.buero==="kunden"&&html`<${BKunden} st=${st} set=${set}/>`}
+      ${st.buero==="akte"&&html`<${BAkte} st=${st} set=${set} toast=${toast}/>`}
+      ${st.buero==="agent"&&html`<${BAgent} st=${st} set=${set} toast=${toast}/>`}
+      ${st.buero==="hu"&&html`<${BHu} st=${st}/>`}
+    </section></div>`;
+}
+function BUebersicht({st,set}){
+  const a=st.a, eigener=a.fertig;
+  return html`<div class="stack-l">
+    <div><span class="eyebrow">${HEUTE}</span><h1>Büro</h1></div>
+    <div class="kpis"><div class="kpi"><span class="small muted">Prüfung nötig</span><b>${eigener&&!st.agent.freigabe?2:1}</b></div><div class="kpi"><span class="small muted">Heute aufgenommen</span><b>${eigener?3:2}</b></div><div class="kpi"><span class="small muted">Im Portal bestätigt (Woche)</span><b>14</b></div><div class="kpi"><span class="small muted">Klärung nötig</span><b style="color:var(--bad)">1</b></div></div>
+    <div class="cols">
+      <div class="card stack"><h3>Prüfung nötig</h3><div class="list">
+        ${eigener&&!st.agent.freigabe&&html`<button class="li" onClick=${()=>set(s=>{s.buero="akte";})}><span class="grow"><b>${parteiKurz(auftraggeber(a))}</b><br/><span class="small muted">Haftpflicht · eben aufgenommen</span></span><${Plate} kz=${a.fz.kz.v}/></button>`}
+        <div class="li"><span class="grow"><b>Murat Demir</b><br/><span class="small muted">Schaden-Nr. fehlt noch · Wiedervorlage 02.01.</span></span><${Plate} kz="D-MD 3150"/></div>
+      </div>${!eigener&&html`<p class="tiny muted">Tipp: Erst unter „Unterwegs“ einen Auftrag durchklicken – dann erscheint er hier.</p>`}</div>
+      <div class="card stack"><div class="row" style="justify-content:space-between"><h3>Portal-Agent</h3>${st.agent.notaus?html`<span class="chip bad">Notaus aktiv</span>`:html`<span class="chip ok">bereit</span>`}</div>
+        <p class="small muted">6 Aufträge heute übertragen · 1 Klärung</p><button class="btn small" onClick=${()=>set(s=>{s.buero="agent";})}>Zum Portal-Agenten</button></div>
+    </div>
+    <div class="card stack"><h3>Mitarbeiter heute</h3><div class="tablewrap" tabindex="0" role="region" aria-label="Tabelle, seitlich verschiebbar"><table><thead><tr><th>Mitarbeiter</th><th>Termine</th><th>Aufgenommen</th><th>Noch auf dem Handy</th></tr></thead><tbody>
+      <tr><td>Außendienst 1</td><td class="mono">3</td><td class="mono">${eigener?2:1}</td><td class="mono">1</td></tr><tr><td>Außendienst 2</td><td class="mono">4</td><td class="mono">2</td><td class="mono">0</td></tr><tr><td>Inhaber</td><td class="mono">1</td><td class="mono">0</td><td class="mono">0</td></tr></tbody></table></div></div>
+  </div>`;
+}
+function BKunden({st,set}){
+  const [q,setQ]=useState(""); const k=KUNDEN.find(x=>x.id===st.kundeDetail);
+  const liste=KUNDEN.filter(x=>(parteiTxt(x.p)+x.fz.map(f=>f.kz).join(" ")).toLowerCase().includes(q.toLowerCase()));
+  if(k) return html`<div class="stack-l">
+    <button class="btn small ghost" style="align-self:flex-start" onClick=${()=>set(s=>{s.kundeDetail=null;})}>← Alle Kunden</button>
+    <div class="card stack"><span class="chip info" style="align-self:flex-start">${k.p.typ}</span><h1>${parteiTxt(k.p)}</h1><p class="muted">${k.p.strasse} ${k.p.hnr}, ${k.p.plz} ${k.p.ort}</p><p class="small">${k.p.mobil||k.p.fest}${k.p.mail?" · "+k.p.mail:" · keine E-Mail"} · Kunde seit ${k.seit}</p><p class="tiny muted">Einwilligung Erinnerungen: ${k.einw}</p></div>
+    <h2>Fahrzeuge (${k.fz.length})</h2>
+    <div class="cols">${k.fz.map(f=>html`<div class="card row"><${HuPlakette} wert=${f.hu} size=${52}/><div class="stack" style="gap:4px;flex:1;min-width:0"><${Plate} kz=${f.kz}/><b>${f.marke} ${f.typ}</b><span class="mono tiny muted" style="overflow-wrap:anywhere">${f.fin}</span><span class="small">Nächste HU ${f.hu}</span></div></div>`)}</div>
+    <h2>Aufträge</h2><div class="card"><div class="tl">${(st.a.fertig&&st.a.kunde===k.id?[{d:HEUTE,t:"Haftpflichtschaden (eben aufgenommen)",s:"in Prüfung"}]:[]).concat(k.auftraege.slice().reverse()).map(x=>html`<div class=${"tl-i "+(x.s==="abgeschlossen"?"ok":"warn")}><b>${x.t}</b><br/><span class="small muted">${x.d} · ${x.s}</span></div>`)}</div></div>
+  </div>`;
+  return html`<div class="stack-l">
+    <div><h1>Kunden</h1><p class="muted">Einmal anlegen, danach nur noch Aufträge anhängen.</p></div>
+    <input class="inp" aria-label="Kunden suchen" placeholder="Name oder Kennzeichen" value=${q} onInput=${e=>setQ(e.target.value)}/>
+    <div class="card"><div class="list">${liste.map(x=>html`<button class="li" onClick=${()=>set(s=>{s.kundeDetail=x.id;})}><span class="grow"><b>${parteiTxt(x.p)}</b><br/><span class="small muted">${x.fz.length} Fahrzeug${x.fz.length>1?"e":""} · ${x.auftraege.length} Aufträge · ${x.p.typ}</span></span><span class="row" style="gap:6px">${x.fz.slice(0,2).map(f=>html`<${Plate} kz=${f.kz}/>`)}${x.fz.length>2?html`<span class="chip mute">+${x.fz.length-2}</span>`:""}</span></button>`)}</div></div>
+  </div>`;
+}
+function BAkte({st,set,toast}){
+  const a=st.a;
+  if(!a.fertig) return html`<div class="stack-l"><h1>Auftragsakte</h1><div class="card stack"><p>Noch kein Auftrag abgeschlossen.</p><p class="small muted">Klicken Sie unter „Unterwegs“ einen Termin bis zum Ende durch – dann sehen Sie hier seine Akte mit Verlauf, Dokumenten und Freigabe.</p></div></div>`;
+  const ag=auftraggeber(a), k=kanzleiVon(a);
+  const n=Object.values(a.capt).reduce((s,c)=>s+(c.n||0),0);
+  const ev=[{t:"09:31",x:"Auftrag geöffnet"+(a.termin?" (Termin "+a.termin.zeit+")":"")+" – Außendienst 1",c:""},
+    {t:"09:33",x:a.kunde?"Kunde aus Datenbank übernommen: "+parteiKurz(a.p.halter):"Neukunde angelegt: "+parteiKurz(a.p.halter),c:"ok"},
+    a.capt.schein&&{t:"09:36",x:"Fahrzeugschein fotografiert – Vorschläge geprüft",c:""},
+    a.capt.fin&&{t:"09:40",x:"FIN-Abgleich Schein/Fahrzeug durchgeführt",c:"warn"},
+    a.preis.frei&&{t:"09:52",x:"Reifenpreis (Demo-Quelle) freigegeben",c:"ok"},
+    a.lackGeprueft==="ja"&&{t:"10:05",x:"Lackdicke gemessen",c:""},
+    {t:a.fertigZeit||"10:38",x:"Unterschrift Auftrag"+(k?" + Vollmacht "+k.name:""),c:"ok"},
+    st.agent.freigabe&&{t:"jetzt",x:"Für den Portal-Agenten freigegeben",c:"ok"}].filter(Boolean);
+  return html`<div class="stack-l">
+    <div class="row" style="justify-content:space-between"><div><span class="eyebrow">Auftrag ${a.id}</span><h1>${parteiKurz(ag)}</h1></div><${Plate} kz=${a.fz.kz.v} big/></div>
+    <div class="cols">
+      <div class="card stack"><h3>Auf einen Blick</h3><dl class="kv"><dt>Art</dt><dd>Haftpflichtschaden</dd><dt>Zuständig</dt><dd>Außendienst 1</dd><dt>Fahrzeug</dt><dd>${a.fz.marke.v} ${a.fz.typ.v}</dd><dt>Gegner</dt><dd>${parteiKurz(a.p.gegner)||"–"} (${a.unfall.vers.v||"–"})</dd><dt>Anwalt</dt><dd>${a.offen.anwalt||"–"}</dd><dt>Portal</dt><dd>${st.agent.freigabe?html`<span class="chip info">freigegeben</span>`:html`<span class="chip warn">wartet auf Freigabe</span>`}</dd><dt>Geld</dt><dd><span class="chip mute">noch keine Rechnung</span></dd></dl>
+        ${!st.agent.freigabe?html`<button class="btn primary" onClick=${()=>{set(s=>{s.agent.freigabe=true;}); toast("Freigegeben – der Portal-Agent übernimmt");}}>Für den Portal-Agenten freigeben</button>`:html`<button class="btn" onClick=${()=>set(s=>{s.buero="agent";})}>Zum Portal-Agenten</button>`}</div>
+      <div class="card stack"><h3>Verlauf</h3><div class="tl">${ev.map(e=>html`<div class=${"tl-i "+e.c}><span class="mono small">${e.t}</span> ${e.x}</div>`)}</div></div>
+    </div>
+    <div class="card stack"><h3>Dokumente</h3><div class="list">
+      <div class="li"><span class="grow">PDF 1 · Auftrag / Honorarvereinbarung (unterschrieben)</span><span class="chip ok">Fassung 1</span></div>
+      <div class="li"><span class="grow">PDF 2 · Besichtigungsprotokoll</span><span class="chip ok">Fassung 1</span></div>
+      ${k&&html`<div class="li"><span class="grow">PDF 3 · Vollmacht ${k.name}</span><span class="chip ok">Fassung 1</span></div>`}
+      <div class="li"><span class="grow">${n} Fotos</span><span class="chip mute">Originale</span></div></div>
+      <details class="more"><summary>PDF 2 ansehen</summary><${DokProtokoll} a=${a}/></details></div>
+  </div>`;
+}
+const AGENT_SCHRITTE=["Auftrag vom Server abgeholt","Im TÜV-Portal angemeldet","Parteien angelegt (Auftraggeber/Halter, Gegner, Versicherung, Anwalt, Werkstatt, Besichtigungsort)","FIN eingetragen, DAT-Abfrage – passt zum Fahrzeugschein","Kilometer und Fahrzeugzustand eingetragen","Bereifung je Rad eingetragen","Lackdicke eingetragen","Dokumente und Fotos hochgeladen","Abgesendet – Portal-Nr. TN-2026-118204 gespeichert"];
+function BAgent({st,set,toast}){
+  const ag=st.agent; const tRef=useRef(null);
+  useEffect(()=>{ clearTimeout(tRef.current); if(ag.i<0||ag.notaus) return; if(ag.lauf==="klaerung"&&ag.i===3) return; if(ag.i>=AGENT_SCHRITTE.length-1) return; tRef.current=setTimeout(()=>set(s=>{ if(!s.agent.notaus) s.agent.i=s.agent.i+1; }),900); return ()=>clearTimeout(tRef.current); },[ag.i,ag.lauf,ag.notaus]);
+  const fehler = ag.lauf==="klaerung" && ag.i===3, fertig=ag.i>=AGENT_SCHRITTE.length-1;
+  const starte=(m)=>{ if(ag.notaus){ toast("Notaus ist aktiv – erst entriegeln"); return; } set(s=>{s.agent.lauf=m; s.agent.i=0;}); };
+  const eigener=st.a.fertig;
+  return html`<div class="stack-l">
+    <div class="row" style="justify-content:space-between"><div style="min-width:0;flex:1"><h1>Portal-Agent</h1><p class="muted">Läuft auf dem Büro-PC und trägt freigegebene Aufträge vollautomatisch ins TÜV-Portal ein.</p></div>
+      ${ag.notaus?html`<button class="btn" onClick=${()=>set(s=>{s.agent.notaus=false;})}>Notaus entriegeln</button>`:html`<button class="btn danger" onClick=${()=>{set(s=>{s.agent.notaus=true;}); toast("Notaus: alle Portal-Aufträge angehalten");}}>Notaus</button>`}</div>
+    ${ag.notaus&&html`<div class="missing" role="alert"><b>Notaus aktiv.</b><span class="small">Es wird nichts mehr ins Portal eingetragen, bis jemand entriegelt.</span></div>`}
+    <div class="row"><button class="btn primary" disabled=${eigener&&!ag.freigabe} onClick=${()=>starte("normal")}>${eigener?"Freigegebenen Auftrag übertragen":"Beispiel-Lauf: alles klappt"}</button><button class="btn" onClick=${()=>starte("klaerung")}>Beispiel-Lauf: Klärung nötig</button></div>
+    ${eigener&&!ag.freigabe&&html`<p class="small muted">Ihr Auftrag wartet noch auf die Freigabe in der Auftragsakte.</p>`}
+    <div class="card" aria-live="polite">
+      ${ag.i<0 && html`<p class="muted">Noch kein Lauf gestartet.</p>`}
+      ${ag.i>=0 && AGENT_SCHRITTE.map((s,n)=>{ const cls = fehler&&n===3?"err":(n<ag.i||(fertig&&n===ag.i))?"done":n===ag.i&&!ag.notaus?"run":""; return html`<div class=${"agent-step "+cls}><span class="ic">${cls==="done"?"✓":cls==="err"?"!":cls==="run"?"…":n+1}</span><span class=${n>ag.i?"muted":""}>${fehler&&n===3?"DAT-Abfrage liefert 2 mögliche Fahrzeuge – Agent hält an":s}</span></div>`; })}
+      ${fehler && html`<div class="stack" style="margin-top:10px"><span class="chip bad" style="align-self:flex-start">Klärung nötig</span><p class="small">Der Agent legt nichts neu an. Ein Bildschirmfoto liegt in der Akte. Bitte im Portal das richtige Fahrzeug wählen und danach fortsetzen.</p><button class="btn small" onClick=${()=>set(s=>{s.agent.lauf="normal"; s.agent.i=4;})}>Geklärt – fortsetzen</button></div>`}
+    </div>
+    <div class="card stack"><h3>Warteschlange</h3><div class="tablewrap" tabindex="0" role="region" aria-label="Tabelle, seitlich verschiebbar"><table><thead><tr><th>Auftrag</th><th>Kennzeichen</th><th>Status</th></tr></thead><tbody>
+      ${eigener&&html`<tr><td>${st.a.id} ${parteiKurz(auftraggeber(st.a))}</td><td><${Plate} kz=${st.a.fz.kz.v}/></td><td>${fertig&&ag.lauf==="normal"&&ag.freigabe?html`<span class="chip ok">im Portal ✓</span>`:ag.freigabe?html`<span class="chip info">freigegeben</span>`:html`<span class="chip warn">wartet auf Freigabe</span>`}</td></tr>`}
+      <tr><td>2026-0409 Brandauer</td><td><${Plate} kz="D-PB 77E"/></td><td><span class="chip ok">im Portal ✓</span></td></tr>
+      <tr><td>2026-0405 Rheinland Mietwagen</td><td><${Plate} kz="D-RM 2210"/></td><td><span class="chip bad">Klärung nötig</span></td></tr>
+    </tbody></table></div></div>
+  </div>`;
+}
+function BHu({st}){
+  const l=[]; KUNDEN.forEach(k=>k.fz.forEach(f=>l.push({k:parteiTxt(k.p),kz:f.kz,typ:f.marke+" "+f.typ,hu:f.hu})));
+  if(st.a.fertig&&st.a.fz.hu.v&&!l.find(x=>x.kz===st.a.fz.kz.v)) l.push({k:parteiKurz(st.a.p.halter),kz:st.a.fz.kz.v,typ:st.a.fz.marke.v+" "+st.a.fz.typ.v,hu:st.a.fz.hu.v});
+  if(st.a.fertig){ const x=l.find(y=>y.kz===st.a.fz.kz.v); if(x&&st.a.fz.hu.v) x.hu=st.a.fz.hu.v; }
+  const key=h=>{const [m,j]=(h||"").split("/"); return (+j)*12+(+m);}; const grenze=2027*12+3;
+  const faellig=l.filter(x=>key(x.hu)<=grenze).sort((x,y)=>key(x.hu)-key(y.hu));
+  return html`<div class="stack-l">
+    <div><h1>HU fällig</h1><p class="muted">Fällig bis 03/2027 (nächste 3 Monate). Nur Anzeige – Erinnerungen und Terminbuchung kommen später.</p></div>
+    <div class="card"><div class="list">${faellig.map(x=>html`<div class="li"><${HuPlakette} wert=${x.hu} size=${44}/><span class="grow"><b>${x.k}</b><br/><span class="small muted">${x.typ} · HU ${x.hu}</span></span><${Plate} kz=${x.kz}/></div>`)}</div></div>
+    <p class="small muted">${l.length-faellig.length} weitere Fahrzeuge mit späterer HU.</p>
+  </div>`;
+}
+
+/* ---------- Anmerkungen ---------- */
+function Notizen({ort,st,set,zu,toast}){
+  const [text,setText]=useState(""); const [db,setDb]=useState(null); const [kopiert,setKopiert]=useState(false);
+  useEffect(()=>{ let ok=true; try{ if(window.claude&&window.claude.use) window.claude.use("db").then(d=>{ if(ok) setDb(d); }).catch(()=>{}); }catch(e){} return ()=>{ok=false}; },[]);
+  async function sichern(){ if(!text.trim()) return; const n={ort,text:text.trim(),zeit:new Date().toLocaleString("de-DE")}; set(s=>{s.notizen=[...s.notizen,n];}); let geteilt=false;
+    if(db){ try{ await db.collection("anmerkungen").add(n); geteilt=true; }catch(e){} } setText(""); toast(geteilt?"Anmerkung gespeichert und an uns übermittelt":"Anmerkung auf diesem Gerät gespeichert – bitte unten kopieren und weiterleiten"); }
+  const alle = st.notizen.map(n=>"["+n.zeit+"] "+n.ort+": "+n.text).join("\n");
+  async function kopieren(){ try{ await navigator.clipboard.writeText(alle); setKopiert(true);}catch(e){ const el=document.getElementById("alle-notizen"); if(el){el.focus();el.select();} } }
+  return html`<${Dialog} titelId="nt" zu=${zu}>
+    <div class="row" style="justify-content:space-between"><h2 id="nt">Anmerkung</h2><button class="btn small ghost" onClick=${zu}>Schließen</button></div>
+    <p class="small muted">Zu: <b>${ort}</b></p>
+    <label for="notiz" class="small" style="font-weight:700">Was fehlt, was ist falsch, was soll anders sein?</label>
+    <textarea id="notiz" class="inp" style="min-height:110px" value=${text} onInput=${e=>setText(e.target.value)}></textarea>
+    <button class="btn primary" disabled=${!text.trim()} onClick=${sichern}>Anmerkung speichern</button>
+    ${st.notizen.length>0 && html`<div class="stack" style="gap:8px"><label for="alle-notizen" class="small" style="font-weight:700">Ihre Anmerkungen (${st.notizen.length}) zum Weiterleiten</label>
+      <textarea id="alle-notizen" class="inp mono tiny" style="min-height:120px" readonly value=${alle}></textarea>
+      <button class="btn small" onClick=${kopieren}>${kopiert?"Kopiert ✓":"Alle kopieren"}</button></div>`}
+  </${Dialog}>`;
+}
+
+try{ const root=document.getElementById("app"); root.textContent=""; render(html`<${App}/>`, root); }
+catch(e){ document.getElementById("app").textContent="Der Prototyp konnte nicht starten. Bitte Seite neu laden."; console.error(e); }
+})();
+</script>
+
+</body>
+</html>
